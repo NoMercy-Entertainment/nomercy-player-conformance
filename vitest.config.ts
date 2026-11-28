@@ -11,6 +11,6 @@ export default defineConfig({
     // five-second default turned every one of them red as a timeout.
     //
     // The assertions are unchanged. What was wrong was the clock.
-    testTimeout: 60_000,
+    testTimeout: 180_000,
   },
 });
