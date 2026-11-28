@@ -1,8 +1,8 @@
 {
-  "version": "2.10.0",
+  "version": "2.10.1",
   "provenance": {
-    "version": "2.10.0",
-    "commit": "a8657071",
+    "version": "2.10.1",
+    "commit": "a24dd9ea",
     "commitsAheadOfTag": 0,
     "dirty": false
   },
