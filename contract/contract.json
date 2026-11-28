@@ -2,8 +2,8 @@
   "version": "2.9.3",
   "provenance": {
     "version": "2.9.3",
-    "commit": "20ac3acf",
-    "commitsAheadOfTag": 0,
+    "commit": "5f86808f",
+    "commitsAheadOfTag": 6,
     "dirty": false
   },
   "events": [
@@ -2757,6 +2757,16 @@
       ]
     },
     {
+      "name": "isPrerolled",
+      "signature": "(seconds: number) => boolean",
+      "player": "video",
+      "group": "video/player",
+      "kind": "method",
+      "arities": [
+        1
+      ]
+    },
+    {
       "name": "isTv",
       "signature": "() => boolean",
       "player": "video",
@@ -3054,6 +3064,17 @@
       "kind": "method",
       "arities": [
         0
+      ]
+    },
+    {
+      "name": "prefetchAt",
+      "signature": "(seconds: number, opts?: { seconds?: number }) => Promise<void>",
+      "player": "video",
+      "group": "video/player",
+      "kind": "method",
+      "arities": [
+        1,
+        2
       ]
     },
     {
