@@ -70,7 +70,10 @@ export function capture(player: Observable): Capture {
   const removers: (() => void)[] = [];
 
   const firehose = (name: unknown, data: unknown): void => {
-    entries.push({ name: String(name), data });
+    entries.push({
+      name: String(name),
+      data,
+    });
   };
   player.on('all', firehose);
   removers.push(() => player.off?.('all', firehose));

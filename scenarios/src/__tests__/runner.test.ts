@@ -91,7 +91,9 @@ describe('running against the real trio', () => {
         id: 'invented/event',
         name: 'asserts something the contract has never heard of',
         medium: 'video',
-        actions: [{ method: 'play' }],
+        actions: [
+          { method: 'play' },
+        ],
         expect: ['definitelyNotAContractEvent'],
       },
       'video',
@@ -107,7 +109,9 @@ describe('running against the real trio', () => {
         id: 'invented/method',
         name: 'calls something that is not there',
         medium: 'video',
-        actions: [{ method: 'teleport' }],
+        actions: [
+          { method: 'teleport' },
+        ],
         expect: ['play'],
       },
       'video',

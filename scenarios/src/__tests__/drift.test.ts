@@ -31,13 +31,17 @@ class SilentStartBackend extends ScenarioBackend {
 /** Reports the end of the item as a stall instead. */
 class MislabellingBackend extends ScenarioBackend {
   override script(event: string, args: unknown[] = []): void {
-    super.script(event === 'ended' ? 'stalled' : event, args);
+    super.script(event === 'ended'
+      ? 'stalled'
+      : event, args);
   }
 }
 
 async function observe(backend: ScenarioBackend, drive: (player: never) => Promise<void>): Promise<string[]> {
   const { player, dispose } = await buildVideoPlayer({
-    playlist: [{ id: 'a', title: 'A', url: 'https://example.test/a' }] as never,
+    playlist: [
+      { id: 'a', title: 'A', url: 'https://example.test/a' },
+    ] as never,
     backend,
   });
   const observed = capture(player);

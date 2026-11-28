@@ -13,7 +13,12 @@ import { buildVideoPlayer } from '../players/video';
 
 describe('driveable player seam', () => {
   it('a real NMVideoPlayer + fake backend emits the canonical play sequence', async () => {
-    const { player, dispose } = await buildVideoPlayer({ playlist: [{ id: 'a', title: 'A' }], config: {} });
+    const { player, dispose } = await buildVideoPlayer({
+      playlist: [
+        { id: 'a', title: 'A' },
+      ],
+      config: {},
+    });
     const observed = capture(player);
 
     await player.play();
@@ -31,7 +36,12 @@ describe('driveable player seam', () => {
   });
 
   it('the firehose alone cannot see a before-hook, which is why capture exists', async () => {
-    const { player, dispose } = await buildVideoPlayer({ playlist: [{ id: 'a', title: 'A' }], config: {} });
+    const { player, dispose } = await buildVideoPlayer({
+      playlist: [
+        { id: 'a', title: 'A' },
+      ],
+      config: {},
+    });
     const firehoseOnly: string[] = [];
     player.on('all', (name: string) => firehoseOnly.push(name));
 

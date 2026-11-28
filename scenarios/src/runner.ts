@@ -122,7 +122,9 @@ async function applyAction(player: DrivenPlayer, action: Action): Promise<void> 
 
 async function build(medium: Medium, scenario: Scenario): Promise<{ player: DrivenPlayer; dispose: () => Promise<void> }> {
   const opts = { playlist: scenario.playlist as never, config: scenario.config as never };
-  const built = medium === 'video' ? await buildVideoPlayer(opts) : await buildMusicPlayer(opts);
+  const built = medium === 'video'
+    ? await buildVideoPlayer(opts)
+    : await buildMusicPlayer(opts);
   return { player: built.player as unknown as DrivenPlayer, dispose: built.dispose };
 }
 
@@ -157,7 +159,9 @@ export async function runScenario(scenario: Scenario, medium: Medium): Promise<S
       ok: false,
       expected: scenario.expect,
       observed: [],
-      reason: error instanceof Error ? error.message : String(error),
+      reason: error instanceof Error
+        ? error.message
+        : String(error),
     };
   }
 
@@ -182,7 +186,9 @@ export async function runScenario(scenario: Scenario, medium: Medium): Promise<S
 export async function runAll(file: ScenarioFile): Promise<ScenarioResult[]> {
   const results: ScenarioResult[] = [];
   for (const scenario of file.scenarios) {
-    const media: Medium[] = scenario.medium === 'both' ? ['video', 'music'] : [scenario.medium];
+    const media: Medium[] = scenario.medium === 'both'
+      ? ['video', 'music']
+      : [scenario.medium];
     for (const medium of media) results.push(await runScenario(scenario, medium));
   }
   return results;
