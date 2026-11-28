@@ -1,9 +1,9 @@
 {
-  "version": "2.9.3",
+  "version": "2.10.0",
   "provenance": {
-    "version": "2.9.3",
-    "commit": "5f86808f",
-    "commitsAheadOfTag": 6,
+    "version": "2.10.0",
+    "commit": "a8657071",
+    "commitsAheadOfTag": 0,
     "dirty": false
   },
   "events": [
@@ -4581,6 +4581,18 @@
     },
     {
       "name": "CastMediaMetadata",
+      "kind": "interface",
+      "area": "plugins",
+      "file": "plugins/cast-sender/index.ts"
+    },
+    {
+      "name": "CastRemoteChange",
+      "kind": "type",
+      "area": "plugins",
+      "file": "plugins/cast-sender/index.ts"
+    },
+    {
+      "name": "CastRemoteSession",
       "kind": "interface",
       "area": "plugins",
       "file": "plugins/cast-sender/index.ts"
