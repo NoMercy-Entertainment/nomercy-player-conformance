@@ -1,8 +1,8 @@
 {
-  "version": "2.10.1",
+  "version": "2.11.0",
   "provenance": {
-    "version": "2.10.1",
-    "commit": "a24dd9ea",
+    "version": "2.11.0",
+    "commit": "ad1fb05a",
     "commitsAheadOfTag": 0,
     "dirty": false
   },
@@ -4574,6 +4574,18 @@
       "file": "plugins/canvas/index.ts"
     },
     {
+      "name": "CastBrand",
+      "kind": "interface",
+      "area": "plugins",
+      "file": "plugins/cast-sender/index.ts"
+    },
+    {
+      "name": "CastFeedEntry",
+      "kind": "interface",
+      "area": "plugins",
+      "file": "plugins/cast-sender/index.ts"
+    },
+    {
       "name": "CastMediaInfo",
       "kind": "interface",
       "area": "plugins",
@@ -4740,6 +4752,12 @@
       "kind": "class",
       "area": "plugins",
       "file": "plugins/key-handler/index.ts"
+    },
+    {
+      "name": "MediaSessionEvents",
+      "kind": "interface",
+      "area": "plugins",
+      "file": "plugins/media-session/index.ts"
     },
     {
       "name": "MediaSessionMetadata",
