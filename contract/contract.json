@@ -1,8 +1,8 @@
 {
-  "version": "2.11.0",
+  "version": "2.13.0",
   "provenance": {
-    "version": "2.11.0",
-    "commit": "ad1fb05a",
+    "version": "2.13.0",
+    "commit": "cebab9f1",
     "commitsAheadOfTag": 0,
     "dirty": false
   },
@@ -948,6 +948,16 @@
       ]
     },
     {
+      "name": "audioClock",
+      "signature": "() => number",
+      "player": "music",
+      "group": "music/player",
+      "kind": "method",
+      "arities": [
+        0
+      ]
+    },
+    {
       "name": "audioContext",
       "signature": "() => AudioContext | undefined",
       "player": "music",
@@ -1156,6 +1166,16 @@
       ]
     },
     {
+      "name": "cancelCrossfade",
+      "signature": "() => void",
+      "player": "music",
+      "group": "music/player",
+      "kind": "method",
+      "arities": [
+        0
+      ]
+    },
+    {
       "name": "castState",
       "signature": "() => CastState",
       "player": "music",
@@ -1202,6 +1222,16 @@
       "kind": "method",
       "arities": [
         1,
+        2
+      ]
+    },
+    {
+      "name": "crossfadeToSource",
+      "signature": "(url: string, opts: CrossfadeOptions) => Promise<void>",
+      "player": "music",
+      "group": "music/player",
+      "kind": "method",
+      "arities": [
         2
       ]
     },
@@ -3899,6 +3929,7 @@
     "core:player/no-element",
     "core:player/not-found",
     "core:player/not-ready",
+    "core:player/source-late",
     "core:playlist/fetch-error",
     "core:playlist/parse-error",
     "core:plugin/dispose-failed",
