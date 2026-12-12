@@ -32,13 +32,8 @@ jobs:
       # run rather than someone's private layout.
       - uses: actions/checkout@v7
         with:
-          repository: NoMercy-Entertainment/nomercy-video-player-kmp
-          path: packages/player-kmp/nomercy-video-player-kmp
-          fetch-depth: 0
-      - uses: actions/checkout@v7
-        with:
-          repository: NoMercy-Entertainment/nomercy-music-player-kmp
-          path: packages/player-kmp/nomercy-music-player-kmp
+          repository: NoMercy-Entertainment/nomercy-player-kmp
+          path: packages/player-kmp/nomercy-player-kmp
           fetch-depth: 0
 
       - uses: actions/setup-node@v7
