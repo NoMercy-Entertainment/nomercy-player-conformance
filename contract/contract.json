@@ -1,9 +1,9 @@
 {
-  "version": "2.14.1",
+  "version": "2.15.0",
   "provenance": {
-    "version": "2.14.1",
-    "commit": "2c872411",
-    "commitsAheadOfTag": 0,
+    "version": "2.15.0",
+    "commit": "656af7f2",
+    "commitsAheadOfTag": 1,
     "dirty": false
   },
   "events": [
@@ -230,6 +230,11 @@
     {
       "name": "cue:exit",
       "payload": "CueEventPayload",
+      "map": "base"
+    },
+    {
+      "name": "descriptionCue",
+      "payload": "SubtitleCueChange",
       "map": "base"
     },
     {
@@ -2646,6 +2651,26 @@
       ]
     },
     {
+      "name": "descriptionTrack",
+      "signature": "() => SubtitleTrack | null",
+      "player": "video",
+      "group": "core/media-tracks",
+      "kind": "method",
+      "arities": [
+        0
+      ]
+    },
+    {
+      "name": "descriptionTracks",
+      "signature": "() => SubtitleTrack[]",
+      "player": "video",
+      "group": "core/media-tracks",
+      "kind": "method",
+      "arities": [
+        0
+      ]
+    },
+    {
       "name": "device",
       "signature": "() => DeviceCapabilities",
       "player": "video",
@@ -3118,6 +3143,16 @@
       ]
     },
     {
+      "name": "prerollAt",
+      "signature": "(seconds: number) => Promise<void>",
+      "player": "video",
+      "group": "video/player",
+      "kind": "method",
+      "arities": [
+        1
+      ]
+    },
+    {
       "name": "previous",
       "signature": "(opts?: LoadOptions) => Promise<void>",
       "player": "video",
@@ -3524,6 +3559,16 @@
       "kind": "method",
       "arities": [
         0
+      ]
+    },
+    {
+      "name": "setDescriptionTrack",
+      "signature": "(id: string | null) => Promise<void>",
+      "player": "video",
+      "group": "core/media-tracks",
+      "kind": "method",
+      "arities": [
+        1
       ]
     },
     {
