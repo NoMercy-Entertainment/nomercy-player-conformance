@@ -50,7 +50,7 @@ function walk(directory: string): string[] {
 /**
  * Every exported type in player-core's `types`, `adapters` and `plugins`.
  *
- * These three because they are what Stoney named, and because they are the three
+ * These three because they are the ones a port is judged on, and because they are the three
  * a port can pass a method-name check while failing: the methods live on the
  * player, the types live behind it.
  */
