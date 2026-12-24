@@ -1,9 +1,9 @@
 {
-  "version": "2.15.1",
+  "version": "2.16.0",
   "provenance": {
-    "version": "2.15.1",
-    "commit": "8b9c8c5b",
-    "commitsAheadOfTag": -1,
+    "version": "2.16.0",
+    "commit": "5a62eb17",
+    "commitsAheadOfTag": 0,
     "dirty": false
   },
   "events": [
@@ -3997,13 +3997,10 @@
     "core:test/listener-leak",
     "core:test/player-missing-addplugin",
     "core:test/vitest-globals-missing",
+    "libass:engine/crashed",
     "plugin:canvas/not-mounted",
     "plugin:lyrics/fetch-failed",
     "plugin:lyrics/no-parser",
-    "plugin:octopus/font-load-failed",
-    "plugin:octopus/fonts-manifest-failed",
-    "plugin:octopus/load-failed",
-    "plugin:octopus/render-error",
     "plugin:scrobble/now-playing-failed",
     "plugin:scrobble/scrobble-failed",
     "plugin:twitch/clip-unavailable",

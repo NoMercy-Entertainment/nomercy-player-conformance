@@ -446,8 +446,32 @@
     "package": "core",
     "file": "index.ts",
     "exported": true,
+    "name": "CAST_RECEIVER_NAMESPACE",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": false,
+    "name": "RESUME_SETTLE_MS",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
     "name": "castSenderPlugin",
     "kind": "const"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": false,
+    "name": "isChromium",
+    "kind": "function"
   },
   {
     "plugin": "core/cast-sender",
@@ -458,6 +482,16 @@
     "kind": "method",
     "owner": "CastSenderPlugin",
     "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "attachRemote",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
   },
   {
     "plugin": "core/cast-sender",
@@ -524,7 +558,37 @@
     "package": "core",
     "file": "index.ts",
     "exported": true,
+    "name": "currentContentId",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
     "name": "defaultContentType",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "detachContextListeners",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "detachRemote",
     "kind": "method",
     "owner": "CastSenderPlugin",
     "visibility": "protected"
@@ -538,6 +602,16 @@
     "kind": "method",
     "owner": "CastSenderPlugin",
     "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "deviceName",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "public"
   },
   {
     "plugin": "core/cast-sender",
@@ -574,6 +648,26 @@
     "package": "core",
     "file": "index.ts",
     "exported": true,
+    "name": "feed",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "followNowPlaying",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
     "name": "forwardCurrent",
     "kind": "method",
     "owner": "CastSenderPlugin",
@@ -595,6 +689,16 @@
     "file": "index.ts",
     "exported": true,
     "name": "forwardPlayPause",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "forwardRaw",
     "kind": "method",
     "owner": "CastSenderPlugin",
     "visibility": "private"
@@ -644,6 +748,16 @@
     "package": "core",
     "file": "index.ts",
     "exported": true,
+    "name": "isAvailable",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
     "name": "isConnected",
     "kind": "method",
     "owner": "CastSenderPlugin",
@@ -654,10 +768,238 @@
     "package": "core",
     "file": "index.ts",
     "exported": true,
+    "name": "listenContext",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "listenToReceiver",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "mirrorVolume",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "nowPlayingMetadata",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "onSessionState",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "playerCastConfig",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "prepareSdk",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "pushLive",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "receiverContentType",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "receiverCustomData",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "receiverUrl",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "remoteSession",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "routesPlayback",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "screen",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "sendToReceiver",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "setAvailable",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "settleRemote",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "startSession",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "subscribeRemote",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "unsubscribeRemote",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
     "name": "use",
     "kind": "method",
     "owner": "CastSenderPlugin",
     "visibility": "public"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "watchContext",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "autoLoad",
+    "kind": "option",
+    "owner": "CastSenderOptions"
+  },
+  {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "brand",
+    "kind": "option",
+    "owner": "CastSenderOptions"
   },
   {
     "plugin": "core/cast-sender",
@@ -714,12 +1056,29 @@
     "owner": "CastSenderOptions"
   },
   {
+    "plugin": "core/cast-sender",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "screen",
+    "kind": "option",
+    "owner": "CastSenderOptions"
+  },
+  {
     "plugin": "core/embed",
     "package": "core",
     "file": "index.ts",
     "exported": true,
     "name": "embedPlugin",
     "kind": "const"
+  },
+  {
+    "plugin": "core/embed",
+    "package": "core",
+    "file": "index.ts",
+    "exported": false,
+    "name": "finiteNumber",
+    "kind": "function"
   },
   {
     "plugin": "core/embed",
@@ -1302,9 +1661,25 @@
     "plugin": "core/key-handler",
     "package": "core",
     "file": "index.ts",
+    "exported": false,
+    "name": "KEY_CODE_NAMES",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/key-handler",
+    "package": "core",
+    "file": "index.ts",
     "exported": true,
     "name": "keyHandlerPlugin",
     "kind": "const"
+  },
+  {
+    "plugin": "core/key-handler",
+    "package": "core",
+    "file": "index.ts",
+    "exported": false,
+    "name": "resolveKeyName",
+    "kind": "function"
   },
   {
     "plugin": "core/key-handler",
@@ -2468,7 +2843,23 @@
     "package": "core",
     "file": "adapters/cue-parser/vtt.ts",
     "exported": false,
+    "name": "NON_INLINE_TAG_RE",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "adapters/cue-parser/vtt.ts",
+    "exported": false,
     "name": "SPRITE_FRAGMENT_RE",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "adapters/cue-parser/vtt.ts",
+    "exported": false,
+    "name": "STRAY_TAG_OPEN_RE",
     "kind": "const"
   },
   {
@@ -2485,22 +2876,6 @@
     "file": "adapters/cue-parser/vtt.ts",
     "exported": false,
     "name": "TIMESTAMP_LINE_RE",
-    "kind": "const"
-  },
-  {
-    "plugin": "core/src",
-    "package": "core",
-    "file": "adapters/cue-parser/vtt.ts",
-    "exported": false,
-    "name": "TIMESTAMP_TAG_RE",
-    "kind": "const"
-  },
-  {
-    "plugin": "core/src",
-    "package": "core",
-    "file": "adapters/cue-parser/vtt.ts",
-    "exported": false,
-    "name": "UNRECOGNISED_TAG_RE",
     "kind": "const"
   },
   {
@@ -2619,6 +2994,14 @@
     "plugin": "core/src",
     "package": "core",
     "file": "adapters/element-factory/dom.ts",
+    "exported": false,
+    "name": "placeNextTo",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "adapters/element-factory/dom.ts",
     "exported": true,
     "name": "removeClasses",
     "kind": "function"
@@ -2710,6 +3093,16 @@
     "kind": "method",
     "owner": "EventEmitter",
     "visibility": "public"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "adapters/event-bus/default.ts",
+    "exported": true,
+    "name": "removeOnceWrapper",
+    "kind": "method",
+    "owner": "EventEmitter",
+    "visibility": "private"
   },
   {
     "plugin": "core/src",
@@ -2897,6 +3290,16 @@
     "kind": "method",
     "owner": "Logger",
     "visibility": "public"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "adapters/logger/default.ts",
+    "exported": true,
+    "name": "allSinks",
+    "kind": "method",
+    "owner": "Logger",
+    "visibility": "private"
   },
   {
     "plugin": "core/src",
@@ -4833,6 +5236,14 @@
     "plugin": "core/src",
     "package": "core",
     "file": "adapters/stream/registry.ts",
+    "exported": false,
+    "name": "BUILT_IN_STREAM_IDS",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "adapters/stream/registry.ts",
     "exported": true,
     "name": "dispose",
     "kind": "method",
@@ -4895,6 +5306,16 @@
     "file": "adapters/stream/registry.ts",
     "exported": true,
     "name": "resolve",
+    "kind": "method",
+    "owner": "StreamRegistry",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "adapters/stream/registry.ts",
+    "exported": true,
+    "name": "resolveCustom",
     "kind": "method",
     "owner": "StreamRegistry",
     "visibility": "public"
@@ -5093,6 +5514,14 @@
     "package": "core",
     "file": "adapters/translator/translator.ts",
     "exported": true,
+    "name": "isUnsafeTranslationKey",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "adapters/translator/translator.ts",
+    "exported": true,
     "name": "addTranslations",
     "kind": "method",
     "owner": "DefaultTranslator",
@@ -5218,6 +5647,14 @@
     "plugin": "core/src",
     "package": "core",
     "file": "core/auth-fetch/attempt.ts",
+    "exported": false,
+    "name": "sendVia",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/auth-fetch/attempt.ts",
     "exported": true,
     "name": "sleep",
     "kind": "function"
@@ -5290,6 +5727,14 @@
     "plugin": "core/src",
     "package": "core",
     "file": "core/auth-fetch/prepare.ts",
+    "exported": false,
+    "name": "guardAuthCallback",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/auth-fetch/prepare.ts",
     "exported": true,
     "name": "prepareAttempt",
     "kind": "function"
@@ -5301,6 +5746,14 @@
     "exported": false,
     "name": "resolveHeader",
     "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/chapters/fill-gaps.ts",
+    "exported": false,
+    "name": "CHAPTER_ABSORB_SECONDS",
+    "kind": "const"
   },
   {
     "plugin": "core/src",
@@ -5372,6 +5825,14 @@
     "file": "core/constructor.ts",
     "exported": false,
     "name": "_isHTMLDivElement",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/constructor.ts",
+    "exported": true,
+    "name": "claimPlayerInstance",
     "kind": "function"
   },
   {
@@ -5938,6 +6399,15 @@
     "package": "core",
     "file": "core/mixins/auth.ts",
     "exported": false,
+    "name": "_mediaAuthorization",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/auth.ts",
+    "exported": false,
     "name": "_rawAuth",
     "kind": "method",
     "owner": "literal"
@@ -6017,6 +6487,14 @@
     "plugin": "core/src",
     "package": "core",
     "file": "core/mixins/cast.ts",
+    "exported": true,
+    "name": "DEFAULT_CAST_RECEIVER_APP_ID",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/cast.ts",
     "exported": false,
     "name": "DEFAULT_CAST_SCRIPT",
     "kind": "const"
@@ -6057,7 +6535,7 @@
     "plugin": "core/src",
     "package": "core",
     "file": "core/mixins/cast.ts",
-    "exported": false,
+    "exported": true,
     "name": "_ensureCastLoaded",
     "kind": "function"
   },
@@ -6091,6 +6569,14 @@
     "file": "core/mixins/cast.ts",
     "exported": false,
     "name": "_isRemotePlaybackAvailable",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/cast.ts",
+    "exported": true,
+    "name": "castReceiverAppId",
     "kind": "function"
   },
   {
@@ -6369,6 +6855,14 @@
     "package": "core",
     "file": "core/mixins/lifecycle.ts",
     "exported": false,
+    "name": "_drainPluginQueue",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/lifecycle.ts",
+    "exported": false,
     "name": "_ensureStreamRegistry",
     "kind": "function"
   },
@@ -6386,6 +6880,14 @@
     "file": "core/mixins/lifecycle.ts",
     "exported": false,
     "name": "_initTranslator",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/lifecycle.ts",
+    "exported": false,
+    "name": "_isDisposing",
     "kind": "function"
   },
   {
@@ -6560,6 +7062,14 @@
     "plugin": "core/src",
     "package": "core",
     "file": "core/mixins/lifecycle.ts",
+    "exported": true,
+    "name": "stageErrorTier",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/lifecycle.ts",
     "exported": false,
     "name": "dispatching",
     "kind": "method",
@@ -6657,9 +7167,33 @@
     "plugin": "core/src",
     "package": "core",
     "file": "core/mixins/loading.ts",
+    "exported": false,
+    "name": "activeFades",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/loading.ts",
+    "exported": true,
+    "name": "callerReportedLoads",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/loading.ts",
     "exported": true,
     "name": "loadingMethods",
     "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/loading.ts",
+    "exported": true,
+    "name": "emitItemFailed",
+    "kind": "function"
   },
   {
     "plugin": "core/src",
@@ -6691,6 +7225,46 @@
   {
     "plugin": "core/src",
     "package": "core",
+    "file": "core/mixins/media-origins.ts",
+    "exported": true,
+    "name": "authorizeMediaOrigin",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-origins.ts",
+    "exported": false,
+    "name": "listedOrigins",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-origins.ts",
+    "exported": false,
+    "name": "originOf",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "AUDIO_APPLY_TIMEOUT_MS",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "DEFAULT_CHAPTER_FETCH_TIMEOUT_MS",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
     "file": "core/mixins/media-tracks.ts",
     "exported": false,
     "name": "DEFAULT_SUBTITLE_STYLE",
@@ -6700,9 +7274,33 @@
     "plugin": "core/src",
     "package": "core",
     "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "DESCRIPTION_CHANNEL",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "SUBTITLE_CHANNEL",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
     "exported": true,
     "name": "mediaTracksMethods",
     "kind": "const"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "_awaitAudioApply",
+    "kind": "function"
   },
   {
     "plugin": "core/src",
@@ -6741,7 +7339,23 @@
     "package": "core",
     "file": "core/mixins/media-tracks.ts",
     "exported": false,
+    "name": "_nativeSubtitleFormat",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
     "name": "_rawBackendSubtitleIndex",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "_remapSubtitleIdx",
     "kind": "function"
   },
   {
@@ -6765,7 +7379,31 @@
     "package": "core",
     "file": "core/mixins/media-tracks.ts",
     "exported": false,
+    "name": "_sidecarDescriptionTracks",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
     "name": "_sidecarSubtitleTracks",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "_srtToVtt",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "_startNativeSubtitle",
     "kind": "function"
   },
   {
@@ -6806,6 +7444,24 @@
     "file": "core/mixins/media-tracks.ts",
     "exported": false,
     "name": "_applyChapterGapFill",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "_audioTrackApplied",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "_disposeDescriptionSidecar",
     "kind": "method",
     "owner": "literal"
   },
@@ -6886,6 +7542,24 @@
     "package": "core",
     "file": "core/mixins/media-tracks.ts",
     "exported": false,
+    "name": "descriptionTrack",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "descriptionTracks",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
     "name": "nextChapter",
     "kind": "method",
     "owner": "literal"
@@ -6941,6 +7615,15 @@
     "file": "core/mixins/media-tracks.ts",
     "exported": false,
     "name": "seekToChapter",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/media-tracks.ts",
+    "exported": false,
+    "name": "setDescriptionTrack",
     "kind": "method",
     "owner": "literal"
   },
@@ -7164,6 +7847,14 @@
     "name": "visibilityState",
     "kind": "method",
     "owner": "literal"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/plugin-registration.ts",
+    "exported": false,
+    "name": "_inflightPlugins",
+    "kind": "const"
   },
   {
     "plugin": "core/src",
@@ -7804,6 +8495,15 @@
     "package": "core",
     "file": "core/mixins/stream-registration.ts",
     "exported": false,
+    "name": "resolveCustomStream",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/stream-registration.ts",
+    "exported": false,
     "name": "streams",
     "kind": "method",
     "owner": "literal"
@@ -7962,7 +8662,23 @@
     "package": "core",
     "file": "core/mixins/transport.ts",
     "exported": false,
+    "name": "_httpStatusOf",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/transport.ts",
+    "exported": false,
     "name": "_loadAndPlay",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/mixins/transport.ts",
+    "exported": false,
+    "name": "_loadWithAuthRetry",
     "kind": "function"
   },
   {
@@ -8148,6 +8864,14 @@
     "file": "core/plugin-translations.ts",
     "exported": true,
     "name": "loadPluginStaticTranslations",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/plugin-translations.ts",
+    "exported": true,
+    "name": "pluginLanguageChain",
     "kind": "function"
   },
   {
@@ -8634,6 +9358,14 @@
   {
     "plugin": "core/src",
     "package": "core",
+    "file": "core/resolved-url.ts",
+    "exported": true,
+    "name": "joinPrefix",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
     "file": "core/state.ts",
     "exported": false,
     "name": "_NOOP_TRANSITION",
@@ -8669,6 +9401,30 @@
     "file": "core/title-tokens.ts",
     "exported": true,
     "name": "interpolateTitleTokens",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/v1-compat.ts",
+    "exported": true,
+    "name": "installV1TranslationShims",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/v1-compat.ts",
+    "exported": true,
+    "name": "isV1TranslationEntryList",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/src",
+    "package": "core",
+    "file": "core/v1-compat.ts",
+    "exported": true,
+    "name": "v1DeprecationMessage",
     "kind": "function"
   },
   {
@@ -10879,6 +11635,22 @@
     "plugin": "core/tab-leader",
     "package": "core",
     "file": "index.ts",
+    "exported": false,
+    "name": "DEFAULT_SCOPE",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": false,
+    "name": "groups",
+    "kind": "const"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
     "exported": true,
     "name": "tabLeaderPlugin",
     "kind": "const"
@@ -10887,8 +11659,76 @@
     "plugin": "core/tab-leader",
     "package": "core",
     "file": "index.ts",
+    "exported": false,
+    "name": "groupLeads",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_acquire",
+    "kind": "method",
+    "owner": "TabLeaderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_applyLost",
+    "kind": "method",
+    "owner": "TabLeaderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_group",
+    "kind": "method",
+    "owner": "TabLeaderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_groupId",
+    "kind": "method",
+    "owner": "TabLeaderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_leaveGroup",
+    "kind": "method",
+    "owner": "TabLeaderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
     "exported": true,
     "name": "_supported",
+    "kind": "method",
+    "owner": "TabLeaderPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_tellOthers",
     "kind": "method",
     "owner": "TabLeaderPlugin",
     "visibility": "private"
@@ -10948,6 +11788,16 @@
     "package": "core",
     "file": "index.ts",
     "exported": true,
+    "name": "takeOver",
+    "kind": "method",
+    "owner": "TabLeaderPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
     "name": "use",
     "kind": "method",
     "owner": "TabLeaderPlugin",
@@ -10981,6 +11831,167 @@
     "owner": "TabLeaderOptions"
   },
   {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "scope",
+    "kind": "option",
+    "owner": "TabLeaderOptions"
+  },
+  {
+    "plugin": "core/tab-leader",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "takeOverOnPlay",
+    "kind": "option",
+    "owner": "TabLeaderOptions"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "frame-texture.ts",
+    "exported": false,
+    "name": "resampleRow",
+    "kind": "function"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "frame-texture.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "FrameDataTexture",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "frame-texture.ts",
+    "exported": true,
+    "name": "upload",
+    "kind": "method",
+    "owner": "FrameDataTexture",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "canvas",
+    "kind": "method",
+    "owner": "GpuSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "context",
+    "kind": "method",
+    "owner": "GpuSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "GpuSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "isLost",
+    "kind": "method",
+    "owner": "GpuSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "resize",
+    "kind": "method",
+    "owner": "GpuSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "scale",
+    "kind": "method",
+    "owner": "GpuSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "setScale",
+    "kind": "method",
+    "owner": "GpuSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "contextAttributes",
+    "kind": "option",
+    "owner": "GpuSurfaceOptions"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "onContextLost",
+    "kind": "option",
+    "owner": "GpuSurfaceOptions"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "onContextRestored",
+    "kind": "option",
+    "owner": "GpuSurfaceOptions"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "onUnsupported",
+    "kind": "option",
+    "owner": "GpuSurfaceOptions"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "gpu-surface.ts",
+    "exported": true,
+    "name": "scale",
+    "kind": "option",
+    "owner": "GpuSurfaceOptions"
+  },
+  {
     "plugin": "core/visualization",
     "package": "core",
     "file": "index.ts",
@@ -11003,6 +12014,36 @@
     "package": "core",
     "file": "index.ts",
     "exported": true,
+    "name": "_watchDocumentVisibility",
+    "kind": "method",
+    "owner": "VisualizationPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_watchViewport",
+    "kind": "method",
+    "owner": "VisualizationPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "createGpuSurface",
+    "kind": "method",
+    "owner": "VisualizationPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
     "name": "currentFrame",
     "kind": "method",
     "owner": "VisualizationPlugin",
@@ -11014,6 +12055,26 @@
     "file": "index.ts",
     "exported": true,
     "name": "dispose",
+    "kind": "method",
+    "owner": "VisualizationPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "gpuSurface",
+    "kind": "method",
+    "owner": "VisualizationPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "isActive",
     "kind": "method",
     "owner": "VisualizationPlugin",
     "visibility": "public"
@@ -11063,6 +12124,16 @@
     "package": "core",
     "file": "index.ts",
     "exported": true,
+    "name": "setActive",
+    "kind": "method",
+    "owner": "VisualizationPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
     "name": "setup",
     "kind": "method",
     "owner": "VisualizationPlugin",
@@ -11084,6 +12155,24 @@
     "file": "index.ts",
     "exported": true,
     "name": "clearBeforeRender",
+    "kind": "option",
+    "owner": "VisualizationOptions"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "pauseWhenHidden",
+    "kind": "option",
+    "owner": "VisualizationOptions"
+  },
+  {
+    "plugin": "core/visualization",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "pauseWhenOffscreen",
     "kind": "option",
     "owner": "VisualizationOptions"
   },
@@ -11118,6 +12207,16 @@
     "file": "index.ts",
     "exported": true,
     "name": "_loadPersisted",
+    "kind": "method",
+    "owner": "VolumeMemoryPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "core/volume-memory",
+    "package": "core",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_readLevel",
     "kind": "method",
     "owner": "VolumeMemoryPlugin",
     "visibility": "private"
@@ -11367,6 +12466,450 @@
   {
     "plugin": "music/cast-sender",
     "package": "music",
+    "file": "castBackend.ts",
+    "exported": false,
+    "name": "CAST_EVENTS",
+    "kind": "const"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": false,
+    "name": "CAST_EVENT_SET",
+    "kind": "const"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": false,
+    "name": "isCastEvent",
+    "kind": "function"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "analyserSource",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "attach",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "buffered",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "bufferedRanges",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "captureStream",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "casting",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "crossfade",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "currentTime",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "detach",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "disposeSecondary",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "duration",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "fire",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "getSinkId",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "load",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "loadSecondary",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "loaderState",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "mediaElement",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "mediaKeys",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "mute",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "off",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "on",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "onRemote",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "outputNode",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "outputProtectionState",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "pause",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "pauseLoader",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "play",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "playbackRate",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "primeSecondary",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "resumeLoader",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "secondaryGain",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "seekable",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setAuthHeaderProvider",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setMediaKeys",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setSinkId",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "state",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "stop",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "supportsCrossfade",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "unload",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "unmute",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "volume",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
     "file": "i18n/en.ts",
     "exported": false,
     "name": "translations",
@@ -11385,6 +12928,16 @@
     "package": "music",
     "file": "index.ts",
     "exported": true,
+    "name": "attachRemote",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
     "name": "buildMetadata",
     "kind": "method",
     "owner": "CastSenderPlugin",
@@ -11396,6 +12949,36 @@
     "file": "index.ts",
     "exported": true,
     "name": "defaultContentType",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "detachRemote",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "nowPlayingMetadata",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "music/cast-sender",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "routesPlayback",
     "kind": "method",
     "owner": "CastSenderPlugin",
     "visibility": "protected"
@@ -11929,6 +13512,16 @@
     "package": "music",
     "file": "adapters/audio-backend/html5-audio.ts",
     "exported": true,
+    "name": "stop",
+    "kind": "method",
+    "owner": "AudioElementBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "adapters/audio-backend/html5-audio.ts",
+    "exported": true,
     "name": "supportsCrossfade",
     "kind": "method",
     "owner": "AudioElementBackend",
@@ -12193,6 +13786,16 @@
     "package": "music",
     "file": "adapters/audio-backend/web-audio.ts",
     "exported": true,
+    "name": "stop",
+    "kind": "method",
+    "owner": "WebAudioBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "adapters/audio-backend/web-audio.ts",
+    "exported": true,
     "name": "supportsCrossfade",
     "kind": "method",
     "owner": "WebAudioBackend",
@@ -12250,6 +13853,14 @@
     "package": "music",
     "file": "index.ts",
     "exported": false,
+    "name": "SOURCE_MOUNT_ID",
+    "kind": "const"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "index.ts",
+    "exported": false,
     "name": "_instances",
     "kind": "const"
   },
@@ -12260,6 +13871,16 @@
     "exported": true,
     "name": "nmplayer",
     "kind": "function"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_backendCrossfade",
+    "kind": "method",
+    "owner": "NMMusicPlayer",
+    "visibility": "private"
   },
   {
     "plugin": "music/src",
@@ -12316,10 +13937,50 @@
     "package": "music",
     "file": "index.ts",
     "exported": true,
+    "name": "_rewireBackend",
+    "kind": "method",
+    "owner": "NMMusicPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_wireAutomaticCrossfade",
+    "kind": "method",
+    "owner": "NMMusicPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
     "name": "_wireBackend",
     "kind": "method",
     "owner": "NMMusicPlayer",
     "visibility": "private"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_wrapBackend",
+    "kind": "method",
+    "owner": "NMMusicPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "audioClock",
+    "kind": "method",
+    "owner": "NMMusicPlayer",
+    "visibility": "public"
   },
   {
     "plugin": "music/src",
@@ -12336,7 +13997,27 @@
     "package": "music",
     "file": "index.ts",
     "exported": true,
+    "name": "cancelCrossfade",
+    "kind": "method",
+    "owner": "NMMusicPlayer",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
     "name": "crossfadeTo",
+    "kind": "method",
+    "owner": "NMMusicPlayer",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "crossfadeToSource",
     "kind": "method",
     "owner": "NMMusicPlayer",
     "visibility": "public"
@@ -12360,14 +14041,6 @@
     "kind": "method",
     "owner": "MusicPreloadStrategy",
     "visibility": "public"
-  },
-  {
-    "plugin": "music/src",
-    "package": "music",
-    "file": "plugins/v1-compat.ts",
-    "exported": false,
-    "name": "isTranslationEntryList",
-    "kind": "function"
   },
   {
     "plugin": "music/src",
@@ -12454,6 +14127,15 @@
     "package": "music",
     "file": "types.ts",
     "exported": true,
+    "name": "at",
+    "kind": "option",
+    "owner": "CrossfadeOptions"
+  },
+  {
+    "plugin": "music/src",
+    "package": "music",
+    "file": "types.ts",
+    "exported": true,
     "name": "curve",
     "kind": "option",
     "owner": "CrossfadeOptions"
@@ -12477,6 +14159,1235 @@
     "owner": "CrossfadeOptions"
   },
   {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "transitionPlugin",
+    "kind": "const"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "abort",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "cancel",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "crossfadeAs",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "cutTo",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "emitPositionLoop",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "fadeMs",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "fileElapsedMs",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "nextStillFollows",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "onFileFailed",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "onFileStarted",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "onNextFailed",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "onNextStarted",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "plan",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "position",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "prepare",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "reset",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "use",
+    "kind": "method",
+    "owner": "TransitionPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "fadeMs",
+    "kind": "option",
+    "owner": "TransitionOptions"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "positionIntervalMs",
+    "kind": "option",
+    "owner": "TransitionOptions"
+  },
+  {
+    "plugin": "music/transition",
+    "package": "music",
+    "file": "index.ts",
+    "exported": true,
+    "name": "windowMs",
+    "kind": "option",
+    "owner": "TransitionOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "assSubtitlesPlugin",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "create",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "failure",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "files",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "follow",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "followSelection",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "followSurface",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "fonts",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "initialize",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "renderer",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "subtitle",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "use",
+    "kind": "method",
+    "owner": "AssSubtitlesPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "engineOptions",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "debug",
+    "kind": "option",
+    "owner": "AssSubtitlesOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "engine",
+    "kind": "option",
+    "owner": "AssSubtitlesOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "fallbackFont",
+    "kind": "option",
+    "owner": "AssSubtitlesOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "fontFetchConcurrency",
+    "kind": "option",
+    "owner": "AssSubtitlesOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "fonts",
+    "kind": "option",
+    "owner": "AssSubtitlesOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "lazyFileLoading",
+    "kind": "option",
+    "owner": "AssSubtitlesOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "legacyWorkerUrl",
+    "kind": "option",
+    "owner": "AssSubtitlesOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "options.ts",
+    "exported": true,
+    "name": "workerUrl",
+    "kind": "option",
+    "owner": "AssSubtitlesOptions"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "playback.ts",
+    "exported": true,
+    "name": "detach",
+    "kind": "method",
+    "owner": "SubtitlePlayback",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "playback.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "SubtitlePlayback",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "playback.ts",
+    "exported": true,
+    "name": "paint",
+    "kind": "method",
+    "owner": "SubtitlePlayback",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "playback.ts",
+    "exported": true,
+    "name": "reset",
+    "kind": "method",
+    "owner": "SubtitlePlayback",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "playback.ts",
+    "exported": true,
+    "name": "watch",
+    "kind": "method",
+    "owner": "SubtitlePlayback",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "rendererFetch.ts",
+    "exported": true,
+    "name": "rendererFetch",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "acquire",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "create",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "install",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "isStyled",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "load",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "reset",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "restart",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "select",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "start",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "session.ts",
+    "exported": true,
+    "name": "stopClock",
+    "kind": "method",
+    "owner": "SubtitleSession",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "surface.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "SubtitleSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "surface.ts",
+    "exported": true,
+    "name": "observeDensity",
+    "kind": "method",
+    "owner": "SubtitleSurface",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "surface.ts",
+    "exported": true,
+    "name": "reset",
+    "kind": "method",
+    "owner": "SubtitleSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "surface.ts",
+    "exported": true,
+    "name": "update",
+    "kind": "method",
+    "owner": "SubtitleSurface",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "track.ts",
+    "exported": true,
+    "name": "fontFiles",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "track.ts",
+    "exported": true,
+    "name": "trackInput",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/ass-subtitles",
+    "package": "video",
+    "file": "track.ts",
+    "exported": true,
+    "name": "withBase",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": false,
+    "name": "CAST_EVENTS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": false,
+    "name": "CAST_EVENT_SET",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": false,
+    "name": "isCastEvent",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "attach",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "audioTracks",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "bandwidthEstimate",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "buffered",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "bufferedRanges",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "cancelWarm",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "captureStream",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "casting",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "currentLevel",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "currentTime",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "detach",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "duration",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "fire",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "getSinkId",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "isLive",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "isPrerolled",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "load",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "loaderState",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "mediaElement",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "mediaKeys",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "mute",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "off",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "on",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "onRemote",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "outputProtectionState",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "pause",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "pauseLoader",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "play",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "playbackRate",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "prefetchAt",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "prerollAt",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "qualityLevels",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "resumeLoader",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "seekable",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setAudioTrack",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setAuthHeaderProvider",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setHdrOnSdrFallback",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setLiveSync",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setMediaKeys",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setPreferHlsJs",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setQuality",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setSinkId",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setStandbyDecoder",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setStreamResolver",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "setSubtitleTrack",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "state",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "stop",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "subtitleTracks",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "unload",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "unmute",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "videoHeight",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "videoWidth",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "volume",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "castBackend.ts",
+    "exported": true,
+    "name": "warm",
+    "kind": "method",
+    "owner": "CastBackend",
+    "visibility": "public"
+  },
+  {
     "plugin": "video/cast-sender",
     "package": "video",
     "file": "i18n/en.ts",
@@ -12497,6 +15408,16 @@
     "package": "video",
     "file": "index.ts",
     "exported": true,
+    "name": "attachRemote",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
     "name": "buildMetadata",
     "kind": "method",
     "owner": "CastSenderPlugin",
@@ -12508,6 +15429,26 @@
     "file": "index.ts",
     "exported": true,
     "name": "defaultContentType",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "detachRemote",
+    "kind": "method",
+    "owner": "CastSenderPlugin",
+    "visibility": "protected"
+  },
+  {
+    "plugin": "video/cast-sender",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "routesPlayback",
     "kind": "method",
     "owner": "CastSenderPlugin",
     "visibility": "protected"
@@ -13030,6 +15971,14 @@
     "file": "helpers/menus.ts",
     "exported": true,
     "name": "SUB_MENU_ID",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/desktop-ui",
+    "package": "video",
+    "file": "helpers/menus.ts",
+    "exported": false,
+    "name": "pickerBack",
     "kind": "const"
   },
   {
@@ -14527,6 +17476,14 @@
     "plugin": "video/desktop-ui",
     "package": "video",
     "file": "mixins/transportStateMethods.ts",
+    "exported": false,
+    "name": "LIVE_EDGE_SLACK_SECONDS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/desktop-ui",
+    "package": "video",
+    "file": "mixins/transportStateMethods.ts",
     "exported": true,
     "name": "transportStateMethods",
     "kind": "const"
@@ -14545,7 +17502,34 @@
     "package": "video",
     "file": "mixins/transportStateMethods.ts",
     "exported": false,
+    "name": "_isLive",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "video/desktop-ui",
+    "package": "video",
+    "file": "mixins/transportStateMethods.ts",
+    "exported": false,
+    "name": "_liveWindow",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "video/desktop-ui",
+    "package": "video",
+    "file": "mixins/transportStateMethods.ts",
+    "exported": false,
     "name": "applyDuration",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "video/desktop-ui",
+    "package": "video",
+    "file": "mixins/transportStateMethods.ts",
+    "exported": false,
+    "name": "applyLive",
     "kind": "method",
     "owner": "literal"
   },
@@ -14662,6 +17646,16 @@
     "package": "video",
     "file": "index.ts",
     "exported": true,
+    "name": "exchangeLicense",
+    "kind": "method",
+    "owner": "DrmPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/drm",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
     "name": "fetchLicense",
     "kind": "method",
     "owner": "DrmPlugin",
@@ -14676,6 +17670,16 @@
     "kind": "method",
     "owner": "DrmPlugin",
     "visibility": "public"
+  },
+  {
+    "plugin": "video/drm",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "openSession",
+    "kind": "method",
+    "owner": "DrmPlugin",
+    "visibility": "private"
   },
   {
     "plugin": "video/drm",
@@ -15123,427 +18127,6 @@
     "visibility": "protected"
   },
   {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "font-names.ts",
-    "exported": false,
-    "name": "NAME_IDS",
-    "kind": "const"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "font-names.ts",
-    "exported": false,
-    "name": "TTC_TAG",
-    "kind": "const"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "font-names.ts",
-    "exported": false,
-    "name": "collectFromNameTable",
-    "kind": "function"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "font-names.ts",
-    "exported": false,
-    "name": "decodeNameRecord",
-    "kind": "function"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "font-names.ts",
-    "exported": true,
-    "name": "readFontFamilyNames",
-    "kind": "function"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "font-names.ts",
-    "exported": false,
-    "name": "readTableDirectory",
-    "kind": "function"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "octopusPlugin",
-    "kind": "const"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "isFontEntry",
-    "kind": "function"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "applyActive",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "buildFontMap",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "destroy",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "dispose",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "public"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "fontNameFromUrl",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "fonts",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "public"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "initialize",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "public"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "load",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "loadCtor",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "renderer",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "public"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "resolveFontsForCurrent",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "resolveTrackUrl",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "revokeOwnedBlobs",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "private"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "subtitle",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "public"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "use",
-    "kind": "method",
-    "owner": "OctopusPlugin",
-    "visibility": "public"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "availableFonts",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "debug",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "debug",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "fallbackFont",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "fallbackFont",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "fonts",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "geometrySource",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "lazyFileLoading",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "lazyFileLoading",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "legacyWorkerUrl",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "legacyWorkerUrl",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "prescaleFactor",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "prescaleFactor",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "renderAhead",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "renderAhead",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "renderMode",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "renderMode",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "targetFps",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "targetFps",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "trackContent",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "video",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": false,
-    "name": "workerUrl",
-    "kind": "option",
-    "owner": "SubtitleOctopusCtorOptions"
-  },
-  {
-    "plugin": "video/octopus",
-    "package": "video",
-    "file": "index.ts",
-    "exported": true,
-    "name": "workerUrl",
-    "kind": "option",
-    "owner": "OctopusOptions"
-  },
-  {
     "plugin": "video/src",
     "package": "video",
     "file": "adapters/chapter-source/vtt-chapters.ts",
@@ -15664,10 +18247,268 @@
   {
     "plugin": "video/src",
     "package": "video",
+    "file": "adapters/thumbnail-source/vtt-sprite.ts",
+    "exported": true,
+    "name": "useFetchers",
+    "kind": "method",
+    "owner": "VttSpriteThumbnailSource",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
     "file": "adapters/video-backend/IVideoBackend.ts",
     "exported": true,
     "name": "VIDEO_BACKEND_KIND",
     "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/IVideoBackend.ts",
+    "exported": true,
+    "name": "forwardBuffer",
+    "kind": "option",
+    "owner": "LiveSyncOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/IVideoBackend.ts",
+    "exported": true,
+    "name": "maxCatchUpRate",
+    "kind": "option",
+    "owner": "LiveSyncOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/IVideoBackend.ts",
+    "exported": true,
+    "name": "targetLatency",
+    "kind": "option",
+    "owner": "LiveSyncOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-caption-drain.ts",
+    "exported": true,
+    "name": "drainCaptionCache",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-caption-drain.ts",
+    "exported": false,
+    "name": "isTimelineController",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-seek-prefetch.ts",
+    "exported": false,
+    "name": "DEFAULT_MAX_BYTES",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-seek-prefetch.ts",
+    "exported": true,
+    "name": "clear",
+    "kind": "method",
+    "owner": "SeekPrefetch",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-seek-prefetch.ts",
+    "exported": true,
+    "name": "isPrerolled",
+    "kind": "method",
+    "owner": "SeekPrefetch",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-seek-prefetch.ts",
+    "exported": true,
+    "name": "prefetch",
+    "kind": "method",
+    "owner": "SeekPrefetch",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-seek-prefetch.ts",
+    "exported": true,
+    "name": "authHeader",
+    "kind": "option",
+    "owner": "SeekPrefetchOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-seek-prefetch.ts",
+    "exported": true,
+    "name": "fetch",
+    "kind": "option",
+    "owner": "SeekPrefetchOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-seek-prefetch.ts",
+    "exported": true,
+    "name": "maxBytes",
+    "kind": "option",
+    "owner": "SeekPrefetchOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-seek-prefetch.ts",
+    "exported": true,
+    "name": "seconds",
+    "kind": "option",
+    "owner": "SeekPrefetchOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "createWarmLoader",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": false,
+    "name": "leadingResources",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": false,
+    "name": "parseAttributes",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": false,
+    "name": "pickAudioUri",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": false,
+    "name": "pickVariant",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": false,
+    "name": "resolveChild",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "warmKey",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "cancel",
+    "kind": "method",
+    "owner": "HlsWarmCache",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "take",
+    "kind": "method",
+    "owner": "HlsWarmCache",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "warm",
+    "kind": "method",
+    "owner": "HlsWarmCache",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "authHeader",
+    "kind": "option",
+    "owner": "WarmOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "fetch",
+    "kind": "option",
+    "owner": "WarmOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "maxBytes",
+    "kind": "option",
+    "owner": "WarmOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "preferredHeight",
+    "kind": "option",
+    "owner": "WarmOptions"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/hls-warm-cache.ts",
+    "exported": true,
+    "name": "segments",
+    "kind": "option",
+    "owner": "WarmOptions"
   },
   {
     "plugin": "video/src",
@@ -15690,7 +18531,7 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": false,
-    "name": "TIMESTAMP_TAG_RE",
+    "name": "DEFAULT_LIVE_FORWARD_BUFFER",
     "kind": "const"
   },
   {
@@ -15698,7 +18539,63 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": false,
-    "name": "UNRECOGNISED_INLINE_TAG_RE",
+    "name": "DEFAULT_LIVE_TARGET_LATENCY",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": false,
+    "name": "DEFAULT_MAX_CATCH_UP_RATE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": false,
+    "name": "NON_INLINE_TAG_RE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": false,
+    "name": "STANDBY_BUFFER_SECONDS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": false,
+    "name": "STANDBY_LANDED_SECONDS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": false,
+    "name": "STRAY_TAG_OPEN_RE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": false,
+    "name": "VIDEO_CODEC_RE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": false,
+    "name": "WARM_MAX_BYTES",
     "kind": "const"
   },
   {
@@ -15707,6 +18604,14 @@
     "file": "adapters/video-backend/html5.ts",
     "exported": false,
     "name": "humanCodec",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": false,
+    "name": "mergeCaptionRows",
     "kind": "function"
   },
   {
@@ -15752,7 +18657,57 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
+    "name": "_canStandby",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
     "name": "_classifyHdrLevels",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "_createStandbyElement",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "_createStandbyHls",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "_destroyCustomSource",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "_emitAudioTracks",
     "kind": "method",
     "owner": "Html5VideoBackend",
     "visibility": "private"
@@ -15783,6 +18738,16 @@
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
     "name": "_escalateHlsError",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "_maxCatchUpRate",
     "kind": "method",
     "owner": "Html5VideoBackend",
     "visibility": "private"
@@ -15842,6 +18807,26 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
+    "name": "_setLive",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "_swapToStandby",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
     "name": "_teardownAudioGraph",
     "kind": "method",
     "owner": "Html5VideoBackend",
@@ -15872,6 +18857,16 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
+    "name": "_useNativeHls",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
     "name": "_watchForConnectivityReturn",
     "kind": "method",
     "owner": "Html5VideoBackend",
@@ -15882,7 +18877,27 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
+    "name": "_watchTextTracks",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
     "name": "_wireHdrMatchMedia",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "_wireHls",
     "kind": "method",
     "owner": "Html5VideoBackend",
     "visibility": "private"
@@ -15942,7 +18957,27 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
+    "name": "cancelWarm",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
     "name": "currentLevel",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "currentTime",
     "kind": "method",
     "owner": "Html5VideoBackend",
     "visibility": "public"
@@ -16002,6 +19037,26 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
+    "name": "isLive",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "isPrerolled",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
     "name": "load",
     "kind": "method",
     "owner": "Html5VideoBackend",
@@ -16023,6 +19078,36 @@
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
     "name": "outputProtectionState",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "playbackRate",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "prefetchAt",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "prerollAt",
     "kind": "method",
     "owner": "Html5VideoBackend",
     "visibility": "public"
@@ -16072,7 +19157,47 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
+    "name": "setLiveSync",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "setPreferHlsJs",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
     "name": "setQuality",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "setStandbyDecoder",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
+    "name": "setStreamResolver",
     "kind": "method",
     "owner": "Html5VideoBackend",
     "visibility": "public"
@@ -16152,6 +19277,16 @@
     "package": "video",
     "file": "adapters/video-backend/html5.ts",
     "exported": true,
+    "name": "warm",
+    "kind": "method",
+    "owner": "Html5VideoBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/html5.ts",
+    "exported": true,
     "name": "wireElementEvents",
     "kind": "method",
     "owner": "Html5VideoBackend",
@@ -16170,6 +19305,30 @@
     "package": "video",
     "file": "adapters/video-backend/source-outage.ts",
     "exported": true,
+    "name": "MEDIA_ABSENT",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/source-outage.ts",
+    "exported": true,
+    "name": "NO_RETRIES",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/source-outage.ts",
+    "exported": true,
+    "name": "SERVER_ERROR",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/source-outage.ts",
+    "exported": true,
     "name": "SOURCE_OUTAGE_BACKOFF_MS",
     "kind": "const"
   },
@@ -16178,7 +19337,39 @@
     "package": "video",
     "file": "adapters/video-backend/source-outage.ts",
     "exported": true,
+    "name": "UNAUTHENTICATED",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/source-outage.ts",
+    "exported": true,
+    "name": "definiteFailureCode",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/source-outage.ts",
+    "exported": true,
+    "name": "isMediaAbsentStatus",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/source-outage.ts",
+    "exported": true,
     "name": "isOriginDownStatus",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/source-outage.ts",
+    "exported": true,
+    "name": "isServerErrorStatus",
     "kind": "function"
   },
   {
@@ -16196,6 +19387,63 @@
     "exported": true,
     "name": "sourceOutageRetryLimit",
     "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/standby-decoder.ts",
+    "exported": true,
+    "name": "STANDBY_TOLERANCE_SECONDS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/standby-decoder.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "StandbyDecoder",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/standby-decoder.ts",
+    "exported": true,
+    "name": "isReady",
+    "kind": "method",
+    "owner": "StandbyDecoder",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/standby-decoder.ts",
+    "exported": true,
+    "name": "prepare",
+    "kind": "method",
+    "owner": "StandbyDecoder",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/standby-decoder.ts",
+    "exported": true,
+    "name": "take",
+    "kind": "method",
+    "owner": "StandbyDecoder",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "adapters/video-backend/standby-decoder.ts",
+    "exported": true,
+    "name": "errorEvent",
+    "kind": "option",
+    "owner": "StandbyDecoderOptions"
   },
   {
     "plugin": "video/src",
@@ -16316,6 +19564,16 @@
     "package": "video",
     "file": "index.ts",
     "exported": true,
+    "name": "_mountPlatformSubscriptions",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
     "name": "_mountVideoRectObserver",
     "kind": "method",
     "owner": "NMVideoPlayer",
@@ -16336,7 +19594,67 @@
     "package": "video",
     "file": "index.ts",
     "exported": true,
+    "name": "_rewireBackend",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_selectDefaultAudio",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_selectDefaultSubtitle",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_teardownPlatformSubscriptions",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
     "name": "_teardownVideoRectObserver",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_wireBackend",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "_wrapBackend",
     "kind": "method",
     "owner": "NMVideoPlayer",
     "visibility": "private"
@@ -16406,6 +19724,26 @@
     "package": "video",
     "file": "index.ts",
     "exported": true,
+    "name": "isPrerolled",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "live",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
     "name": "normalizePlaylistItem",
     "kind": "method",
     "owner": "NMVideoPlayer",
@@ -16427,6 +19765,26 @@
     "file": "index.ts",
     "exported": true,
     "name": "playSegment",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "prefetchAt",
+    "kind": "method",
+    "owner": "NMVideoPlayer",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "index.ts",
+    "exported": true,
+    "name": "prerollAt",
     "kind": "method",
     "owner": "NMVideoPlayer",
     "visibility": "public"
@@ -16494,10 +19852,116 @@
   {
     "plugin": "video/src",
     "package": "video",
+    "file": "media-frames.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "MediaFrames",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "media-frames.ts",
+    "exported": true,
+    "name": "refresh",
+    "kind": "method",
+    "owner": "MediaFrames",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "media-frames.ts",
+    "exported": true,
+    "name": "request",
+    "kind": "method",
+    "owner": "MediaFrames",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "media-frames.ts",
+    "exported": true,
+    "name": "start",
+    "kind": "method",
+    "owner": "MediaFrames",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "media-frames.ts",
+    "exported": true,
+    "name": "submit",
+    "kind": "method",
+    "owner": "MediaFrames",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
     "file": "player/itemImage.ts",
     "exported": true,
     "name": "readItemImage",
     "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "player/next-item-warmup.ts",
+    "exported": false,
+    "name": "LEAVE_MARGIN_SECONDS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "player/next-item-warmup.ts",
+    "exported": false,
+    "name": "MIN_BUFFER_AHEAD_SECONDS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "player/next-item-warmup.ts",
+    "exported": true,
+    "name": "_cancel",
+    "kind": "method",
+    "owner": "NextItemWarmup",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "player/next-item-warmup.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "NextItemWarmup",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "player/next-item-warmup.ts",
+    "exported": true,
+    "name": "onItemChange",
+    "kind": "method",
+    "owner": "NextItemWarmup",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "player/next-item-warmup.ts",
+    "exported": true,
+    "name": "onTime",
+    "kind": "method",
+    "owner": "NextItemWarmup",
+    "visibility": "public"
   },
   {
     "plugin": "video/src",
@@ -16649,6 +20113,14 @@
     "plugin": "video/src",
     "package": "video",
     "file": "player/track-language-memory.ts",
+    "exported": false,
+    "name": "preferFullVariant",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "player/track-language-memory.ts",
     "exported": true,
     "name": "audioLanguage",
     "kind": "method",
@@ -16711,14 +20183,6 @@
     "file": "plugins/v1-compat.ts",
     "exported": false,
     "name": "hasTracksField",
-    "kind": "function"
-  },
-  {
-    "plugin": "video/src",
-    "package": "video",
-    "file": "plugins/v1-compat.ts",
-    "exported": false,
-    "name": "isTranslationEntryList",
     "kind": "function"
   },
   {
@@ -16863,6 +20327,22 @@
     "file": "types.ts",
     "exported": true,
     "name": "containedRect",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "types.ts",
+    "exported": true,
+    "name": "paintedRect",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/src",
+    "package": "video",
+    "file": "types.ts",
+    "exported": false,
+    "name": "pictureSize",
     "kind": "function"
   },
   {
@@ -17378,5 +20858,1669 @@
     "name": "infoDisplayMs",
     "kind": "option",
     "owner": "TvKeyHandlerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "POLL_MS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "RAISE_SETTLE_MS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "RESIZE_TRANSITION",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "SDK_URL",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "SECONDS_PER_HOUR",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "SECONDS_PER_MINUTE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "TOP_LAYER",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "sdkLoading",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "clockParam",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "embeddingHosts",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "loadSdk",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "applyVolume",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "audioTracks",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "barHeight",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "buffered",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "closeChannel",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "currentLevel",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "currentTime",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "dispose",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "duration",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "finish",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "holdQuality",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "load",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "makeRoomForControls",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "makeRoomForMenu",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "mute",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "onPause",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "onPlaying",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "outputProtectionState",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "pause",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "play",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "qualityLevels",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "raiseEmbed",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "renditions",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "reportDuration",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "reportQuality",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "setAudioTrack",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "setQuality",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "setSubtitleTrack",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "signal",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "state",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "stop",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "subtitleTracks",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "tick",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "unload",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "unmute",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "videoHeight",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "videoWidth",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": true,
+    "name": "volume",
+    "kind": "method",
+    "owner": "TwitchEmbedBackend",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "autoplay",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "channel",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "controls",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "height",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "muted",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "parent",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "time",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "video",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchEmbedBackend.ts",
+    "exported": false,
+    "name": "width",
+    "kind": "option",
+    "owner": "TwitchPlayerOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": false,
+    "name": "CHOICE_KEY",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": false,
+    "name": "MESSAGE_MS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": false,
+    "name": "PERCENT",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "announceChannelGone",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "announceRawStreamEnd",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "fillTitle",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "findStream",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "holdTallestLevel",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "installBackendFactory",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "installStreamResolver",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "playsRaw",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "resolveClipFile",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "skipPreloadOfTwitchItems",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "swapBackend",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "private"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "use",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "useTwitchPlayer",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "usesTwitchPlayer",
+    "kind": "method",
+    "owner": "TwitchPlugin",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "clientId",
+    "kind": "option",
+    "owner": "TwitchPluginOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "TwitchPlugin.ts",
+    "exported": true,
+    "name": "proxyUrl",
+    "kind": "option",
+    "owner": "TwitchPluginOptions"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "CLIP_QUERY",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": true,
+    "name": "clipStreamFactory",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "highestQuality",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": true,
+    "name": "lookUpClip",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "attach",
+    "kind": "method",
+    "owner": "ClipStream",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "create",
+    "kind": "method",
+    "owner": "literal"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "destroy",
+    "kind": "method",
+    "owner": "ClipStream",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "detach",
+    "kind": "method",
+    "owner": "ClipStream",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "off",
+    "kind": "method",
+    "owner": "ClipStream",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "on",
+    "kind": "method",
+    "owner": "ClipStream",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "clip.ts",
+    "exported": false,
+    "name": "state",
+    "kind": "method",
+    "owner": "ClipStream",
+    "visibility": "public"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "gql.ts",
+    "exported": false,
+    "name": "GQL_URL",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "gql.ts",
+    "exported": false,
+    "name": "WEB_CLIENT_ID",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "gql.ts",
+    "exported": true,
+    "name": "postGql",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/af.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ar.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/bg.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/bn.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ca.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/cs.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/cy.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/da.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/de.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/el.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/en.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/es.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/et.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/eu.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/fa.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/fi.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/fr.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ga.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/gl.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/gu.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/he.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/hi.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/hr.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/hu.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/hy.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/id.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/is.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/it.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ja.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ka.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/kk.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/km.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/kn.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ko.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ku.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ky.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/lo.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/lt.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/lv.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/mk.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ml.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/mn.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/mr.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ms.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/my.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/nb.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ne.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/nl.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/nn.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/no.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/oc.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/pa.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/pl.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/pt-BR.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/pt.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ro.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ru.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/si.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/sk.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/sl.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/sq.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/sr.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/sv.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/sw.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ta.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/te.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/tg.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/th.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/tl.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/tr.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/uk.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/ur.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/uz.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/vi.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/xh.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/yo.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/zh-TW.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/zh.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "i18n/zu.ts",
+    "exported": false,
+    "name": "translations",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "metadata.ts",
+    "exported": false,
+    "name": "CHANNEL_TITLE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "metadata.ts",
+    "exported": false,
+    "name": "CLIP_TITLE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "metadata.ts",
+    "exported": false,
+    "name": "VIDEO_TITLE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "metadata.ts",
+    "exported": true,
+    "name": "lookUpTitle",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "stream.ts",
+    "exported": false,
+    "name": "CHANNEL_TOKEN",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "stream.ts",
+    "exported": false,
+    "name": "USHER_URL",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "stream.ts",
+    "exported": true,
+    "name": "lookUpLiveStream",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "stream.ts",
+    "exported": true,
+    "name": "proxiedUrl",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "CLIP_HOST",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "CLOCK_PATTERN",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "PLAYER_HOST",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "RESERVED_PATHS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "SECONDS_PER_HOUR",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "SECONDS_PER_MINUTE",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "SLICE_SCHEME",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "WEB_HOSTS",
+    "kind": "const"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "parseClipHostUrl",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "parseOffset",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "parsePlayerUrl",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": true,
+    "name": "parseTwitchUrl",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "parseWebUrl",
+    "kind": "function"
+  },
+  {
+    "plugin": "video/twitch",
+    "package": "video",
+    "file": "url.ts",
+    "exported": false,
+    "name": "video",
+    "kind": "function"
   }
 ]

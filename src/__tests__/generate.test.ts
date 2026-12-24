@@ -40,7 +40,7 @@ describe('buildContract', () => {
     // measured against this file. One representative per package, so the test
     // fails if the extractor is ever narrowed again.
     expect(contract.errors).toContain('core:lifecycle/use-plugin-after-dispose'); // core
-    expect(contract.errors).toContain('plugin:octopus/load-failed'); // video, the ASS renderer
+    expect(contract.errors).toContain('libass:engine/crashed'); // video, the ASS renderer
     expect(contract.errors).toContain('core:player/crossfade-unsupported'); // music
   });
 

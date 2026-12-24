@@ -51,12 +51,10 @@ export function readPluginSurface(path: string = PLUGIN_SURFACE): PluginDeclarat
 // Web class name -> the native class that answers it.
 //
 // Only where the two genuinely differ. A native plugin usually carries the web
-// name, and where it does not the reason is on the native side — the ASS
-// renderer is not named for a JavaScript library, and video and music need
-// distinct classes where the web has one per package. Left unmapped, every one
-// of these reads as an unported plugin, which is the opposite of true.
+// name, and where it does not the reason is on the native side: video and music
+// need distinct classes where the web has one per package. Left unmapped, every
+// one of these reads as an unported plugin, which is the opposite of true.
 const ALIASES: Record<string, string[]> = {
-  OctopusPlugin: ['SubtitlePlugin'],
   CastSenderPlugin: ['VideoCastPlugin', 'MusicConnectPlugin', 'CastSender'],
   KeyHandlerPlugin: ['KeyHandlerPlugin', 'VideoKeyHandlerPlugin', 'MusicKeyHandlerPlugin'],
   TvKeyHandlerPlugin: ['TvKeyHandlerPlugin'],
