@@ -1,8 +1,8 @@
 {
-  "version": "2.16.0",
+  "version": "2.16.1",
   "provenance": {
-    "version": "2.16.0",
-    "commit": "5a62eb17",
+    "version": "2.16.1",
+    "commit": "7087767f",
     "commitsAheadOfTag": 0,
     "dirty": false
   },
@@ -704,7 +704,7 @@
     },
     {
       "name": "subtitle",
-      "payload": "{ track: number | null }",
+      "payload": "{ track: number | null; itemChange?: true }",
       "map": "base"
     },
     {
