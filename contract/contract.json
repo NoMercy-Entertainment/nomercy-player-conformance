@@ -2,8 +2,8 @@
   "version": "2.16.1",
   "provenance": {
     "version": "2.16.1",
-    "commit": "7087767f",
-    "commitsAheadOfTag": 0,
+    "commit": "28abe6a9",
+    "commitsAheadOfTag": 42,
     "dirty": false
   },
   "events": [
@@ -653,6 +653,21 @@
       "map": "base"
     },
     {
+      "name": "source:chosen",
+      "payload": "SourceChosen",
+      "map": "base"
+    },
+    {
+      "name": "source:refused",
+      "payload": "SourceRefused",
+      "map": "base"
+    },
+    {
+      "name": "source:switched",
+      "payload": "SourceSwitched",
+      "map": "base"
+    },
+    {
       "name": "stop",
       "payload": "ActionOptions",
       "map": "base"
@@ -860,6 +875,11 @@
     {
       "name": "pip",
       "payload": "{ active: boolean }",
+      "map": "video"
+    },
+    {
+      "name": "previews",
+      "payload": "{ url: string | undefined }",
       "map": "video"
     },
     {
@@ -1181,6 +1201,16 @@
       ]
     },
     {
+      "name": "capabilities",
+      "signature": "() => Promise<PlaybackCapabilities>",
+      "player": "music",
+      "group": "core/abr",
+      "kind": "method",
+      "arities": [
+        0
+      ]
+    },
+    {
       "name": "castState",
       "signature": "() => CastState",
       "player": "music",
@@ -1400,6 +1430,16 @@
         0,
         1,
         2
+      ]
+    },
+    {
+      "name": "judge",
+      "signature": "(source: SourceVersion | RequestableSource) => Promise<Verdicts>",
+      "player": "music",
+      "group": "core/abr",
+      "kind": "method",
+      "arities": [
+        1
       ]
     },
     {
@@ -2572,6 +2612,16 @@
       ]
     },
     {
+      "name": "capabilities",
+      "signature": "() => Promise<PlaybackCapabilities>",
+      "player": "video",
+      "group": "core/abr",
+      "kind": "method",
+      "arities": [
+        0
+      ]
+    },
+    {
       "name": "castState",
       "signature": "() => CastState",
       "player": "video",
@@ -2841,6 +2891,16 @@
         0,
         1,
         2
+      ]
+    },
+    {
+      "name": "judge",
+      "signature": "(source: SourceVersion | RequestableSource) => Promise<Verdicts>",
+      "player": "video",
+      "group": "core/abr",
+      "kind": "method",
+      "arities": [
+        1
       ]
     },
     {
@@ -3454,6 +3514,16 @@
       ]
     },
     {
+      "name": "replaceSidecarTracks",
+      "signature": "(input: SidecarTracksInput) => Promise<void>",
+      "player": "video",
+      "group": "video/player",
+      "kind": "method",
+      "arities": [
+        1
+      ]
+    },
+    {
       "name": "resolveCueParser",
       "signature": "(url: string) => ICueParser | undefined",
       "player": "video",
@@ -3942,14 +4012,17 @@
     "core:auth/request-build-failed",
     "core:auth/unauthenticated",
     "core:drm/license-url-missing",
+    "core:drm/output-not-protected",
     "core:lifecycle/already-setup",
     "core:lifecycle/cleanup-failed",
     "core:lifecycle/use-plugin-after-dispose",
     "core:media-tracks/no-active-item",
     "core:media/codec-unsupported",
+    "core:media/decode-fatal-all",
     "core:media/hls-unsupported",
     "core:media/load-failed",
     "core:media/missing-url",
+    "core:media/nothing-left",
     "core:network/aborted",
     "core:network/bad-gateway",
     "core:network/client-error",
@@ -4011,10 +4084,22 @@
   ],
   "types": [
     {
+      "name": "AcceptedReason",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
       "name": "AddClasses",
       "kind": "interface",
       "area": "adapters",
       "file": "adapters/element-factory/dom.ts"
+    },
+    {
+      "name": "AnsweredVariant",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/variant-ranking.ts"
     },
     {
       "name": "AppendTo",
@@ -4057,6 +4142,24 @@
       "kind": "type",
       "area": "adapters",
       "file": "adapters/media-element/backend-state.ts"
+    },
+    {
+      "name": "CombinationReason",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "ComparedValue",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "Container",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
     },
     {
       "name": "CreateElement",
@@ -4111,6 +4214,24 @@
       "kind": "interface",
       "area": "adapters",
       "file": "adapters/translator/ITranslator.ts"
+    },
+    {
+      "name": "DeviceMoveCall",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/device-watch.ts"
+    },
+    {
+      "name": "DeviceWatch",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/device-watch.ts"
+    },
+    {
+      "name": "DeviceWatchRules",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/device-watch.ts"
     },
     {
       "name": "DisplayRangeProbe",
@@ -4183,6 +4304,24 @@
       "kind": "class",
       "area": "adapters",
       "file": "adapters/stream/hls.ts"
+    },
+    {
+      "name": "HostQuestions",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/playback-host.ts"
+    },
+    {
+      "name": "HostReply",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-host.ts"
+    },
+    {
+      "name": "HostState",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/host-state.ts"
     },
     {
       "name": "ICapabilitiesProbe",
@@ -4371,6 +4510,24 @@
       "file": "adapters/storage/indexed-db.ts"
     },
     {
+      "name": "JudgeContext",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
+      "name": "JudgedSource",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-ranking.ts"
+    },
+    {
+      "name": "JudgedVerdicts",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
       "name": "LazyTranslationLoader",
       "kind": "type",
       "area": "adapters",
@@ -4425,6 +4582,36 @@
       "file": "adapters/cue-parser/lrc.ts"
     },
     {
+      "name": "MeasuredMemory",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/measured-memory.ts"
+    },
+    {
+      "name": "MeasuredMemoryOptions",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/measured-memory.ts"
+    },
+    {
+      "name": "MeasuredPart",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
+      "name": "MeasuredResult",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
+      "name": "MeasuredResults",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
       "name": "MediaElementBackend",
       "kind": "class",
       "area": "adapters",
@@ -4443,6 +4630,12 @@
       "file": "adapters/media-list/IMediaList.ts"
     },
     {
+      "name": "MediaSupportProbe",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-host.ts"
+    },
+    {
       "name": "MemoryStorageBackend",
       "kind": "class",
       "area": "adapters",
@@ -4453,6 +4646,12 @@
       "kind": "interface",
       "area": "adapters",
       "file": "adapters/media-element/MediaElementBackend.ts"
+    },
+    {
+      "name": "NamedVerdicts",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/playback-capabilities.ts"
     },
     {
       "name": "NetworkTranslationLoader",
@@ -4473,6 +4672,84 @@
       "file": "adapters/platform/IPlatform.ts"
     },
     {
+      "name": "OfferAnswer",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-ranking.ts"
+    },
+    {
+      "name": "OfferSession",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/offer-session.ts"
+    },
+    {
+      "name": "OfferSessionOptions",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/offer-session.ts"
+    },
+    {
+      "name": "OpenSource",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/offer-session.ts"
+    },
+    {
+      "name": "OutputAnswer",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-host.ts"
+    },
+    {
+      "name": "OutputNames",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/output-names.ts"
+    },
+    {
+      "name": "Part",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "PictureBox",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-ranking.ts"
+    },
+    {
+      "name": "PlaybackCapabilities",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-capabilities.ts"
+    },
+    {
+      "name": "PlaybackHost",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-host.ts"
+    },
+    {
+      "name": "PlaybackSample",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-watch.ts"
+    },
+    {
+      "name": "PlaybackWatch",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/playback-watch.ts"
+    },
+    {
+      "name": "PlaybackWatchLimits",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-watch.ts"
+    },
+    {
       "name": "PreloadAsset",
       "kind": "interface",
       "area": "adapters",
@@ -4483,6 +4760,30 @@
       "kind": "interface",
       "area": "adapters",
       "file": "adapters/preload/default.ts"
+    },
+    {
+      "name": "ProcessorLoad",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/processor-load.ts"
+    },
+    {
+      "name": "Proof",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "PropertyReason",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "RankingPane",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-ranking.ts"
     },
     {
       "name": "RealtimeFactory",
@@ -4497,16 +4798,148 @@
       "file": "adapters/realtime/IRealtimeChannel.ts"
     },
     {
+      "name": "ReasonCode",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "RequestableSource",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
+      "name": "RequestedSource",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
       "name": "ResolvedUrl",
       "kind": "interface",
       "area": "adapters",
       "file": "adapters/url-resolver/IUrlResolver.ts"
     },
     {
+      "name": "Restriction",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
+      "name": "RestrictionReason",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
       "name": "RetryConfig",
       "kind": "interface",
       "area": "adapters",
       "file": "adapters/retry-policy/IRetryPolicy.ts"
+    },
+    {
+      "name": "ScreenAnswer",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-host.ts"
+    },
+    {
+      "name": "ScreenContext",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
+      "name": "SoundFacts",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
+      "name": "SoundFailure",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
+      "name": "SoundGraph",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/playback-host.ts"
+    },
+    {
+      "name": "SourceChosen",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-events.ts"
+    },
+    {
+      "name": "SourceFailure",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/source-failure.ts"
+    },
+    {
+      "name": "SourceJudge",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
+      "name": "SourceJudgeOptions",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-judge.ts"
+    },
+    {
+      "name": "SourceMove",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/offer-session.ts"
+    },
+    {
+      "name": "SourceOffer",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
+      "name": "SourceRefused",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-events.ts"
+    },
+    {
+      "name": "SourceRequest",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
+      "name": "SourceRequestReason",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
+      "name": "SourceRequester",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
+      "name": "SourceSwitched",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-events.ts"
+    },
+    {
+      "name": "SourceVersion",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
     },
     {
       "name": "StreamCapabilities",
@@ -4575,10 +5008,22 @@
       "file": "adapters/stream/IStreamSource.ts"
     },
     {
+      "name": "TargetRequests",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/target-requests.ts"
+    },
+    {
       "name": "TransitionContext",
       "kind": "interface",
       "area": "adapters",
       "file": "adapters/preload/default.ts"
+    },
+    {
+      "name": "UnknownReason",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
     },
     {
       "name": "UrlCategory",
@@ -4603,6 +5048,84 @@
       "kind": "interface",
       "area": "adapters",
       "file": "adapters/cue-parser/vtt.ts"
+    },
+    {
+      "name": "Value",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "VariantCapabilities",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/variant-capabilities.ts"
+    },
+    {
+      "name": "VariantCapabilitiesOptions",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/variant-capabilities.ts"
+    },
+    {
+      "name": "VariantPane",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/variant-ranking.ts"
+    },
+    {
+      "name": "Verdict",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "Verdicts",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/verdicts.ts"
+    },
+    {
+      "name": "VideoAnswer",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/video-verdict.ts"
+    },
+    {
+      "name": "VideoAsker",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/video-verdict.ts"
+    },
+    {
+      "name": "VideoCodec",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/codec-strings.ts"
+    },
+    {
+      "name": "VideoFacts",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
+      "name": "VideoJudge",
+      "kind": "class",
+      "area": "adapters",
+      "file": "adapters/quality/video-verdict.ts"
+    },
+    {
+      "name": "VideoRange",
+      "kind": "type",
+      "area": "adapters",
+      "file": "adapters/quality/source-offer.ts"
+    },
+    {
+      "name": "VideoVariant",
+      "kind": "interface",
+      "area": "adapters",
+      "file": "adapters/quality/variant-capabilities.ts"
     },
     {
       "name": "AudioGraphEvents",
