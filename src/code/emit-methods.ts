@@ -351,6 +351,19 @@ export function typescriptDefaultsFile(defaults: MethodSubject['defaults']): str
   return [COPYRIGHT, HEADER, typescriptDefaults(defaults)].join('\n');
 }
 
+function webSettings(subject: MethodSubject): string[] {
+  const settings = subject.settings?.filter((setting) => !setting.missing?.web) ?? [];
+
+  if (!settings.length)
+    return [];
+
+  const name = subject.id.replace(/Methods$/, 'Settings');
+  const fields = settings.map((setting) =>
+    `  /** ${setting.meaning} */\n  ${setting.name}?: ${typeof setting.fallback};`);
+
+  return [`export interface ${name} {`, ...fields, '}', ''];
+}
+
 export function typescriptMethods(subject: MethodSubject): string {
   const values: string = typescriptDefaults(subject.defaults);
 
@@ -366,6 +379,7 @@ export function typescriptMethods(subject: MethodSubject): string {
     ...webImportBlock(subject),
     '',
     ...(values ? [values] : []),
+    ...webSettings(subject),
     ...composedInterface(subject, item),
     ...own,
   ].join('\n');

@@ -1,4 +1,5 @@
 import type { PlatformId } from './model';
+import type { MethodDefault } from './methods/model';
 
 /** A setting an app can give, with the value the players use when it does not. */
 export interface Setting {
@@ -13,6 +14,19 @@ const NATIVE: readonly PlatformId[] = ['jvm', 'android', 'ios', 'tvos'];
 function onWebOnly(reason: string): Partial<Record<PlatformId, string>> {
   return Object.fromEntries(NATIVE.map(platform => [platform, reason]));
 }
+
+export const SKIP_SECONDS = {
+  name: 'SKIP_SECONDS',
+  value: 10,
+  type: 'number',
+  meaning: 'The initial relative seek distance in seconds when setup omits a valid step.',
+} as const satisfies MethodDefault;
+
+export const SEEK_STEP = {
+  name: 'seekStep',
+  fallback: SKIP_SECONDS.value,
+  meaning: 'Positive finite seconds for rewind and forward. Otherwise use SKIP_SECONDS at setup.',
+} as const satisfies Setting;
 
 /** The fields of `recoveryLimits`, in the order both players declare them. */
 export const RECOVERY_LIMITS: readonly Setting[] = [

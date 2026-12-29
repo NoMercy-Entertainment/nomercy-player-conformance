@@ -1,11 +1,7 @@
-import type { MethodArg, MethodDefault, MethodEntry, MethodForm, MethodSubject, ValueType } from './model';
+import { SEEK_STEP, SKIP_SECONDS } from '../settings';
+import { does, method, reads, sets } from './forms';
+import type { MethodArg, MethodDefault, MethodEntry, MethodForm, MethodSubject } from './model';
 
-const SKIP_SECONDS: MethodDefault = {
-  name: 'SKIP_SECONDS',
-  value: 10,
-  type: 'number',
-  meaning: 'Rewind, forward and every control that skips move this many seconds without a number.',
-};
 const VOLUME_STEP: MethodDefault = {
   name: 'VOLUME_STEP',
   value: 5,
@@ -21,23 +17,12 @@ const CROSSFADE_SECONDS: MethodDefault = {
 
 const OPTIONS: MethodArg = { name: 'opts', type: 'options', optional: true };
 const NATIVE_OPTIONS: MethodArg = { ...OPTIONS, missing: { web: 'The web method takes no options.' } };
-const SECONDS: MethodArg = { name: 'seconds', type: 'number', default: SKIP_SECONDS };
+const SECONDS = { name: 'seconds', type: 'number' } as const satisfies MethodArg;
+const DISTANCE = { ...SECONDS, optional: true } as const satisfies MethodArg;
 const STEP: MethodArg = { name: 'step', type: 'int', default: VOLUME_STEP };
-
-function reads(gives: ValueType): MethodForm {
-  return { args: [], gives };
-}
-
-function does(...args: MethodArg[]): MethodForm {
-  return { args, gives: 'done' };
-}
 
 function fires(...args: MethodArg[]): MethodForm {
   return { args, gives: 'done', webReturnsNothing: true };
-}
-
-function method(id: string, meaning: string, ...forms: MethodForm[]): MethodEntry {
-  return { id, meaning, forms };
 }
 
 const TRANSPORT: readonly MethodEntry[] = [
@@ -46,12 +31,22 @@ const TRANSPORT: readonly MethodEntry[] = [
   method('stop', 'Stop playback and release the source.', does(OPTIONS)),
   method('togglePlayback', 'Pause when playing, play when not.', does(OPTIONS)),
   method('restart', 'Go to the start and play.', does(OPTIONS)),
-  method('rewind', 'Seek back by a number of seconds.', does(SECONDS, OPTIONS)),
-  method('forward', 'Seek ahead by a number of seconds.', does(SECONDS, OPTIONS)),
+  {
+    id: SEEK_STEP.name,
+    meaning: 'Read the step in seconds or set it. Only positive finite numbers are accepted.',
+    forms: [reads('number'), sets(SECONDS)],
+  },
+  method('rewind', 'Seek back by the given seconds or seekStep().', does(DISTANCE, OPTIONS)),
+  method('forward', 'Seek ahead by the given seconds or seekStep().', does(DISTANCE, OPTIONS)),
 ];
 
 const TIME: readonly MethodEntry[] = [
-  method('time', 'The position in seconds; with a value, seek to it.', reads('number'), does({ name: 'seconds', type: 'number' }, OPTIONS)),
+  method(
+    'time',
+    'The position in seconds; with a value, seek to it.',
+    reads('number'),
+    does(SECONDS, OPTIONS),
+  ),
   method('duration', 'The length of the item in seconds, 0 while unknown.', reads('number')),
   method('timeData', 'Position, duration, buffered, remaining and percentage in one reading.', reads('timeState')),
   method('buffered', 'The position in seconds that the buffered data reaches.', reads('number')),
@@ -92,4 +87,5 @@ export const PLAYBACK: MethodSubject = {
     { id: 'StateMethods', methods: STATE },
   ],
   defaults: [SKIP_SECONDS, VOLUME_STEP, CROSSFADE_SECONDS],
+  settings: [SEEK_STEP],
 };

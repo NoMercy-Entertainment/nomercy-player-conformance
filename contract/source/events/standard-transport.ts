@@ -1,4 +1,5 @@
 import type { EventEntry } from './model';
+import { SEEK_STEP } from '../settings';
 
 export const STANDARD_TRANSPORT: readonly EventEntry[] = [
   {
@@ -42,6 +43,17 @@ export const STANDARD_TRANSPORT: readonly EventEntry[] = [
     meaning: 'The item played to its end.',
     web: 'void',
     native: { key: 'Ended', type: 'Unit' },
+  },
+  {
+    map: 'base',
+    id: SEEK_STEP.name,
+    meaning: 'Only a changed step emits its value. Setup, repeats and invalid writes are silent.',
+    web: '{ seconds: number }',
+    native: {
+      key: 'SeekStep',
+      type: 'SeekStepChange',
+      payload: ['val seconds: Double'],
+    },
   },
   {
     map: 'base',

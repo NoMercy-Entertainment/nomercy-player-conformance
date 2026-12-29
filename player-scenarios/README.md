@@ -43,6 +43,8 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | `history` | The names of the old bugs this guards. |
 | `served` on a subtitle in `items.json` | How the server answers that file: `missing`, `never`, `late` (after 5 seconds) or `broken` (not a subtitle file). Without it, the file comes. |
 | `setup.signedIn` | The player is set up with a made-up sign-in. |
+| `setup.seekStep` | Initial skip distance in seconds. |
+| `then.state.seekStep` | The value read from `seekStep()` after the last step. |
 | `steps.call` | A method of the public API, with `value` or `items`. |
 | `steps.refuse` | A listener says no to this `before` event. |
 | `steps.engine` | A fact from the engine. `fails` takes `what` and, for a server answer, `status`. No `status` means no answer at all. |

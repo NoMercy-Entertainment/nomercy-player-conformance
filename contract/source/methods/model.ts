@@ -1,3 +1,5 @@
+import type { Setting } from '../settings';
+
 /** The native players share one source, so they are one side. */
 export type Side = 'web' | 'native';
 
@@ -171,6 +173,7 @@ export interface MethodSubject {
   readonly meaning: string;
   readonly groups: readonly MethodGroup[];
   readonly defaults: readonly MethodDefault[];
+  readonly settings?: readonly Setting[];
   /** The web interface takes the item type of the queue. */
   readonly generic?: true;
   /** Only this player has the subject; without it, core has it for both players. */
