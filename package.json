@@ -6,6 +6,8 @@
   "packageManager": "yarn@4.18.1",
   "scripts": {
     "generate": "tsx src/generate.ts",
+    "generate:code": "tsx src/generate-code.ts",
+    "check:code": "tsx src/generate-code.ts --check",
     "check": "tsx src/check-drift.ts",
     "test": "vitest run",
     "check:release": "tsx src/check-drift.ts --require-released"
