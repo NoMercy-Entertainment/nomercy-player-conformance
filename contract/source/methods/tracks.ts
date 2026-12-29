@@ -1,4 +1,11 @@
-import type { MethodArg, MethodEntry, MethodForm, MethodSubject, ValueType } from './model';
+import type { MethodArg, MethodDefault, MethodEntry, MethodForm, MethodSubject, ValueType } from './model';
+
+const CHAPTER_RESTART_SECONDS: MethodDefault = {
+  name: 'CHAPTER_RESTART_SECONDS',
+  value: 3,
+  type: 'number',
+  meaning: 'Previous chapter goes to the chapter before up to this many seconds into one, and restarts it later.',
+};
 
 const OPTIONS: MethodArg = { name: 'opts', type: 'options', optional: true };
 const NATIVE_OPTIONS: MethodArg = { ...OPTIONS, missing: { web: 'The web method takes no options.' } };
@@ -64,7 +71,7 @@ export const TRACKS: MethodSubject = {
     { id: 'AudioTrackMethods', methods: AUDIO },
     { id: 'ChapterMethods', methods: CHAPTERS },
   ],
-  defaults: [],
+  defaults: [CHAPTER_RESTART_SECONDS],
 };
 
 const SUBTITLES: readonly MethodEntry[] = [
