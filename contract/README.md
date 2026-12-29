@@ -28,3 +28,6 @@ the written event maps.
   itself with the class name of its engine.
 - A code is in the source when a player writes it. An example in a comment does not count.
 - An event has one name on both sides, and it is the name web uses.
+- `wholeFileLimitBytes`: native has a default limit from the device's heap (JVM and Android
+  `maxMemory / 8`, Apple physical memory `/ 32`, never under the set value), because the app
+  dies there otherwise. Web has none for a plain whole read, so nothing that plays today stops.
