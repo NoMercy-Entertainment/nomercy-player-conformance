@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
-import { REPO_ROOT } from './paths';
+import { PLAYER_KMP } from './paths';
 
 // The Swift drop-in binds to a protocol, not to the engine. That protocol is the
 // one place a native port can drift from the contract without anything failing
@@ -21,11 +21,11 @@ export interface SwiftFacade {
 const FACADE_FILES: { library: 'video' | 'music'; path: string }[] = [
   {
     library: 'video',
-    path: 'packages/player-kmp/nomercy-player-kmp/packages/video-player/apple/NoMercyPlayer/Sources/NoMercyPlayer/video/VideoChromePlayer.swift',
+    path: 'packages/video-player/apple/NoMercyPlayer/Sources/NoMercyPlayer/video/VideoChromePlayer.swift',
   },
   {
     library: 'music',
-    path: 'packages/player-kmp/nomercy-player-kmp/packages/music-player/apple/NoMercyMusicPlayer/Sources/NoMercyMusicPlayer/MusicChromePlayer.swift',
+    path: 'packages/music-player/apple/NoMercyMusicPlayer/Sources/NoMercyMusicPlayer/MusicChromePlayer.swift',
   },
 ];
 
@@ -63,7 +63,7 @@ export function readSwiftFacades(): { library: 'video' | 'music'; facade: SwiftF
   const found: { library: 'video' | 'music'; facade: SwiftFacade }[] = [];
 
   for (const entry of FACADE_FILES) {
-    const source: string = readFileSync(resolve(REPO_ROOT, entry.path), 'utf8');
+    const source: string = readFileSync(resolve(PLAYER_KMP, entry.path), 'utf8');
     const facade: SwiftFacade | null = extractSwiftFacade(source);
     if (facade) {
       found.push({ library: entry.library, facade });

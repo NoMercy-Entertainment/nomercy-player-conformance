@@ -9,7 +9,8 @@ yarn generate:code   # write the files into both players and docs/
 yarn check:code      # fail when a written file is old, or a player writes a code the source lacks
 ```
 
-`NM_PLAYER_WEB` and `NM_PLAYER_KMP` point at another checkout of a player.
+`NM_PLAYER_WEB` and `NM_PLAYER_KMP` point at another checkout of a player, also for `npm test`.
+Unset, `src/paths.ts` looks beside this repo in the workspace; set both to run from a worktree.
 The written files are committed in the player repos. Change the source, never a written file.
 
 `contract.json` is older and works the other way round: it is read out of the web source
