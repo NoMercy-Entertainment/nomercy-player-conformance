@@ -114,7 +114,7 @@
       "then": {
         "events": [{ "name": "mediaReady" }],
         "never": ["error", "itemFailed"],
-        "state": {},
+        "state": { "waiting": false },
         "opened": ["a", "stream", "stream"]
       }
     },
@@ -266,7 +266,7 @@
       "players": ["video", "music"],
       "history": ["sound-queue/queue-next-repeat-one"],
       "queue": ["a", "b"],
-      "steps": [{ "call": "play" }, { "call": "repeat", "value": "one" }, { "call": "next" }],
+      "steps": [{ "call": "play" }, { "call": "repeatState", "value": "one" }, { "call": "next" }],
       "then": {
         "events": [{ "name": "next" }, { "name": "item" }],
         "state": { "playing": true, "item": "b" }
@@ -363,7 +363,7 @@
       "history": ["sound-queue/end-repeat-on-closes-player"],
       "queue": ["a", "b"],
       "steps": [
-        { "call": "repeat", "value": "all" },
+        { "call": "repeatState", "value": "all" },
         { "call": "item", "value": "b" },
         { "call": "play" },
         { "engine": "ended" }
