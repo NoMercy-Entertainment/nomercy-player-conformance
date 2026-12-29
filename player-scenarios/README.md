@@ -48,6 +48,11 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | `then.events` | These come in this order. Others may come between them. |
 | `then.never` | These never come. |
 | `then.state` | How the player stands at the end. |
+| `then.state.waiting` | The player shows that it waits for data. |
+| `then.state.cues` | How many cues the last `subtitleCue` showed. |
+| `then.state.subtitle` | The label of the chosen track, or `off`. |
+| `then.state.fields` | These fields of the current item. Others are not compared. |
+| `steps.before_ready` | The call runs after the queue is given and before the player is ready. |
 | `then.error` | `code`, `reason` and `part` of the failure. A failed item is told with `itemFailed`, a fatal one also with `error`. |
 | `then.warning` | The same, for a problem that playback survives. |
 | `then.opened` | The items the engine was asked to open, in order. |
