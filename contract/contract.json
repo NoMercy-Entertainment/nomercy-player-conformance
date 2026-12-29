@@ -2,7 +2,7 @@
   "version": "2.17.0",
   "provenance": {
     "version": "2.17.0",
-    "commit": "2c54fc0c",
+    "commit": "5877a5f1",
     "commitsAheadOfTag": -1,
     "dirty": true
   },
@@ -804,7 +804,7 @@
     },
     {
       "name": "beforeCrossfade",
-      "payload": "BeforeEvent<{\n    from: T | null;\n    to: T;\n    duration: number;\n  }>",
+      "payload": "BeforeEvent<{\n    from: T | null;\n    to: T;\n    duration: number;\n    readonly durationSeconds: number;\n  }>",
       "map": "music"
     },
     {
@@ -819,7 +819,7 @@
     },
     {
       "name": "crossfadeStart",
-      "payload": "{\n    from: T | null;\n    to: T;\n    duration: number;\n  }",
+      "payload": "{\n    from: T | null;\n    to: T;\n    duration: number;\n    readonly durationSeconds: number;\n  }",
       "map": "music"
     },
     {

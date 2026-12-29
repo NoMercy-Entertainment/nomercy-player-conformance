@@ -28,13 +28,16 @@ export const MUSIC: readonly EventEntry[] = [
     meaning: `Fires before \`crossfadeTo(item, opts)\` starts the dual-buffer fade.
 \`data\` mirrors \`crossfadeStart\`'s payload (\`from\` is the outgoing item,
 \`duration\` is already resolved from \`opts.duration\` /
-\`options.crossfadeDefaults.duration\` / the 5s fallback). A listener may
+\`options.crossfadeDefaults.duration\` / the 5s fallback). The unit of
+\`duration\` differs per platform (web: milliseconds, native: seconds); read
+\`durationSeconds\`, which is seconds on both. A listener may
 \`preventDefault()\` to cancel — no buffers are touched, \`from\` keeps
 playing, and \`crossfadePrevented\` fires instead of \`crossfadeStart\`.`,
     web: `BeforeEvent<{
   from: T | null;
   to: T;
   duration: number;
+  readonly durationSeconds: number;
 }>`,
     native: { key: 'BeforeCrossfade', type: 'BeforeEvent<Crossfade>' },
   },
@@ -48,11 +51,12 @@ playing, and \`crossfadePrevented\` fires instead of \`crossfadeStart\`.`,
   {
     map: 'music',
     id: 'crossfadeStart',
-    meaning: 'A crossfade to the next item started.',
+    meaning: 'A crossfade to the next item started. The unit of `duration` differs per platform (web: milliseconds, native: seconds); `durationSeconds` is seconds on both.',
     web: `{
   from: T | null;
   to: T;
   duration: number;
+  readonly durationSeconds: number;
 }`,
     native: { key: 'CrossfadeStart', type: 'Crossfade' },
   },
