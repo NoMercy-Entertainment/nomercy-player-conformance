@@ -13,6 +13,7 @@ function contractWith(provenance: Partial<Provenance>): Contract {
       dirty: false,
       ...provenance,
     },
+    abilities: { id: 'abilities', entries: [] },
     events: [],
     methods: [],
     errors: [],

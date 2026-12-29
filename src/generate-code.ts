@@ -2,6 +2,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { codeProblems } from './code/check-codes';
+import { kotlinCodes, kotlinScopeKinds, typescriptCodes, typescriptScopes } from './code/emit-codes';
 import { docsValues } from './code/emit-docs';
 import { COPYRIGHT, kotlinPart, kotlinReasonCode } from './code/emit-kotlin';
 import {
@@ -16,6 +18,38 @@ import { PACKAGES, PLAYER_KMP, REPO_ROOT } from './paths';
 export interface Output {
   path: string;
   content: string;
+}
+
+/** Each object of codes, in the package where an app already finds it. */
+function codeOutputs(): Output[] {
+  const core = 'packages/core/src/commonMain/kotlin/tv/nomercy/player/core';
+  const music = 'packages/music-player/src/commonMain/kotlin/tv/nomercy/player/music';
+  const homes: readonly (readonly [string, string, string])[] = [
+    ['CoreErrorCodes', core, 'errors'],
+    ['DrmErrorCodes', core, 'drm'],
+    ['PluginErrorCodes', core, 'plugin'],
+    ['CastErrorCodes', core, 'plugins/cast'],
+    ['VisualizationErrorCodes', core, 'plugins/audio'],
+    ['LyricsErrorCodes', music, 'lyrics'],
+    ['ScrobbleErrorCodes', music, 'scrobble'],
+  ];
+  const kotlin: Output[] = homes.map(([holder, root, folder]) => ({
+    path: resolve(PLAYER_KMP, root, folder, `${holder}.kt`),
+    content: kotlinCodes(holder, `${root.split('kotlin/')[1]?.replaceAll('/', '.')}.${folder.replaceAll('/', '.')}`),
+  }));
+
+  return [
+    ...kotlin,
+    {
+      path: resolve(PLAYER_KMP, core, 'errors/ScopeKind.kt'),
+      content: kotlinScopeKinds('tv.nomercy.player.core.errors'),
+    },
+    { path: resolve(PACKAGES.core, 'src/errors/scope.ts'), content: typescriptScopes() },
+    {
+      path: resolve(PACKAGES.core, 'src/plugins/cast-sender/error-codes.ts'),
+      content: typescriptCodes('CastErrorCodes'),
+    },
+  ];
 }
 
 export function outputs(): Output[] {
@@ -39,6 +73,7 @@ export function outputs(): Output[] {
       content: typescriptSubtitleOptions(),
     },
     { path: resolve(device, '../player/GeneratedSettings.kt'), content: kotlinSettings(COPYRIGHT) },
+    ...codeOutputs(),
     { path: resolve(kit, 'contract/docs/parts-and-reasons.md'), content: docsValues() },
   ];
 }
@@ -54,8 +89,10 @@ export function stale(wanted: readonly Output[]): string[] {
 if (process.argv[1]?.endsWith('generate-code.ts')) {
   if (process.argv.includes('--check')) {
     const old: string[] = stale(outputs());
+    const codes: string[] = codeProblems();
     process.stdout.write(old.length ? `out of date:\n${old.join('\n')}\n` : 'generated files are current\n');
-    process.exitCode = old.length ? 1 : 0;
+    process.stdout.write(codes.map(problem => `${problem}\n`).join(''));
+    process.exitCode = old.length || codes.length ? 1 : 0;
   }
   else {
     for (const { path, content } of outputs()) {

@@ -141,3 +141,140 @@
 | `where` | The place it happened, the same value as `scope`. | `where` | `where` |
 | `count` | How often the same failure came in a row, in a report. | `count` | `count` |
 | `traceId` | The id of the server answer, to find it in the server log. | `traceId` | `traceId` |
+
+## Error scopes
+
+| kind | meaning | web ids | native ids |
+|---|---|---|---|
+| `core` | The player itself: queue, item, state, setup. | none | none |
+| `backend` | The part that drives the sound or picture hardware. | `audio-element`, `webaudio`, `video`, `html5`, `mse`, `webcodecs` | `ExoPlayerVideoBackend`, `ExoPlayerAudioBackend`, `AVPlayerVideoBackend`, `AVPlayerAudioBackend`, `MpvVideoBackend`, `MpvAudioBackend`, `Html5VideoBackend`, `Html5AudioBackend`, `unknown` |
+| `stream` | The stream reader. | `native`, `hls`, `dash` | `native`, `hls`, `dash` |
+| `cue` | A file of timed lines: lyrics, subtitles, thumbnails. | `lrc`, `vtt`, `sprite-vtt`, `ttml` | `lrc`, `vtt`, `sprite-vtt`, `ttml` |
+| `network` | A request or its answer. | none | none |
+| `auth` | Sign-in and permission. | none | none |
+| `plugin` | A plugin. | the plugin id | the plugin id |
+
+## Error codes
+
+| code | meaning | web | native |
+|---|---|---|---|
+| `core:player/disposed` | The player was disposed and then used. | yes | yes |
+| `core:player/not-ready` | The player was used before `setup()`. | yes | yes |
+| `core:lifecycle/already-setup` | `setup()` ran twice. | yes | yes |
+| `core:lifecycle/cleanup-failed` | A step of the cleanup threw. | yes | yes |
+| `core:network/timeout` | A request got no answer in time. | yes | yes |
+| `core:network/server-error` | The server answered that it failed. | yes | yes |
+| `core:stream/server-error` | The server failed on the media the engine asked for. | yes | yes |
+| `core:network/invalid-request` | An app hook threw while it made the address of a request. | yes | yes |
+| `core:auth/request-build-failed` | An app hook threw while it signed a request. | yes | yes |
+| `core:player/source-late` | A source that was asked for came too late for its place. | yes | yes |
+| `core:stream/fragment-failed` | A piece of the stream could not be fetched. | yes | yes |
+| `core:stream/no-video-track` | The manifest promised a picture and the engine plays none. | not built in the web player | yes |
+| `core:stream/no-factory-match` | No stream factory takes this address. | yes | yes |
+| `core:stream/media-absent` | The server says the media of this item is not there. | yes | yes |
+| `core:network/not-found` | The server answered 404. | yes | yes |
+| `core:network/request-timeout` | The server answered 408. | yes | yes |
+| `core:network/gone` | The server answered 410. Asking again never helps. | yes | yes |
+| `core:network/rate-limited` | The server answered 429. | yes | yes |
+| `core:network/client-error` | The server answered with another 4xx status. | yes | yes |
+| `core:network/bad-gateway` | The server answered 502. | yes | yes |
+| `core:network/service-unavailable` | The server answered 503. | yes | yes |
+| `core:network/gateway-timeout` | The server answered 504. | yes | yes |
+| `core:network/server-error-other` | The server answered with another 5xx status. | yes | yes |
+| `core:network/offline` | The request got no answer at all. | yes | yes |
+| `core:network/parse-failed` | The answer could not be read. | yes | yes |
+| `core:auth/unauthenticated` | The viewer is not signed in. | yes | yes |
+| `core:auth/forbidden` | The viewer may not see this. | yes | yes |
+| `core:auth/refresh-failed` | The sign-in stayed refused after a renewal. | yes | yes |
+| `core:media/codec-unsupported` | No rendition has a codec that plays here. | yes | yes |
+| `core:media/missing-url` | The item has nothing to play. | yes | yes |
+| `core:player/backend-missing` | The player has no engine to play with. | yes | yes |
+| `core:media/load-failed` | The engine refused what it was given. | yes | yes |
+| `core:media/nothing-left` | Every source of the offer was refused or failed. | yes | yes |
+| `core:media/decode-skip` | A warning: the player jumped past a damaged place. | yes | yes |
+| `core:media/preload-failed` | A warning: the next item could not be fetched ahead. | yes | yes |
+| `core:player/crossfade-unsupported` | Two tracks at once were asked of an engine that holds one. | yes | yes |
+| `core:state/platform-context-missing` | Android: the application context was needed before it was given. | a browser has no application context | yes |
+| `core:resource/playlist-fetch-failed` | A playlist could not be fetched at all. | yes | yes |
+| `core:media-tracks/no-active-item` | A track was changed with nothing loaded. | yes | yes |
+| `core:state/queue-empty` | The queue has no item for this step. | yes | yes |
+| `video:media/hdr-unplayable` | HDR content, an SDR screen and no way to convert it. | yes | yes |
+| `core:playlist/fetch-error` | A playlist did not arrive. Asking again can help. | yes | yes |
+| `core:playlist/parse-error` | A playlist arrived and cannot be read. | yes | yes |
+| `core:media/decode-fatal-all` | No source of the item plays on this device. | yes | yes |
+| `core:drm/unsupported-scheme` | This device cannot do the protection scheme. | the browser reports this step through its own media key errors | yes |
+| `core:drm/key-request-failed` | A key could not be fetched. | the browser reports this step through its own media key errors | yes |
+| `core:drm/license-request-failed` | The license request failed. | the browser reports this step through its own media key errors | yes |
+| `core:drm/license-refused` | The license server said no. | the browser reports this step through its own media key errors | yes |
+| `core:drm/output-not-protected` | The screen or cable does not protect the picture enough. | yes | yes |
+| `core:drm/license-url-missing` | The content is protected and there is no license address. | yes | yes |
+| `core:plugin/missing-dep` | A plugin it needs is not added. | yes | yes |
+| `core:plugin/duplicate-id` | Another plugin has the same id. | yes | yes |
+| `core:plugin/version-mismatch` | A plugin it needs has the wrong version. | yes | yes |
+| `core:plugin/incompatible-core-version` | The plugin does not fit this player version. | yes | yes |
+| `core:plugin/dispose-failed` | The plugin threw while it was removed. | yes | yes |
+| `core:plugin/has-dependents` | Another plugin still needs this one. | yes | yes |
+| `core:plugin/init-timeout` | The plugin did not start in time. | yes | yes |
+| `core:plugin/state-uninitialized` | The plugin state was read before it was set. | yes | yes |
+| `core:lifecycle/use-plugin-after-dispose` | A plugin was used after it was removed. | yes | yes |
+| `cast:discovery/failed` | Google Cast cannot start on this device. | yes | yes |
+| `cast:receiver/unsupported` | The app gave the player no cast session. | yes | yes |
+| `cast:receiver/launch-failed` | The receiver app did not start. | yes | yes |
+| `cast:receiver/launch-timeout` | The receiver app did not start in time. | yes | yes |
+| `cast:receiver/no-ack` | The receiver did not answer a load. | yes | yes |
+| `cast:command/refused` | The receiver refused a load, a command or a message. | yes | yes |
+| `cast:session/lost` | A session ended with an error, or a saved one could not come back. | yes | yes |
+| `cast:message/unreadable` | A message cannot be read. It is skipped and the connection stays. | not built in the web player | yes |
+| `visualization:render/failed` | A renderer could not draw. | yes | yes |
+| `plugin:lyrics/fetch-failed` | The lyrics file could not be fetched. | yes | yes |
+| `plugin:lyrics/no-parser` | No parser is registered for this lyrics format. | yes | yes |
+| `plugin:scrobble/now-playing-failed` | The service refused the "now playing" call. | yes | yes |
+| `plugin:scrobble/scrobble-failed` | The service refused the finished play. | yes | yes |
+| `canvas:render/renderer-failed` | A registered canvas renderer threw and was removed. | yes | yes |
+| `core:network/stalled` | A request is open and sends nothing. | yes | yes |
+| `core:not-implemented/<name>` | This player does not have the named feature. | yes | yes |
+| `plugin:<name>/<name>` | A warning about a plugin, filled in when it is added. | yes | yes |
+| `core:lifecycle/<name>-failed` | The named step of setup failed. | yes | not built in the native players |
+| `plugin:<name>/service-refused` | The system did not start the background playback service. | a browser has no playback service | yes |
+| `core:media/empty-playlist` | A playlist holds nothing to play. | yes | yes |
+| `core:media/hls-unsupported` | This browser cannot play HLS. | yes | only the web stream engine says it |
+| `core:network/aborted` | A request was stopped before its answer. | yes | not built in the native players |
+| `core:network/slow-line` | The line is too slow for this stream. | yes | yes |
+| `core:stream/hls-attach-failed` | The stream engine could not take the media element. | yes | only the web stream engine says it |
+| `core:stream/playlist` | A stream playlist could not be loaded. | yes | only the web stream engine says it |
+| `libass:engine/crashed` | The styled subtitle engine stopped working. | yes | not built in the native players |
+| `video:subtitles/windows-failed` | A large styled subtitle file could not be read in windows. | yes | not built in the native players |
+| `core:state/vite-plugin-not-configured` | The build did not set up the translation loader. | yes | it names a web build tool |
+| `equalizer:band/unknown-frequency` | There is no equalizer band at this frequency. | yes | not built in the native players |
+| `core:player/element-missing` | No page element has the given id. | yes | a native player is given no page element |
+| `core:player/element-not-div` | The element with this id is not a `div`. | yes | a native player is given no page element |
+| `core:player/invalid-id-type` | The player id is not a string or a number. | yes | a native player is given no page element |
+| `core:player/no-element` | No player exists yet and no id was given. | yes | a native player is given no page element |
+| `core:player/not-found` | No player exists at this index. | yes | a native player is given no page element |
+| `plugin:canvas/not-mounted` | The canvas is not on the page. | yes | a native player is given no page element |
+| `core:policy/airplayUnavailable` | AirPlay is not there. | yes | it names a browser API a native player does not use |
+| `core:policy/audioContextUnsupported` | Web Audio is not there. | yes | it names a browser API a native player does not use |
+| `core:policy/audioOutputPickerUnsupported` | The browser has no sound output picker. | yes | it names a browser API a native player does not use |
+| `core:policy/canvas2dUnsupported` | A 2D canvas is not there. | yes | it names a browser API a native player does not use |
+| `core:policy/captureStreamUnsupported` | Stream capture is not there. | yes | it names a browser API a native player does not use |
+| `core:policy/castLoadFailed` | The receiver refused the load. | yes | the native players use the `cast:` codes |
+| `core:policy/castLoadTimeout` | The receiver did not answer the load in time. | yes | the native players use the `cast:` codes |
+| `core:policy/castScriptLoadFailed` | The Cast script did not load. | yes | it names a browser API a native player does not use |
+| `core:policy/castStartTimeout` | The cast start got no answer. | yes | the native players use the `cast:` codes |
+| `core:policy/castUnavailable` | Casting is not there. | yes | the native players use the `cast:` codes |
+| `core:policy/emeUnsupported` | The browser cannot play protected media. | yes | it names a browser API a native player does not use |
+| `core:policy/fullscreenUnsupported` | Fullscreen is not there. | yes | it names a browser API a native player does not use |
+| `core:policy/indexedDBUnsupported` | The browser database is not there. | yes | it names a browser API a native player does not use |
+| `core:policy/pausedWhileHidden` | Playback paused because the page is hidden. | yes | it names a browser API a native player does not use |
+| `core:policy/pipUnsupported` | Picture-in-picture is not there. | yes | it names a browser API a native player does not use |
+| `core:policy/remotePlaybackUnavailable` | Remote playback is not there. | yes | it names a browser API a native player does not use |
+| `core:policy/setSinkIdUnsupported` | The sound output cannot be chosen. | yes | it names a browser API a native player does not use |
+| `core:policy/transferTargetUnknown` | The player does not know this transfer target. | yes | not built in the native players |
+| `core:policy/wakeLockUnsupported` | The screen cannot be kept awake. | yes | it names a browser API a native player does not use |
+| `plugin:twitch/clip-unavailable` | Twitch has no clip for this link. | yes | this plugin ships on web only |
+| `plugin:twitch/stream-unavailable` | Twitch has no stream for this link. | yes | this plugin ships on web only |
+| `plugin:twitch/title-unavailable` | The title lookup failed. | yes | this plugin ships on web only |
+| `core:test/getplugin-returned-undefined` | The test player does not give the plugin back. | yes | only the web test kit throws it |
+| `core:test/listener-leak` | The plugin left a listener behind. | yes | only the web test kit throws it |
+| `core:test/player-missing-addplugin` | The test player cannot add plugins. | yes | only the web test kit throws it |
+| `core:test/vitest-globals-missing` | The test runner globals are not on. | yes | only the web test kit throws it |

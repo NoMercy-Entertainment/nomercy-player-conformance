@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
+import { CODE_GROUPS } from '../../contract/source/codes';
 import { REASON_GROUPS } from '../../contract/source/reasons';
+import { codeProblems } from '../code/check-codes';
 import { outputs, stale } from '../generate-code';
 
 describe('generated player code', () => {
@@ -15,6 +17,16 @@ describe('generated player code', () => {
 		}));
 
 		expect(stale(changed)).toHaveLength(changed.length);
+	});
+
+	it('lists every error code the two players write, and no other', () => {
+		expect(codeProblems()).toEqual([]);
+	});
+
+	it('never lists one error code twice', () => {
+		const ids = CODE_GROUPS.flatMap(group => group.codes.map(entry => entry.id));
+
+		expect(new Set(ids).size).toBe(ids.length);
 	});
 
 	it('never gives one reason code to two reasons', () => {

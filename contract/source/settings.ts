@@ -8,7 +8,6 @@ export interface Setting {
   readonly missing?: Readonly<Partial<Record<PlatformId, string>>>;
 }
 
-const BROWSER_ONLY = 'the browser engine tells these two apart; the native engines do not';
 const NATIVE: readonly PlatformId[] = ['jvm', 'android', 'ios', 'tvos'];
 
 function onWebOnly(reason: string): Partial<Record<PlatformId, string>> {
@@ -41,7 +40,6 @@ export const RECOVERY_LIMITS: readonly Setting[] = [
     name: 'slowLineSeconds',
     fallback: 5,
     meaning: 'Waiting this long while bytes still come in says `line_too_slow`.',
-    missing: onWebOnly(BROWSER_ONLY),
   },
   {
     name: 'damagedSkipSeconds',

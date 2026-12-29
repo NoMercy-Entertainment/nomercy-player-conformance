@@ -3,6 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import type { Group } from '../contract/source/model';
+import { ABILITIES } from '../contract/source/abilities';
 import { EventEntry, extractEvents } from './extract-events';
 import { extractErrors } from './extract-errors';
 import { extractMethods, MethodEntry } from './extract-methods';
@@ -31,6 +33,8 @@ export interface Contract {
    *  and plugins/. The method surface alone reads finished while the types a
    *  caller programs against are absent. */
   types: TypeEntry[];
+  /** From `contract/source`: what a scenario can ask a platform for. */
+  abilities: Group;
 }
 
 function byKey<T>(key: (item: T) => string): (a: T, b: T) => number {
@@ -89,7 +93,7 @@ export function buildContract(): Contract {
   const errors = extractErrors();
   const types = extractTypes().sort(byKey(t => `${t.area}:${t.name}`));
 
-  return { version: contractVersion(), provenance: provenance(), events, methods, errors, types };
+  return { version: contractVersion(), provenance: provenance(), events, methods, errors, types, abilities: ABILITIES };
 }
 
 const CONTRACT_PATH: string = `${dirname(fileURLToPath(import.meta.url))}/../contract/contract.json`;

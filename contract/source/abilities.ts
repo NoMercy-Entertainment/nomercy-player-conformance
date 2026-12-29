@@ -1,0 +1,14 @@
+import type { Group } from './model';
+
+/** What a player can do that not every platform can, so a scenario can ask for it. */
+export const ABILITIES: Group = {
+  id: 'abilities',
+  entries: [
+    {
+      id: 'audio_focus',
+      meaning: 'The player asks the system for the sound output and gives way to a call.',
+      missing: { web: 'a browser gives a page no audio focus to ask for' },
+    },
+    { id: 'slow_line_apart', meaning: 'The player tells a slow line apart from a dead one.' },
+  ],
+};
