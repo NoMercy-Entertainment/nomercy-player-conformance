@@ -4,7 +4,12 @@ import { fileURLToPath } from 'node:url';
 
 import { docsValues } from './code/emit-docs';
 import { COPYRIGHT, kotlinPart, kotlinReasonCode } from './code/emit-kotlin';
-import { kotlinSettings, typescriptRecoveryLimits, typescriptSubtitleOptions } from './code/emit-settings';
+import {
+  kotlinSettings,
+  typescriptMemoryValues,
+  typescriptRecoveryLimits,
+  typescriptSubtitleOptions,
+} from './code/emit-settings';
 import { typescriptVerdictValues } from './code/emit-typescript';
 import { PACKAGES, PLAYER_KMP, REPO_ROOT } from './paths';
 
@@ -24,6 +29,7 @@ export function outputs(): Output[] {
     },
     { path: resolve(device, 'GeneratedReasonCode.kt'), content: kotlinReasonCode() },
     { path: resolve(device, 'Part.kt'), content: kotlinPart() },
+    { path: resolve(PACKAGES.core, 'src/adapters/quality/memory-values.ts'), content: typescriptMemoryValues() },
     {
       path: resolve(PACKAGES.video, 'src/adapters/video-backend/recovery-limit-values.ts'),
       content: typescriptRecoveryLimits(),

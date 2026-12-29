@@ -1,5 +1,6 @@
 import type { Setting } from '../../contract/source/settings';
 import {
+  ASK_AGAIN_AFTER,
   AUDIO_FOCUS,
   PAUSE_WHEN_HIDDEN,
   RECOVERY_LIMITS,
@@ -23,6 +24,15 @@ export function typescriptRecoveryLimits(): string {
     `export interface RecoveryLimits {\n${fields}}`,
     '',
     `export const DEFAULT_RECOVERY_LIMITS: Readonly<RecoveryLimits> = {\n${values}};`,
+    '',
+  ].join('\n');
+}
+
+export function typescriptMemoryValues(): string {
+  return [
+    HEADER,
+    `/** ${ASK_AGAIN_AFTER.meaning} */`,
+    `export const ASK_AGAIN_AFTER_SECONDS = ${ASK_AGAIN_AFTER.fallback};`,
     '',
   ].join('\n');
 }
@@ -56,7 +66,8 @@ export function kotlinSettings(copyright: string): string {
     .filter(setting => !setting.missing?.jvm)
     .map(setting => `\t/** ${setting.meaning} */\n\tpublic var ${setting.name}: Int = ${setting.fallback}\n`)
     .join('\n');
-  const constants: string = [PAUSE_WHEN_HIDDEN, AUDIO_FOCUS].map(constant).join('\n');
+  const seconds = { ...ASK_AGAIN_AFTER, name: `${ASK_AGAIN_AFTER.name}Seconds` };
+  const constants: string = [PAUSE_WHEN_HIDDEN, AUDIO_FOCUS, seconds].map(constant).join('\n');
 
   return [
     copyright,

@@ -55,6 +55,13 @@ export const RECOVERY_LIMITS: readonly Setting[] = [
   },
 ];
 
+/** In seconds. A native player turns it into its language's duration type. */
+export const ASK_AGAIN_AFTER = {
+  name: 'askAgainAfter',
+  fallback: 7 * 24 * 60 * 60,
+  meaning: 'After this many seconds a remembered refusal is asked about again.',
+} satisfies Setting;
+
 export const PAUSE_WHEN_HIDDEN: Setting = {
   name: 'pauseWhenHidden',
   fallback: false,
