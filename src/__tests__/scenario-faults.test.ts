@@ -16,6 +16,10 @@ const CLIP_SECONDS: Readonly<Record<string, number>> = {
 	'line-stops-10s': 8,
 	'line-stops-for-good': 8,
 	'piece-missing': 8,
+	'playlist-error-until-release': 8,
+	'playlist-late-error': 40,
+	'playlist-silent': 0,
+	'playlist-silent-once': 8,
 	'playlist-to-nothing': 8,
 	'server-error': 8,
 };
