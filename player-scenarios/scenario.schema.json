@@ -51,7 +51,8 @@
           "properties": {
             "call": { "type": "string" },
             "value": { "type": ["number", "boolean", "string"] },
-            "items": { "type": "array", "items": { "type": "string" } }
+            "items": { "type": "array", "items": { "type": "string" } },
+            "before_ready": { "type": "boolean" }
           }
         },
         {
@@ -99,7 +100,17 @@
             "volume": { "type": "integer", "minimum": 0, "maximum": 100 },
             "muted": { "type": "boolean" },
             "rate": { "type": "number" },
-            "queue": { "type": "array", "items": { "type": "string" } }
+            "queue": { "type": "array", "items": { "type": "string" } },
+            "duration": { "type": "number" },
+            "chapters": { "type": "integer", "minimum": 0 },
+            "cues": { "type": "integer", "minimum": 0 },
+            "waiting": { "type": "boolean" },
+            "subtitle": { "type": "string" },
+            "fields": {
+              "type": "object",
+              "minProperties": 1,
+              "additionalProperties": { "type": ["number", "boolean", "string"] }
+            }
           }
         },
         "error": { "$ref": "#/definitions/failure" },
