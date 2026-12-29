@@ -2,9 +2,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { PLAYBACK } from '../contract/source/methods/playback';
 import { codeProblems } from './code/check-codes';
 import { kotlinCodes, kotlinScopeKinds, typescriptCodes, typescriptScopes } from './code/emit-codes';
 import { kotlinPayloads, kotlinRegistry, typescriptEventMap } from './code/emit-events';
+import { kotlinMethods, typescriptMethods } from './code/emit-methods';
 import { docsValues } from './code/emit-docs';
 import { kotlinErrorEvent, typescriptErrorEvent } from './code/emit-error-event';
 import { COPYRIGHT, kotlinPart, kotlinReasonCode } from './code/emit-kotlin';
@@ -89,6 +91,19 @@ function eventOutputs(): Output[] {
   ];
 }
 
+/** The interfaces that each player must implement, one file per subject. */
+function methodOutputs(): Output[] {
+  const folder = 'packages/core/src/commonMain/kotlin/tv/nomercy/player/core/controllers';
+
+  return [
+    { path: resolve(PACKAGES.core, 'src/core/playback-methods.ts'), content: typescriptMethods(PLAYBACK) },
+    {
+      path: resolve(PLAYER_KMP, folder, 'GeneratedPlaybackMethods.kt'),
+      content: kotlinMethods(PLAYBACK, 'tv.nomercy.player.core.controllers'),
+    },
+  ];
+}
+
 export function outputs(): Output[] {
   const kit: string = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const device: string = resolve(PLAYER_KMP, 'packages/core/src/commonMain/kotlin/tv/nomercy/player/core/device');
@@ -112,6 +127,7 @@ export function outputs(): Output[] {
     { path: resolve(device, '../player/GeneratedSettings.kt'), content: kotlinSettings(COPYRIGHT) },
     ...codeOutputs(),
     ...eventOutputs(),
+    ...methodOutputs(),
     { path: resolve(kit, 'contract/docs/parts-and-reasons.md'), content: docsValues() },
   ];
 }

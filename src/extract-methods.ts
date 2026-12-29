@@ -1,4 +1,4 @@
-import { ClassDeclaration, Project, PropertySignature, SourceFile, SyntaxKind, TypeNode } from 'ts-morph';
+import { ClassDeclaration, InterfaceDeclaration, Project, PropertySignature, SourceFile, SyntaxKind, TypeNode } from 'ts-morph';
 
 import { extractGroups } from './extract-groups';
 import { PACKAGES } from './paths';
@@ -105,20 +105,22 @@ function normalizeNewlines(text: string): string {
   return text.replace(/\r\n/g, '\n');
 }
 
-// The class merges with an interface of its own name that extends core's
-// ComposedPlayerMethods; that interface carries most of the surface.
-function mergedMembers(source: SourceFile, cls: string): PropertySignature[] {
-  const merged = source.getInterface(cls);
-  if (!merged) return [];
-
-  return merged.getExtends().flatMap((heritage) => {
+function inheritedMembers(declaration: InterfaceDeclaration): PropertySignature[] {
+  return declaration.getExtends().flatMap((heritage) => {
     const symbol = heritage.getExpression().getSymbol();
     const target = symbol?.getAliasedSymbol() ?? symbol;
     return (target?.getDeclarations() ?? [])
-      .map(declaration => declaration.asKind(SyntaxKind.InterfaceDeclaration))
-      .filter(declaration => declaration !== undefined)
-      .flatMap(declaration => declaration.getProperties());
+      .map(found => found.asKind(SyntaxKind.InterfaceDeclaration))
+      .filter(found => found !== undefined)
+      .flatMap(found => [...found.getProperties(), ...inheritedMembers(found)]);
   });
+}
+
+// The class merges with an interface of its own name that extends core's
+// ComposedPlayerMethods; that interface and what it extends carry most of the surface.
+function mergedMembers(source: SourceFile, cls: string): PropertySignature[] {
+  const merged = source.getInterface(cls);
+  return merged ? inheritedMembers(merged) : [];
 }
 
 function readClass(spec: PlayerSpec, groups: Map<string, string>): MethodEntry[] {
