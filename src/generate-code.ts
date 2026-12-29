@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { PLAYBACK } from '../contract/source/methods/playback';
+import { QUEUE } from '../contract/source/methods/queue';
 import { codeProblems } from './code/check-codes';
 import { kotlinCodes, kotlinScopeKinds, typescriptCodes, typescriptScopes } from './code/emit-codes';
 import { kotlinPayloads, kotlinRegistry, typescriptEventMap } from './code/emit-events';
@@ -95,13 +96,15 @@ function eventOutputs(): Output[] {
 function methodOutputs(): Output[] {
   const folder = 'packages/core/src/commonMain/kotlin/tv/nomercy/player/core/controllers';
 
-  return [
-    { path: resolve(PACKAGES.core, 'src/core/playback-methods.ts'), content: typescriptMethods(PLAYBACK) },
-    {
-      path: resolve(PLAYER_KMP, folder, 'GeneratedPlaybackMethods.kt'),
-      content: kotlinMethods(PLAYBACK, 'tv.nomercy.player.core.controllers'),
-    },
+  const subjects = [
+    { web: 'playback-methods.ts', native: 'GeneratedPlaybackMethods.kt', subject: PLAYBACK },
+    { web: 'queue-methods.ts', native: 'GeneratedQueueMethods.kt', subject: QUEUE },
   ];
+
+  return subjects.flatMap(({ web, native, subject }) => [
+    { path: resolve(PACKAGES.core, 'src/core', web), content: typescriptMethods(subject) },
+    { path: resolve(PLAYER_KMP, folder, native), content: kotlinMethods(subject, 'tv.nomercy.player.core.controllers') },
+  ]);
 }
 
 export function outputs(): Output[] {

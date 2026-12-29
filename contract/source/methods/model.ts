@@ -5,22 +5,38 @@ export type Missing = Readonly<Partial<Record<Side, string>>>;
 
 /** A value a method takes or gives. The emitter names it per language. */
 export type ValueType =
+  | 'bool'
+  | 'compare'
+  | 'id'
+  | 'idOrNone'
   | 'int'
+  | 'item'
+  | 'itemOrItems'
+  | 'itemOrNone'
+  | 'items'
+  | 'itemsRead'
+  | 'loadOptions'
   | 'number'
   | 'numbers'
   | 'options'
+  | 'playItems'
+  | 'playTarget'
   | 'playerPhase'
   | 'playerState'
   | 'playState'
+  | 'predicate'
   | 'ranges'
+  | 'repeatState'
+  | 'shuffleChoice'
+  | 'shuffleState'
+  | 'target'
   | 'timeState'
   | 'volumeState';
 
-/** A default both players read from their generated file. */
+/** A default both players read from their generated file. It is part of the API: one value. */
 export interface MethodDefault {
   readonly name: string;
-  readonly web: number;
-  readonly native: number;
+  readonly value: number;
   readonly type: 'int' | 'number';
 }
 
@@ -37,10 +53,12 @@ export interface MethodArg {
 /** One way to call a method. */
 export interface MethodForm {
   readonly args: readonly MethodArg[];
-  /** `done` is a promise on web and a suspending function on native. */
-  readonly gives: ValueType | 'done';
+  /** `done` is a promise on web and a suspending function on native; `nothing` returns at once. */
+  readonly gives: ValueType | 'done' | 'nothing';
   /** The web method returns nothing, so a caller cannot wait for it. */
   readonly webReturnsNothing?: true;
+  /** A shape only one language has, where web joins types and native overloads. */
+  readonly only?: Side;
 }
 
 export interface MethodEntry {
@@ -63,4 +81,6 @@ export interface MethodSubject {
   readonly meaning: string;
   readonly groups: readonly MethodGroup[];
   readonly defaults: readonly MethodDefault[];
+  /** The web interface takes the item type of the queue. */
+  readonly generic?: true;
 }

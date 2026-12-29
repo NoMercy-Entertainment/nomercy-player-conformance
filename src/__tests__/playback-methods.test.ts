@@ -28,6 +28,22 @@ describe('the playback methods', () => {
     expect(surface).not.toContain('togglePlayback:');
   });
 
+  it('have a queue subject beside them, with the item type on web', () => {
+    const web = read(resolve(WEB, 'queue-methods.ts'));
+    const native = read(resolve(NATIVE, 'GeneratedQueueMethods.kt'));
+    const surface = read(resolve(WEB, 'player-surface.ts'));
+
+    expect(web).toContain('export interface QueueMethods<T extends BasePlaylistItem = BasePlaylistItem> {');
+    expect(native).toContain('internal class QueueMethodsProof(');
+    expect(surface).toContain('QueueMethods<T>');
+    expect(surface).not.toContain('queueAppend:');
+  });
+
+  it('give both players one value for the skip step', () => {
+    expect(read(resolve(WEB, 'playback-methods.ts'))).toContain('export const SKIP_SECONDS = 5;');
+    expect(read(resolve(NATIVE, 'GeneratedPlaybackMethods.kt'))).toContain('SKIP_SECONDS: Double = 5.0');
+  });
+
   it('take their step defaults from the contract on both players', () => {
     expect(read(resolve(WEB, 'mixins/transport.ts'))).toContain('seconds: number = SKIP_SECONDS');
     expect(read(resolve(WEB, 'mixins/volume.ts'))).toContain('step: number = VOLUME_STEP');

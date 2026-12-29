@@ -1,7 +1,7 @@
 import type { MethodArg, MethodDefault, MethodEntry, MethodForm, MethodSubject, ValueType } from './model';
 
-const SKIP_SECONDS: MethodDefault = { name: 'SKIP_SECONDS', web: 5, native: 10, type: 'number' };
-const VOLUME_STEP: MethodDefault = { name: 'VOLUME_STEP', web: 5, native: 5, type: 'int' };
+const SKIP_SECONDS: MethodDefault = { name: 'SKIP_SECONDS', value: 5, type: 'number' };
+const VOLUME_STEP: MethodDefault = { name: 'VOLUME_STEP', value: 5, type: 'int' };
 
 const OPTIONS: MethodArg = { name: 'opts', type: 'options', optional: true };
 const NATIVE_OPTIONS: MethodArg = { ...OPTIONS, missing: { web: 'The web method takes no options.' } };
