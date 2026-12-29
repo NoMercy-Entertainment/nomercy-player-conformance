@@ -96,7 +96,7 @@ const DESCRIPTIONS: readonly MethodEntry[] = [
 
 const COMMANDS: readonly MethodEntry[] = [
   method('cycleSubtitles', 'Select the next subtitle track, through off.', fires()),
-  method('subtitleState', 'Who chose the subtitle track.', reads('subtitleState')),
+  method('subtitleState', 'Web says whether a subtitle shows; native says who chose the track.', reads('subtitleState')),
   method('replaceSidecarTracks', 'Put the files of another version of the film in place of the old ones.', does({ name: 'input', type: 'sidecarTracks' })),
 ];
 

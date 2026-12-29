@@ -42,6 +42,12 @@ const TYPES: Record<ValueType, TypeName> = {
   },
   estimator: { web: '(() => number) | undefined', native: '(() -> Int)?' },
   estimatorChoice: { web: '() => number', native: '(() -> Int)?' },
+  audioOutputOrNone: shaped('AudioOutput', 'ports', 'orNone'),
+  audioOutputs: { web: 'MediaDeviceInfo[]', native: 'List<AudioOutput>', nativeImports: ['ports.AudioOutput'] },
+  castState: same('CastState', 'player'),
+  castTarget: { web: 'CastTarget', native: 'CastTarget?', webImports: ['CastTarget'], nativeImports: ['events.CastTarget'] },
+  handoffResult: same('HandoffResult', 'cast'),
+  mediaDeviceOrNone: { web: 'MediaDeviceInfo | null', native: 'AudioOutput?', nativeImports: ['ports.AudioOutput'] },
   qualityLevelOrNone: shaped('QualityLevel', 'ports', 'orNone'),
   qualityLevels: shaped('QualityLevel', 'ports', 'list'),
   qualitySelection: {

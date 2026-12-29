@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { CAST } from '../contract/source/methods/cast';
 import { PLAYBACK } from '../contract/source/methods/playback';
 import { QUALITY } from '../contract/source/methods/quality';
 import { QUEUE } from '../contract/source/methods/queue';
@@ -103,6 +104,7 @@ function methodOutputs(): Output[] {
     { web: 'queue-methods.ts', native: 'GeneratedQueueMethods.kt', subject: QUEUE },
     { web: 'track-methods.ts', native: 'GeneratedTrackMethods.kt', subject: TRACKS },
     { web: 'quality-methods.ts', native: 'GeneratedQualityMethods.kt', subject: QUALITY },
+    { web: 'cast-methods.ts', native: 'GeneratedCastMethods.kt', subject: CAST },
   ];
 
   const video = 'packages/video-player/src/commonMain/kotlin/tv/nomercy/player/video';

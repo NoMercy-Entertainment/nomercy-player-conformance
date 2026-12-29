@@ -6,6 +6,8 @@ export type Missing = Readonly<Partial<Record<Side, string>>>;
 /** A value a method takes or gives. The emitter names it per language. */
 export type ValueType =
   | 'allLevels'
+  | 'audioOutputOrNone'
+  | 'audioOutputs'
   | 'audioSelection'
   | 'audioState'
   | 'audioTrack'
@@ -13,6 +15,8 @@ export type ValueType =
   | 'audioTracks'
   | 'bool'
   | 'capabilities'
+  | 'castState'
+  | 'castTarget'
   | 'chapterOrNone'
   | 'chapters'
   | 'compare'
@@ -20,6 +24,7 @@ export type ValueType =
   | 'decodeProfile'
   | 'estimator'
   | 'estimatorChoice'
+  | 'handoffResult'
   | 'id'
   | 'idOrNone'
   | 'int'
@@ -30,6 +35,7 @@ export type ValueType =
   | 'items'
   | 'itemsRead'
   | 'loadOptions'
+  | 'mediaDeviceOrNone'
   | 'number'
   | 'numbers'
   | 'options'
