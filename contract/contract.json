@@ -2,7 +2,7 @@
   "version": "2.17.0",
   "provenance": {
     "version": "2.17.0",
-    "commit": "c838d5e7",
+    "commit": "eeb2a2b9",
     "commitsAheadOfTag": -1,
     "dirty": false
   },
@@ -630,6 +630,11 @@
     {
       "name": "seekPrevented",
       "payload": "{ reason: PreventedReason; cause?: unknown }",
+      "map": "base"
+    },
+    {
+      "name": "seekStep",
+      "payload": "{ seconds: number }",
       "map": "base"
     },
     {
@@ -2067,6 +2072,17 @@
       "arities": [
         1,
         2
+      ]
+    },
+    {
+      "name": "seekStep",
+      "signature": "{\n    (): number;\n    (seconds: number): void;\n  }",
+      "player": "music",
+      "group": "core/transport",
+      "kind": "accessor",
+      "arities": [
+        0,
+        1
       ]
     },
     {
@@ -3653,6 +3669,17 @@
       "arities": [
         1,
         2
+      ]
+    },
+    {
+      "name": "seekStep",
+      "signature": "{\n    (): number;\n    (seconds: number): void;\n  }",
+      "player": "video",
+      "group": "core/transport",
+      "kind": "accessor",
+      "arities": [
+        0,
+        1
       ]
     },
     {
