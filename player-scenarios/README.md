@@ -38,6 +38,7 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | Field | Meaning |
 |---|---|
 | `players` | `video`, `music` or both. |
+| `needs` | Abilities from the contract that a run must have. A runner without them skips the scenario. `real_screen`: only a real engine runs it. |
 | `queue` | Names from `items.json`. Add an item there when none fits. Addresses are made up. |
 | `history` | The names of the old bugs this guards. |
 | `steps.call` | A method of the public API, with `value` or `items`. |

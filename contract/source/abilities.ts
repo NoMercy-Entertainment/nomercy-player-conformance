@@ -10,5 +10,6 @@ export const ABILITIES: Group = {
       missing: { web: 'a browser gives a page no audio focus to ask for' },
     },
     { id: 'slow_line_apart', meaning: 'The player tells a slow line apart from a dead one.' },
+    { id: 'real_screen', meaning: 'A real engine draws the picture, so what a screen can show is judged.' },
   ],
 };
