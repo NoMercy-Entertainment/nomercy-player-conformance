@@ -70,9 +70,16 @@ export type ValueType =
   | 'timeState'
   | 'verdicts'
   | 'volumeState'
+  | ErrorValueType
   | PluginValueType
   | ViewValueType
   | VideoValueType;
+
+export type ErrorValueType =
+  | 'errorEvent'
+  | 'failure'
+  | 'itemFailed'
+  | 'playerError';
 
 export type PluginValueType =
   | 'addedPlugin'

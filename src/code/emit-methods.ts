@@ -1,4 +1,4 @@
-import type { MethodArg, MethodEntry, MethodForm, MethodGroup, MethodSubject, PluginValueType, Side, ValueType, VideoValueType, ViewValueType } from '../../contract/source/methods/model';
+import type { ErrorValueType, MethodArg, MethodEntry, MethodForm, MethodGroup, MethodSubject, PluginValueType, Side, ValueType, VideoValueType, ViewValueType } from '../../contract/source/methods/model';
 import { COPYRIGHT } from './emit-kotlin';
 import { HEADER } from './header';
 
@@ -58,6 +58,18 @@ const VIDEO_TYPES: Record<VideoValueType, TypeName> = {
   videoRectOrNone: { web: 'VideoRect | null', native: 'VideoRect?', webLocal: ['VideoRect'] },
 };
 
+const ERROR_TYPES: Record<ErrorValueType, TypeName> = {
+  errorEvent: { web: 'never', native: 'PlayerErrorEvent', nativeImports: ['events.PlayerErrorEvent'] },
+  failure: {
+    web: `PlayerError | BaseEventMap['error' | 'itemFailed' | 'warning']`,
+    native: 'PlayerErrorEvent',
+    webImports: ['BaseEventMap', 'PlayerError'],
+    nativeImports: ['events.PlayerErrorEvent'],
+  },
+  itemFailed: { web: 'never', native: 'ItemFailed', nativeImports: ['events.ItemFailed'] },
+  playerError: { web: 'never', native: 'PlayerError', nativeImports: ['errors.PlayerError'] },
+};
+
 const PLUGIN_LIST: TypeName = {
   web: 'ReadonlyArray<Plugin>',
   native: 'List<Plugin<*>>',
@@ -85,6 +97,7 @@ const PLUGIN_TYPES: Record<PluginValueType, TypeName> = {
 };
 
 const TYPES: Record<ValueType, TypeName> = {
+  ...ERROR_TYPES,
   ...PLUGIN_TYPES,
   ...VIEW_TYPES,
   ...VIDEO_TYPES,

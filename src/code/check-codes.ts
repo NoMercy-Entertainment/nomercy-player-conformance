@@ -1,4 +1,5 @@
 import type { CodeEntry } from '../../contract/source/model';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { CODE_GROUPS } from '../../contract/source/codes';
@@ -17,6 +18,42 @@ function against(side: Side, written: ReadonlySet<string>, listed: readonly Code
     .map(code => `${side} does not write ${code}, which the contract says it has`);
 
   return [...unlisted, ...absent];
+}
+
+const WEB_TABLE = 'packages/core/src/errors/errorKeys.ts';
+const WEB_SENTENCES = 'packages/core/src/i18n/en.ts';
+const NATIVE_TABLE = 'packages/core/src/commonMain/kotlin/tv/nomercy/player/core/i18n/GeneratedErrorKeys.kt';
+
+function found(text: string, pattern: RegExp): string[] {
+  return [...text.matchAll(pattern)].map(match => match[1] ?? '');
+}
+
+function read(root: string, file: string): string {
+  const path = resolve(root, file);
+
+  return existsSync(path) ? readFileSync(path, 'utf8') : '';
+}
+
+/** Where `errorText` has no sentence for a code of the contract, on either side. */
+export function tableProblems(listed: readonly CodeEntry[] = CODE_GROUPS.flatMap(group => [...group.codes])): string[] {
+  const table: string = read(PLAYER_WEB, WEB_TABLE);
+  const web = new Set(found(table.split('export const playerProblemKey')[0] ?? '', /'([\w.-]+:[^'\s]+)'/g));
+  const native = new Set(found(read(PLAYER_KMP, NATIVE_TABLE), /"([\w.-]+:[^"\s]+)"/g));
+  const sentences = new Set(found(read(PLAYER_WEB, WEB_SENTENCES), /'(core\.[\w.]+)':/g));
+  const ids = new Set(listed.map(entry => entry.id));
+  const codes: string[] = [...ids].filter(id => !id.includes('<name>'));
+  const shapes: RegExp[] = [...ids].filter(id => id.includes('<name>'))
+    .map(id => new RegExp(`^${id.replace('<name>', '[A-Za-z0-9-]+')}$`));
+  const isListed = (code: string): boolean => ids.has(code) || shapes.some(shape => shape.test(code));
+
+  return [
+    ...codes.filter(code => !web.has(code)).map(code => `web has no sentence for ${code}`),
+    ...codes.filter(code => !native.has(code)).map(code => `native has no sentence for ${code}`),
+    ...[...web].filter(code => code.includes('/') && !isListed(code))
+      .map(code => `web has a sentence for ${code}, which the contract does not list`),
+    ...found(table, /'(core\.[\w.]+)'/g).filter(key => !sentences.has(key))
+      .map(key => `web has no English text for ${key}`),
+  ];
 }
 
 /** Where the contract's code list and the two players disagree. */

@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { CAST } from '../contract/source/methods/cast';
 import { PLAYBACK } from '../contract/source/methods/playback';
+import { ERRORS } from '../contract/source/methods/errors';
 import { PLUGINS } from '../contract/source/methods/plugins';
 import { QUALITY } from '../contract/source/methods/quality';
 import { QUEUE } from '../contract/source/methods/queue';
@@ -111,6 +112,7 @@ function methodOutputs(): Output[] {
     { web: 'cast-methods.ts', native: 'GeneratedCastMethods.kt', subject: CAST },
     { web: 'view-methods.ts', native: 'GeneratedViewMethods.kt', subject: VIEW },
     { web: 'plugin-methods.ts', native: 'GeneratedPluginMethods.kt', subject: PLUGINS },
+    { web: 'error-methods.ts', native: 'GeneratedErrorMethods.kt', subject: ERRORS },
   ];
 
   const videoSubjects = [
