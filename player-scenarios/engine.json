@@ -49,6 +49,30 @@
       }
     },
     {
+      "id": "engine/dry",
+      "promise": "When the stream runs dry, the player says that it waits, and says when it plays again.",
+      "players": ["video", "music"],
+      "queue": ["a"],
+      "steps": [{ "call": "play" }, { "engine": "playing" }, { "engine": "waiting" }, { "engine": "playing" }],
+      "then": {
+        "events": [{ "name": "play" }, { "name": "waiting" }, { "name": "playing" }],
+        "never": ["error"],
+        "state": { "playing": true }
+      }
+    },
+    {
+      "id": "engine/dry-engine",
+      "promise": "When the stream runs dry, the player also says that its engine waits for data.",
+      "players": ["video", "music"],
+      "queue": ["a"],
+      "steps": [{ "call": "play" }, { "engine": "playing" }, { "engine": "waiting" }],
+      "then": {
+        "events": [{ "name": "backend:waiting" }],
+        "never": ["error"],
+        "state": { "item": "a" }
+      }
+    },
+    {
       "id": "engine/quality-switched",
       "promise": "When the engine takes another quality by itself, the player tells which one.",
       "players": ["video"],
