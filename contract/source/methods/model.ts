@@ -5,15 +5,21 @@ export type Missing = Readonly<Partial<Record<Side, string>>>;
 
 /** A value a method takes or gives. The emitter names it per language. */
 export type ValueType =
+  | 'allLevels'
   | 'audioSelection'
   | 'audioState'
   | 'audioTrack'
   | 'audioTrackOrNone'
   | 'audioTracks'
   | 'bool'
+  | 'capabilities'
   | 'chapterOrNone'
   | 'chapters'
   | 'compare'
+  | 'decodeAnswer'
+  | 'decodeProfile'
+  | 'estimator'
+  | 'estimatorChoice'
   | 'id'
   | 'idOrNone'
   | 'int'
@@ -33,12 +39,18 @@ export type ValueType =
   | 'playerState'
   | 'playState'
   | 'predicate'
+  | 'qualityLevelOrNone'
+  | 'qualityLevels'
+  | 'qualitySelection'
+  | 'qualityState'
+  | 'qualityTarget'
   | 'ranges'
   | 'repeatState'
   | 'shuffleChoice'
   | 'shuffleState'
   | 'sidecar'
   | 'sidecarTracks'
+  | 'source'
   | 'subtitleSelection'
   | 'subtitleState'
   | 'subtitleStyle'
@@ -50,6 +62,7 @@ export type ValueType =
   | 'text'
   | 'textOrNone'
   | 'timeState'
+  | 'verdicts'
   | 'volumeState';
 
 /** A default both players read from their generated file. It is part of the API: one value. */
@@ -74,6 +87,8 @@ export interface MethodForm {
   readonly args: readonly MethodArg[];
   /** `done` is a promise on web and a suspending function on native; `nothing` returns at once. */
   readonly gives: ValueType | 'done' | 'nothing';
+  /** The value arrives later: a promise on web, a suspending function on native. */
+  readonly waits?: true;
   /** The web method returns nothing, so a caller cannot wait for it. */
   readonly webReturnsNothing?: true;
   /** A shape only one language has, where web joins types and native overloads. */

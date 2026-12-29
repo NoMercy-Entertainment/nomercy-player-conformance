@@ -30,7 +30,35 @@ const AUDIO: readonly string[] = ['ports.AudioTrack'];
 
 const TYPES: Record<ValueType, TypeName> = {
   audioSelection: { web: 'CurrentAudioTrackSelection | null', native: 'AudioTrack?', webImports: ['CurrentAudioTrackSelection'], nativeImports: AUDIO },
+  allLevels: { web: '{ includeUnsupported: true }', native: 'Boolean' },
   audioState: same('AudioTrackState', 'player'),
+  capabilities: same('PlaybackCapabilities', 'device'),
+  decodeAnswer: { web: 'CanPlayResult', native: 'DecodeCapability', webImports: ['CanPlayResult'], nativeImports: ['ports.DecodeCapability'] },
+  decodeProfile: {
+    web: 'DecodeProfile',
+    native: 'DecodeProfile',
+    webImports: ['DecodeProfile'],
+    nativeImports: ['ports.DecodeProfile'],
+  },
+  estimator: { web: '(() => number) | undefined', native: '(() -> Int)?' },
+  estimatorChoice: { web: '() => number', native: '(() -> Int)?' },
+  qualityLevelOrNone: shaped('QualityLevel', 'ports', 'orNone'),
+  qualityLevels: shaped('QualityLevel', 'ports', 'list'),
+  qualitySelection: {
+    web: `CurrentQualitySelection | 'auto'`,
+    native: 'QualityLevel?',
+    webImports: ['CurrentQualitySelection'],
+    nativeImports: ['ports.QualityLevel'],
+  },
+  qualityState: { web: 'QualityState', native: 'QualityMode', webImports: ['QualityState'], nativeImports: ['ports.QualityMode'] },
+  qualityTarget: { web: `number | 'auto'`, native: 'Int?' },
+  source: {
+    web: 'SourceVersion | RequestableSource',
+    native: 'PlayableSource',
+    webImports: ['SourceVersion', 'RequestableSource'],
+    nativeImports: ['device.PlayableSource'],
+  },
+  verdicts: same('Verdicts', 'device'),
   audioTrack: shaped('AudioTrack', 'ports', 'one'),
   audioTrackOrNone: shaped('AudioTrack', 'ports', 'orNone'),
   audioTracks: shaped('AudioTrack', 'ports', 'list'),
@@ -160,7 +188,7 @@ function nativeImportLines(subject: MethodSubject): string {
 
 function webGives(form: MethodForm): string {
   if (form.gives === 'nothing') return 'void';
-  if (form.gives !== 'done') return TYPES[form.gives].web;
+  if (form.gives !== 'done') return form.waits ? `Promise<${TYPES[form.gives].web}>` : TYPES[form.gives].web;
 
   return form.webReturnsNothing ? 'void' : 'Promise<void>';
 }
@@ -231,7 +259,7 @@ function nativeArgs(form: MethodForm): string {
 function nativeHead(entry: MethodEntry, form: MethodForm): string {
   const gives: string = form.gives === 'done' || form.gives === 'nothing' ? '' : `: ${TYPES[form.gives].native}`;
 
-  return `${form.gives === 'done' ? 'suspend ' : ''}fun ${entry.id}${nativeArgs(form)}${gives}`;
+  return `${form.gives === 'done' || form.waits ? 'suspend ' : ''}fun ${entry.id}${nativeArgs(form)}${gives}`;
 }
 
 function nativeForward(entry: MethodEntry, form: MethodForm): string {

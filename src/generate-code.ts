@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { PLAYBACK } from '../contract/source/methods/playback';
+import { QUALITY } from '../contract/source/methods/quality';
 import { QUEUE } from '../contract/source/methods/queue';
 import { TRACKS, VIDEO_TRACKS } from '../contract/source/methods/tracks';
 import { codeProblems } from './code/check-codes';
@@ -101,6 +102,7 @@ function methodOutputs(): Output[] {
     { web: 'playback-methods.ts', native: 'GeneratedPlaybackMethods.kt', subject: PLAYBACK },
     { web: 'queue-methods.ts', native: 'GeneratedQueueMethods.kt', subject: QUEUE },
     { web: 'track-methods.ts', native: 'GeneratedTrackMethods.kt', subject: TRACKS },
+    { web: 'quality-methods.ts', native: 'GeneratedQualityMethods.kt', subject: QUALITY },
   ];
 
   const video = 'packages/video-player/src/commonMain/kotlin/tv/nomercy/player/video';
