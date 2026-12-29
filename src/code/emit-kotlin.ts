@@ -38,24 +38,30 @@ function groupLine(group: Group): string {
     throw new Error(`reason group ${group.id} is empty`);
   }
 
-  return `\t\t"${group.id}" to\n\t\t\treasons(ReasonCode.${constant(first)}, ReasonCode.${constant(last)}),\n`;
+  return `\t\t\t"${group.id}" to\n\t\t\t\treasons(ReasonCode.${constant(first)}, ReasonCode.${constant(last)}),\n`;
+}
+
+/** An object, not loose values: a second class-like declaration keeps the file name legal. */
+function reasonGroups(): string {
+  return [
+    'internal object ReasonGroups {',
+    '\tval byName: Map<String, List<ReasonCode>> =',
+    `\t\tmapOf(\n${REASON_GROUPS.map(groupLine).join('')}\t\t)`,
+    '',
+    '\tprivate fun reasons(',
+    '\t\tfirst: ReasonCode,',
+    '\t\tlast: ReasonCode,',
+    '\t): List<ReasonCode> = ReasonCode.entries.subList(first.ordinal, last.ordinal + 1)',
+    '}',
+    '',
+  ].join('\n');
 }
 
 export function kotlinReasonCode(): string {
   const entries: Entry[] = REASON_GROUPS.flatMap(group => group.entries);
   const doc = 'Why a part of a version plays or not. A closed list, shared with the server and the web player.';
-  const groups = [
-    'private fun reasons(',
-    '\tfirst: ReasonCode,',
-    '\tlast: ReasonCode,',
-    '): List<ReasonCode> = ReasonCode.entries.subList(first.ordinal, last.ordinal + 1)',
-    '',
-    'internal val REASON_GROUPS: Map<String, List<ReasonCode>> =',
-    `\tmapOf(\n${REASON_GROUPS.map(groupLine).join('')}\t)`,
-    '',
-  ].join('\n');
 
-  return file(`${enumClass('ReasonCode', doc, entries)}\n${groups}`);
+  return file(`${enumClass('ReasonCode', doc, entries)}\n${reasonGroups()}`);
 }
 
 export function kotlinPart(): string {

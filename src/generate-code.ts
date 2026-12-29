@@ -23,7 +23,7 @@ export function outputs(): Output[] {
       content: typescriptVerdictValues(),
     },
     { path: resolve(device, 'GeneratedReasonCode.kt'), content: kotlinReasonCode() },
-    { path: resolve(device, 'GeneratedPart.kt'), content: kotlinPart() },
+    { path: resolve(device, 'Part.kt'), content: kotlinPart() },
     {
       path: resolve(PACKAGES.video, 'src/adapters/video-backend/recovery-limit-values.ts'),
       content: typescriptRecoveryLimits(),
