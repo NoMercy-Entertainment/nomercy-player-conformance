@@ -8,8 +8,19 @@
     "$schema": { "type": "string" },
     "part": {
       "enum": [
-        "container", "video_decoder", "sound_decoder", "screen", "sound_output", "line", "server", "engine",
-        "queue", "cast", "subtitles", "lifecycle", "controls"
+        "container",
+        "video_decoder",
+        "sound_decoder",
+        "screen",
+        "sound_output",
+        "line",
+        "server",
+        "engine",
+        "queue",
+        "cast",
+        "subtitles",
+        "lifecycle",
+        "controls"
       ]
     },
     "scenarios": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/scenario" } }
@@ -54,7 +65,7 @@
           "additionalProperties": false,
           "required": ["engine"],
           "properties": {
-            "engine": { "enum": ["ready", "ended","stalled", "waiting", "time", "quality", "fails"] },
+            "engine": { "enum": ["ready", "ended", "stalled", "waiting", "time", "quality", "fails"] },
             "seconds": { "type": "number", "minimum": 0 },
             "level": { "type": "integer", "minimum": 0 },
             "what": { "enum": ["playlist", "empty_playlist", "piece", "picture", "sound"] },

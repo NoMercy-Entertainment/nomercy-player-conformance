@@ -17,6 +17,7 @@ interface Failure {
 interface Scenario {
   id: string;
   queue: string[];
+  needs?: string[];
   steps: { call?: string; refuse?: string; items?: string[] }[];
   then: { events: { name: string }[]; never?: string[]; error?: Failure; warning?: Failure };
 }
@@ -72,6 +73,11 @@ describe('the shared player scenarios', () => {
 
   it('keeps no code as missing that the contract has', () => {
     expect(MISSING_FROM_CONTRACT.filter(code => contract.errors.includes(code))).toEqual([]);
+  });
+
+  // The contract source names no abilities yet, so nothing can be needed.
+  it('need only what the contract names', () => {
+    expect(scenarios.flatMap(({ needs }) => needs ?? [])).toEqual([]);
   });
 
   it('have one id each', () => {
