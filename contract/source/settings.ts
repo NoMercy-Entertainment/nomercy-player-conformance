@@ -26,7 +26,6 @@ export const RECOVERY_LIMITS: readonly Setting[] = [
     name: 'noLineSeconds',
     fallback: 140,
     meaning: 'A picture that stands this long with nothing coming in ends the source.',
-    missing: onWebOnly(BROWSER_ONLY),
   },
   {
     name: 'signInSeconds',
@@ -37,7 +36,6 @@ export const RECOVERY_LIMITS: readonly Setting[] = [
     name: 'missingPiecesInARow',
     fallback: 3,
     meaning: 'This many missing pieces in a row end the source; fewer are skipped.',
-    missing: onWebOnly(BROWSER_ONLY),
   },
   {
     name: 'slowLineSeconds',

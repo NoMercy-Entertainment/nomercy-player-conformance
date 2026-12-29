@@ -126,3 +126,18 @@
 | `engine_failed` | The playing engine failed. | yes | yes | yes | yes | yes |
 | `unexplained_error` | It failed and nothing says why. | yes | yes | yes | yes | yes |
 | `nothing_left` | No version is left to try. | yes | yes | yes | yes | yes |
+
+## Fields of an error event
+
+| name | meaning | web | native |
+|---|---|---|---|
+| `code` | What went wrong, as a stable word. | `error.code` | `code` |
+| `message` | A sentence for a developer. | `error.message` | `message` |
+| `severity` | How bad it is, from information to fatal. | `severity` | `severity` |
+| `scope` | Which part of the player raised it. | `scope` | `scope` |
+| `reason` | Why playback failed; absent when nothing says so. | `error.reason` | `reason` |
+| `suggestion` | What a developer can do about it. | `error.suggestion` | `suggestion` |
+| `facts` | What the player knew at that moment. | `error.context` | `context` |
+| `where` | The place it happened, the same value as `scope`. | `where` | `where` |
+| `count` | How often the same failure came in a row, in a report. | `count` | `count` |
+| `traceId` | The id of the server answer, to find it in the server log. | `traceId` | `traceId` |
