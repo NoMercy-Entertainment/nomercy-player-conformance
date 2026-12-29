@@ -32,10 +32,10 @@
       "promise": "Previous goes back to the item before this one.",
       "players": ["video", "music"],
       "queue": ["a", "b"],
-      "steps": [{ "call": "play" }, { "call": "next" }, { "call": "previous" }],
+      "steps": [{ "call": "play" }, { "call": "next" }, { "engine": "playing" }, { "call": "previous" }],
       "then": {
         "events": [{ "name": "next" }, { "name": "beforePrevious" }, { "name": "previous" }],
-        "state": { "item": "a" },
+        "state": { "item": "a", "playing": true },
         "opened": ["a", "b", "a"]
       }
     },
