@@ -25,6 +25,66 @@
       }
     },
     {
+      "id": "subtitles/picked-sound-language-is-on",
+      "promise": "When the viewer picks another sound language, that language is the one that plays.",
+      "players": ["video"],
+      "history": ["sound-queue/tracks-event-before-switch"],
+      "queue": ["two-sounds"],
+      "steps": [{ "call": "play" }, { "call": "audioTrack", "value": 1 }],
+      "then": {
+        "events": [{ "name": "audioTrack" }],
+        "never": ["error"],
+        "state": { "playing": true, "audio": "nl" }
+      }
+    },
+    {
+      "id": "subtitles/sound-language-stays-on-next-title",
+      "promise": "The sound language the viewer picked stays on the next title, also when it holds its tracks in another order.",
+      "players": ["video"],
+      "history": ["sound-queue/lang-remembered-by-index"],
+      "queue": ["two-sounds", "three-sounds"],
+      "steps": [{ "call": "play" }, { "call": "audioTrack", "value": 1 }, { "call": "next" }],
+      "then": {
+        "events": [{ "name": "audioTrack" }],
+        "never": ["error"],
+        "state": { "item": "three-sounds", "audio": "nl" }
+      }
+    },
+    {
+      "id": "subtitles/words-fetched-with-the-sign-in",
+      "promise": "A signed-in viewer's subtitle file is asked from the server with the sign-in.",
+      "players": ["video"],
+      "history": ["system-setup/sprites-use-auth", "subtitles/font-fetch-uses-player-pipeline"],
+      "setup": { "signedIn": true },
+      "queue": ["subtitled"],
+      "steps": [{ "call": "play" }, { "call": "subtitle", "value": 0 }],
+      "then": {
+        "events": [{ "name": "subtitle", "with": { "track": 0 } }],
+        "never": ["error"],
+        "state": { "subtitle": "English" },
+        "asked": [{ "address": "https://media.example.com/words.vtt", "signedIn": true }]
+      }
+    },
+    {
+      "id": "subtitles/words-fetched-once",
+      "promise": "Picking the subtitle track that is already on does not fetch its file again.",
+      "players": ["video"],
+      "history": ["subtitles/load-once-per-track"],
+      "setup": { "signedIn": true },
+      "queue": ["subtitled"],
+      "steps": [
+        { "call": "play" },
+        { "call": "subtitle", "value": 0 },
+        { "call": "subtitle", "value": 0 }
+      ],
+      "then": {
+        "events": [{ "name": "subtitle", "with": { "track": 0 } }],
+        "never": ["error"],
+        "state": { "subtitle": "English" },
+        "asked": [{ "address": "https://media.example.com/words.vtt", "signedIn": true }]
+      }
+    },
+    {
       "id": "subtitles/cycle-goes-to-next",
       "promise": "Cycling subtitles goes to the next track or off, and the player says which.",
       "players": ["video"],

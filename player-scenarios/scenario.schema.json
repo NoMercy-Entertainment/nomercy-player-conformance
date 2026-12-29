@@ -37,7 +37,13 @@
         "needs": { "type": "array", "items": { "type": "string" } },
         "history": { "type": "array", "items": { "type": "string" } },
         "fault": { "type": "string" },
-        "queue": { "type": "array", "items": { "type": "string" } },
+        "setup": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": { "signedIn": { "type": "boolean" } }
+        },
+        "queue":{ "type": "array", "items": { "type": "string" } },
         "steps": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/step" } },
         "then": { "$ref": "#/definitions/outcome" }
       }
@@ -106,6 +112,7 @@
             "cues": { "type": "integer", "minimum": 0 },
             "waiting": { "type": "boolean" },
             "subtitle": { "type": "string" },
+            "audio": { "type": "string" },
             "fields": {
               "type": "object",
               "minProperties": 1,
@@ -115,7 +122,16 @@
         },
         "error": { "$ref": "#/definitions/failure" },
         "warning": { "$ref": "#/definitions/failure" },
-        "opened": { "type": "array", "items": { "type": "string" } }
+        "opened": { "type": "array", "items": { "type": "string" } },
+        "asked": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["address", "signedIn"],
+            "properties": { "address": { "type": "string" }, "signedIn": { "type": "boolean" } }
+          }
+        }
       }
     },
     "event": {

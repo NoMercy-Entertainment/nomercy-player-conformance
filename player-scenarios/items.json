@@ -96,7 +96,19 @@
     "episode": 3,
     "second_line": "Season One, episode 3"
   },
-  { "id": "slow", "title": "Slow", "url": "https://media.example.com/slow.mp4", "slow": true },
+  {
+    "id": "two-sounds",
+    "title": "English sound first",
+    "url": "https://media.example.com/two-sounds/master.m3u8",
+    "sound": ["en", "nl"]
+  },
+  {
+    "id": "three-sounds",
+    "title": "Dutch sound last",
+    "url": "https://media.example.com/three-sounds/master.m3u8",
+    "sound": ["en", "de", "nl"]
+  },
+  { "id": "slow", "title": "Slow","url": "https://media.example.com/slow.mp4", "slow": true },
   { "id": "1", "title": "A number as id", "url": "https://media.example.com/one.mp4" },
   {
     "id": "https://media.example.com/id?track=1&part=%20#end",

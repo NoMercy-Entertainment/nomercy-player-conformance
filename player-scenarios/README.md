@@ -41,6 +41,7 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | `needs` | Abilities from the contract that a run must have. A runner without them skips the scenario. `real_screen`: only a real engine runs it. |
 | `queue` | Names from `items.json`. Add an item there when none fits. Addresses are made up. |
 | `history` | The names of the old bugs this guards. |
+| `setup.signedIn` | The player is set up with a made-up sign-in. |
 | `steps.call` | A method of the public API, with `value` or `items`. |
 | `steps.refuse` | A listener says no to this `before` event. |
 | `steps.engine` | A fact from the engine. `fails` takes `what` and, for a server answer, `status`. No `status` means no answer at all. |
@@ -51,11 +52,13 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | `then.state.waiting` | The player shows that it waits for data. |
 | `then.state.cues` | How many cues the last `subtitleCue` showed. |
 | `then.state.subtitle` | The label of the chosen track, or `off`. |
+| `then.state.audio` | The language of the sound track that is on. An item with `sound` has these languages in this order. |
 | `then.state.fields` | These fields of the current item. Others are not compared. |
 | `steps.before_ready` | The call runs after the queue is given and before the player is ready. |
 | `then.error` | `code`, `reason` and `part` of the failure. A failed item is told with `itemFailed`, a fatal one also with `error`. |
 | `then.warning` | The same, for a problem that playback survives. |
 | `then.opened` | The items the engine was asked to open, in order. |
+| `then.asked` | Every request the player sent to a server, in order: `address` without the sign-in, and `signedIn` when the sign-in went along. |
 
 `scenario.schema.json` is the full format. Only add to it.
 
