@@ -39,7 +39,7 @@
           "required": ["call"],
           "properties": {
             "call": { "type": "string" },
-            "value": { "type": ["number", "boolean"] },
+            "value": { "type": ["number", "boolean", "string"] },
             "items": { "type": "array", "items": { "type": "string" } }
           }
         },
@@ -57,7 +57,7 @@
             "engine": { "enum": ["ready", "ended","stalled", "waiting", "time", "quality", "fails"] },
             "seconds": { "type": "number", "minimum": 0 },
             "level": { "type": "integer", "minimum": 0 },
-            "what": { "enum": ["playlist", "empty_playlist", "piece"] },
+            "what": { "enum": ["playlist", "empty_playlist", "piece", "picture", "sound"] },
             "status": { "type": "integer", "minimum": 100, "maximum": 599 }
           }
         },

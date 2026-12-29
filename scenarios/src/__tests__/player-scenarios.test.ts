@@ -45,7 +45,7 @@ const contract = json<{ events: { name: string }[]; methods: { name: string }[];
 const events = new Set(contract.events.map(({ name }) => name));
 const methods = new Set(contract.methods.map(({ name }) => name));
 // Web raises this code through a constant, which the contract generator does not read. It fails here once it does.
-const MISSING_FROM_CONTRACT = ['core:media/empty-playlist'];
+const MISSING_FROM_CONTRACT = ['core:media/empty-playlist', 'core:media/decode-skip'];
 const codes = new Set([
   ...contract.errors,
   ...MISSING_FROM_CONTRACT,
