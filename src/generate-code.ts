@@ -76,11 +76,11 @@ function eventOutputs(): Output[] {
       ]),
     },
     {
-      path: resolve(PLAYER_KMP, 'packages/video-player', source, 'video/GeneratedVideoEvents.kt'),
+      path: resolve(PLAYER_KMP, 'packages/video-player', source, 'video/VideoEvents.kt'),
       content: kotlinRegistry('VideoEvents', 'video', 'tv.nomercy.player.video', [eventKey]),
     },
     {
-      path: resolve(PLAYER_KMP, 'packages/music-player', source, 'music/GeneratedMusicEvents.kt'),
+      path: resolve(PLAYER_KMP, 'packages/music-player', source, 'music/MusicEvents.kt'),
       content: kotlinRegistry('MusicEvents', 'music', 'tv.nomercy.player.music', [before, eventKey]),
     },
   ];
