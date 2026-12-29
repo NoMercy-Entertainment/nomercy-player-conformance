@@ -78,7 +78,7 @@ export const SETUP_LIFECYCLE: readonly EventEntry[] = [
   {
     map: 'base',
     id: 'mediaReady',
-    meaning: 'The first media can be loaded.',
+    meaning: 'The item is ready to play. It always comes before `playing`, also when play was asked while the item loaded.',
     web: 'void',
     native: { key: 'MediaReady', type: 'Unit' },
   },

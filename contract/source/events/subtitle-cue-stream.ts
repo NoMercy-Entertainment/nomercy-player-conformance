@@ -4,7 +4,7 @@ export const SUBTITLE_CUE_STREAM: readonly EventEntry[] = [
   {
     map: 'base',
     id: 'subtitleCue',
-    meaning: 'The active subtitle lines changed.',
+    meaning: 'The active subtitle lines changed. A change of item sends one with no lines.',
     web: 'SubtitleCueChange',
     native: { key: 'SubtitleCue', type: 'SubtitleCueChange' },
   },
