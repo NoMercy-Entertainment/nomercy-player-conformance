@@ -1,7 +1,23 @@
 import type { MethodArg, MethodDefault, MethodEntry, MethodForm, MethodSubject, ValueType } from './model';
 
-const SKIP_SECONDS: MethodDefault = { name: 'SKIP_SECONDS', value: 5, type: 'number' };
-const VOLUME_STEP: MethodDefault = { name: 'VOLUME_STEP', value: 5, type: 'int' };
+const SKIP_SECONDS: MethodDefault = {
+  name: 'SKIP_SECONDS',
+  value: 10,
+  type: 'number',
+  meaning: 'Rewind, forward and every control that skips move this many seconds without a number.',
+};
+const VOLUME_STEP: MethodDefault = {
+  name: 'VOLUME_STEP',
+  value: 5,
+  type: 'int',
+  meaning: 'Volume up and down move this many points without a step.',
+};
+const CROSSFADE_SECONDS: MethodDefault = {
+  name: 'CROSSFADE_SECONDS',
+  value: 3,
+  type: 'number',
+  meaning: 'A crossfade a person starts without a length takes this many seconds.',
+};
 
 const OPTIONS: MethodArg = { name: 'opts', type: 'options', optional: true };
 const NATIVE_OPTIONS: MethodArg = { ...OPTIONS, missing: { web: 'The web method takes no options.' } };
@@ -75,5 +91,5 @@ export const PLAYBACK: MethodSubject = {
     { id: 'VolumeMethods', methods: VOLUME },
     { id: 'StateMethods', methods: STATE },
   ],
-  defaults: [SKIP_SECONDS, VOLUME_STEP],
+  defaults: [SKIP_SECONDS, VOLUME_STEP, CROSSFADE_SECONDS],
 };

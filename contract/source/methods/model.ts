@@ -116,6 +116,7 @@ export interface MethodDefault {
   readonly name: string;
   readonly value: number;
   readonly type: 'int' | 'number';
+  readonly meaning: string;
 }
 
 export interface MethodArg {

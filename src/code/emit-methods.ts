@@ -330,7 +330,7 @@ function composedInterface(subject: MethodSubject, item: string): string[] {
 }
 
 export function typescriptMethods(subject: MethodSubject): string {
-  const values: string = subject.defaults.map(value => `export const ${value.name} = ${value.value};\n`).join('');
+  const values: string = subject.defaults.map(value => `/** ${value.meaning} */\nexport const ${value.name} = ${value.value};\n`).join('');
 
   const item: string = subject.generic ? '<T extends BasePlaylistItem = BasePlaylistItem>' : '';
 
@@ -409,8 +409,8 @@ export function kotlinMethods(subject: MethodSubject, pkg: string): string {
   const imports: string = nativeImportLines(subject);
   const player: string = subject.player ? 'NMVideoPlayer' : 'ComposedPlayer';
   const values: string = subject.defaults
-    .map(value => `internal const val ${value.name}: ${TYPES[value.type].native} = ${value.type === 'int' ? value.value : value.value.toFixed(1)}\n`)
-    .join('');
+    .map(value => `/** ${value.meaning} */\npublic const val ${value.name}: ${TYPES[value.type].native} = ${value.type === 'int' ? value.value : value.value.toFixed(1)}\n`)
+    .join('\n');
   const forwards: string = all(subject, 'native')
     .flatMap(entry => entry.forms.filter(on('native')).map(form => nativeForward(entry, form)))
     .join('\n\n');

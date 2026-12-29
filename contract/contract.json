@@ -2,7 +2,7 @@
   "version": "2.17.0",
   "provenance": {
     "version": "2.17.0",
-    "commit": "1d430ca6",
+    "commit": "31e7bc23",
     "commitsAheadOfTag": -1,
     "dirty": true
   },
@@ -957,7 +957,7 @@
     },
     {
       "name": "addPlugin",
-      "signature": "<P extends Plugin<any, any, any>>(PluginClass: PluginCtorWithId & (new () => P), opts?: P['opts']) => this",
+      "signature": "<P extends AnyPlugin>(PluginClass: PluginCtorWithId & (new () => P), opts?: P['opts']) => this",
       "player": "music",
       "group": "core/plugin-registration",
       "kind": "method",
@@ -1972,7 +1972,7 @@
     },
     {
       "name": "removePlugin",
-      "signature": "<P extends Plugin<any, any, any>>(PluginClass: PluginCtorWithId & (new () => P)) => void",
+      "signature": "<P extends AnyPlugin>(PluginClass: PluginCtorWithId & (new () => P)) => void",
       "player": "music",
       "group": "core/plugin-registration",
       "kind": "method",
@@ -2395,7 +2395,7 @@
     },
     {
       "name": "addPlugin",
-      "signature": "<P extends Plugin<any, any, any>>(PluginClass: PluginCtorWithId & (new () => P), opts?: P['opts']) => this",
+      "signature": "<P extends AnyPlugin>(PluginClass: PluginCtorWithId & (new () => P), opts?: P['opts']) => this",
       "player": "video",
       "group": "core/plugin-registration",
       "kind": "method",
@@ -3524,7 +3524,7 @@
     },
     {
       "name": "removePlugin",
-      "signature": "<P extends Plugin<any, any, any>>(PluginClass: PluginCtorWithId & (new () => P)) => void",
+      "signature": "<P extends AnyPlugin>(PluginClass: PluginCtorWithId & (new () => P)) => void",
       "player": "video",
       "group": "core/plugin-registration",
       "kind": "method",
