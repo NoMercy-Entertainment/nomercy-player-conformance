@@ -21,7 +21,7 @@ function constant(entry: Entry): string {
 function enumClass(name: string, doc: string, entries: readonly Entry[]): string {
   const lines: string = entries
     .map(entry => `\t/** ${entry.meaning} */\n\t${constant(entry)}("${entry.id}"),\n`)
-    .join('');
+    .join('\n');
 
   return `/** ${doc} */\npublic enum class ${name}(\n\tpublic val id: String,\n) {\n${lines}}\n`;
 }

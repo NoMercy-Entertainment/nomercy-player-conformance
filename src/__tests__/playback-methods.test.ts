@@ -18,7 +18,7 @@ describe('the playback methods', () => {
     expect(web).toContain('export interface PlaybackMethods {');
     expect(web).toContain('\ttime: {'.replace('\t', '  '));
     expect(native).toContain('internal interface PlaybackMethods');
-    expect(native).toContain('suspend fun time(seconds: Double, opts: ActionOptions)');
+    expect(native).toContain('suspend fun time(\n\t\tseconds: Double,\n\t\topts: ActionOptions,\n\t)');
   });
 
   it('are what the web player surface is made of', () => {

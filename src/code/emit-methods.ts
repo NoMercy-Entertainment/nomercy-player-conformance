@@ -53,6 +53,8 @@ const TYPES: Record<ValueType, TypeName> = {
 
 /** A signature longer than this takes one argument per line. */
 const WIDEST = 100;
+/** The line length of the Kotlin repos. */
+const KOTLIN_WIDEST = 120;
 
 const on = (side: Side) => (part: { readonly missing?: Partial<Record<Side, string>>; readonly only?: Side }): boolean =>
   !part.missing?.[side] && (part.only ?? side) === side;
@@ -133,14 +135,19 @@ export function typescriptMethods(subject: MethodSubject): string {
 
 const nativeName = (arg: MethodArg): string => arg.nativeName ?? arg.name;
 
+/** The Kotlin linter puts two or more arguments on a line each. */
+function nativeArgs(form: MethodForm): string {
+  const args: string[] = form.args.filter(on('native')).map(arg => `${nativeName(arg)}: ${TYPES[arg.type].native}`);
+
+  if (args.length < 2) return `(${args.join('')})`;
+
+  return `(\n${args.map(arg => `\t\t${arg},\n`).join('')}\t)`;
+}
+
 function nativeHead(entry: MethodEntry, form: MethodForm): string {
-  const args: string = form.args
-    .filter(on('native'))
-    .map(arg => `${nativeName(arg)}: ${TYPES[arg.type].native}`)
-    .join(', ');
   const gives: string = form.gives === 'done' || form.gives === 'nothing' ? '' : `: ${TYPES[form.gives].native}`;
 
-  return `${form.gives === 'done' ? 'suspend ' : ''}fun ${entry.id}(${args})${gives}`;
+  return `${form.gives === 'done' ? 'suspend ' : ''}fun ${entry.id}${nativeArgs(form)}${gives}`;
 }
 
 function nativeForward(entry: MethodEntry, form: MethodForm): string {
@@ -148,15 +155,23 @@ function nativeForward(entry: MethodEntry, form: MethodForm): string {
   const head: string = nativeHead(entry, form);
   const typed: string = form.gives === 'done' || form.gives === 'nothing' ? `${head}: Unit` : head;
 
-  return `\toverride ${typed} =\n\t\tplayer.${entry.id}(${passed})`;
+  const signature = `\toverride ${typed} =`;
+  const call = `player.${entry.id}(${passed})`;
+  const last: string = signature.slice(signature.lastIndexOf('\n') + 1);
+  const joint: string = last.length + 1 + call.length <= KOTLIN_WIDEST ? ' ' : '\n\t\t';
+
+  return `${signature}${joint}${call}`;
+}
+
+function nativeMember(entry: MethodEntry): string {
+  const heads: string = entry.forms.filter(on('native')).map(form => `\t${nativeHead(entry, form)}`).join('\n\n');
+
+  return `\t/** ${entry.meaning} */\n${heads}`;
 }
 
 function nativeGroups(subject: MethodSubject): string {
   return subject.groups.map((group) => {
-    const members: string = group.methods
-      .filter(on('native'))
-      .map(entry => [`\t/** ${entry.meaning} */`, ...entry.forms.filter(on('native')).map(form => `\t${nativeHead(entry, form)}`)].join('\n'))
-      .join('\n\n');
+    const members: string = group.methods.filter(on('native')).map(nativeMember).join('\n\n');
 
     return `internal interface ${group.id} {\n${members}\n}\n`;
   }).join('\n');
