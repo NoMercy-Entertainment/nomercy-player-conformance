@@ -4,6 +4,7 @@ import {
   AUDIO_FOCUS,
   PAUSE_WHEN_HIDDEN,
   RECOVERY_LIMITS,
+  SCREEN_CHANGE_LIMIT_MS,
   WHOLE_FILE_LIMIT_BYTES,
 } from '../../contract/source/settings';
 import { HEADER } from './header';
@@ -67,7 +68,9 @@ export function kotlinSettings(copyright: string): string {
     .map(setting => `\t/** ${setting.meaning} */\n\tpublic var ${setting.name}: Int = ${setting.fallback}\n`)
     .join('\n');
   const seconds = { ...ASK_AGAIN_AFTER, name: `${ASK_AGAIN_AFTER.name}Seconds` };
-  const constants: string = [PAUSE_WHEN_HIDDEN, AUDIO_FOCUS, seconds].map(constant).join('\n');
+  const constants: string = [PAUSE_WHEN_HIDDEN, AUDIO_FOCUS, seconds, SCREEN_CHANGE_LIMIT_MS]
+    .map(constant)
+    .join('\n');
 
   return [
     copyright,

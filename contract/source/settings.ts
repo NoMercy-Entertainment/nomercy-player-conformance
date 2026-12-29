@@ -62,6 +62,20 @@ export const ASK_AGAIN_AFTER = {
   meaning: 'After this many seconds a remembered refusal is asked about again.',
 } satisfies Setting;
 
+const ANDROID_ONLY = 'only the Android player changes the screen rate';
+
+export const SCREEN_CHANGE_LIMIT_MS = {
+  name: 'screenChangeLimitMs',
+  fallback: 2000,
+  meaning: 'How long the film waits while the screen changes its rate; zero never waits.',
+  missing: {
+    web: 'a browser has no API to change the screen rate',
+    jvm: ANDROID_ONLY,
+    ios: ANDROID_ONLY,
+    tvos: ANDROID_ONLY,
+  },
+} satisfies Setting;
+
 export const PAUSE_WHEN_HIDDEN: Setting = {
   name: 'pauseWhenHidden',
   fallback: false,
