@@ -2,7 +2,7 @@
   "version": "2.17.0",
   "provenance": {
     "version": "2.17.0",
-    "commit": "cd6e0b10",
+    "commit": "a87644df",
     "commitsAheadOfTag": -1,
     "dirty": false
   },
@@ -554,17 +554,17 @@
     },
     {
       "name": "queue",
-      "payload": "I[]",
+      "payload": "I[] & { source?: ActionSource }",
       "map": "base"
     },
     {
       "name": "queue:append",
-      "payload": "{ items: I[]; from: number }",
+      "payload": "{\n    items: I[];\n    from: number;\n    source?: ActionSource;\n  }",
       "map": "base"
     },
     {
       "name": "queue:clear",
-      "payload": "{ previousLength: number }",
+      "payload": "{ previousLength: number; source?: ActionSource }",
       "map": "base"
     },
     {
@@ -574,32 +574,37 @@
     },
     {
       "name": "queue:insert",
-      "payload": "{ items: I[]; index: number }",
+      "payload": "{\n    items: I[];\n    index: number;\n    source?: ActionSource;\n  }",
       "map": "base"
     },
     {
       "name": "queue:move",
-      "payload": "{ from: number; to: number }",
+      "payload": "{\n    from: number;\n    to: number;\n    source?: ActionSource;\n  }",
+      "map": "base"
+    },
+    {
+      "name": "queue:mutated",
+      "payload": "void",
       "map": "base"
     },
     {
       "name": "queue:prepend",
-      "payload": "{ items: I[] }",
+      "payload": "{ items: I[]; source?: ActionSource }",
       "map": "base"
     },
     {
       "name": "queue:remove",
-      "payload": "{\n    id: string | number;\n    index: number;\n    item: I;\n  }",
+      "payload": "{\n    id: string | number;\n    index: number;\n    item: I;\n    source?: ActionSource;\n  }",
       "map": "base"
     },
     {
       "name": "queue:shuffle",
-      "payload": "void",
+      "payload": "{ source?: ActionSource } | void",
       "map": "base"
     },
     {
       "name": "queue:sort",
-      "payload": "void",
+      "payload": "{ source?: ActionSource } | void",
       "map": "base"
     },
     {
@@ -4059,6 +4064,7 @@
     "core:auth/refresh-failed",
     "core:auth/request-build-failed",
     "core:auth/unauthenticated",
+    "core:drm/license-empty",
     "core:drm/license-url-missing",
     "core:drm/output-not-protected",
     "core:lifecycle/already-setup",
@@ -4074,6 +4080,7 @@
     "core:media/missing-url",
     "core:media/nothing-left",
     "core:media/preload-failed",
+    "core:media/stalled",
     "core:network/aborted",
     "core:network/bad-gateway",
     "core:network/client-error",
