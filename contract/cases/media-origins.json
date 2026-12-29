@@ -17,13 +17,18 @@
 		{ "id": "unparseable", "listed": ["https://media.example.org"], "url": "https://[not-a-host/a.vtt", "sends": false },
 		{ "id": "relative-address", "listed": ["https://media.example.org"], "url": "a.vtt", "sends": false },
 		{ "id": "relative-with-base", "listed": ["https://media.example.org"], "base": "https://api.example.org", "url": "/a.vtt", "sends": true },
-		{ "id": "page-relative-listed", "listed": ["https://app.example.org"], "page": "https://app.example.org/watch", "url": "a.vtt", "sends": true, "nativeSends": false },
+		{ "id": "page-relative-listed", "listed": ["https://app.example.org"], "page": "https://app.example.org/watch", "url": "a.vtt", "sends": true, "nativeSends": false, "why": "A native player has no page to resolve a relative address against." },
 		{ "id": "page-relative-unlisted", "listed": ["https://media.example.org"], "page": "https://app.example.org/watch", "url": "a.vtt", "sends": false },
 		{ "id": "own-base", "listed": ["https://media.example.org"], "base": "https://api.example.org", "url": "https://api.example.org/items", "sends": true },
 		{ "id": "empty-list", "listed": [], "url": "https://media.example.org/a.vtt", "sends": false },
 		{ "id": "empty-list-own-base", "listed": [], "base": "https://api.example.org", "url": "https://api.example.org/items", "sends": true },
 		{ "id": "function-returns-nothing", "listedBy": "function", "listed": null, "url": "https://media.example.org/a.vtt", "sends": false },
 		{ "id": "function-returns-nothing-own-base", "listedBy": "function", "listed": null, "base": "https://api.example.org", "url": "https://api.example.org/items", "sends": true },
-		{ "id": "no-list", "url": "https://media.example.org/a.vtt", "sends": true, "nativeSends": false }
+		{ "id": "no-list", "url": "https://media.example.org/a.vtt", "sends": true, "nativeSends": false, "why": "Native players sent this token nowhere before the list existed; an app must not start sending it by updating." }
+	],
+	"nativeLimits": [
+		"`credentials` is not read by native players: they keep no cookie jar.",
+		"Apple and desktop engines filter the loaded address and the playlist the player reads itself; the engine's own later requests keep the headers of the load.",
+		"An address rewritten by `transformUrl` is not preloaded ahead of its turn."
 	]
 }
