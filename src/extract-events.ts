@@ -16,9 +16,9 @@ interface MapSpec {
 }
 
 const MAPS: MapSpec[] = [
-  { tsconfig: `${PACKAGES.core}/tsconfig.json`, file: `${PACKAGES.core}/src/types/events.ts`, iface: 'BaseEventMap', map: 'base' },
-  { tsconfig: `${PACKAGES.video}/tsconfig.json`, file: `${PACKAGES.video}/src/types.ts`, iface: 'VideoEventMap', map: 'video' },
-  { tsconfig: `${PACKAGES.music}/tsconfig.json`, file: `${PACKAGES.music}/src/types.ts`, iface: 'MusicEventMap', map: 'music' },
+  { tsconfig: `${PACKAGES.core}/tsconfig.json`, file: `${PACKAGES.core}/src/types/event-map.ts`, iface: 'BaseEventMap', map: 'base' },
+  { tsconfig: `${PACKAGES.video}/tsconfig.json`, file: `${PACKAGES.video}/src/event-map.ts`, iface: 'VideoEventMap', map: 'video' },
+  { tsconfig: `${PACKAGES.music}/tsconfig.json`, file: `${PACKAGES.music}/src/event-map.ts`, iface: 'MusicEventMap', map: 'music' },
 ];
 
 function readInterface(spec: MapSpec): EventEntry[] {

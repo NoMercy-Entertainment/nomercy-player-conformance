@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 import { codeProblems } from './code/check-codes';
 import { kotlinCodes, kotlinScopeKinds, typescriptCodes, typescriptScopes } from './code/emit-codes';
+import { kotlinPayloads, kotlinRegistry, typescriptEventMap } from './code/emit-events';
 import { docsValues } from './code/emit-docs';
 import { COPYRIGHT, kotlinPart, kotlinReasonCode } from './code/emit-kotlin';
 import {
@@ -52,6 +53,39 @@ function codeOutputs(): Output[] {
   ];
 }
 
+/** The event maps of the web players and the key registries of the native players. */
+function eventOutputs(): Output[] {
+  const source = 'src/commonMain/kotlin/tv/nomercy/player';
+  const events: string = resolve(PLAYER_KMP, 'packages/core', source, 'core/events');
+  const eventKey = 'tv.nomercy.player.core.events.EventKey';
+  const before = 'tv.nomercy.player.core.events.BeforeEvent';
+
+  return [
+    { path: resolve(PACKAGES.core, 'src/types/event-map.ts'), content: typescriptEventMap('base') },
+    { path: resolve(PACKAGES.video, 'src/event-map.ts'), content: typescriptEventMap('video') },
+    { path: resolve(PACKAGES.music, 'src/event-map.ts'), content: typescriptEventMap('music') },
+    { path: resolve(events, 'GeneratedEventPayloads.kt'), content: kotlinPayloads('tv.nomercy.player.core.events') },
+    {
+      path: resolve(events, 'CoreEvents.kt'),
+      content: kotlinRegistry('CoreEvents', 'base', 'tv.nomercy.player.core.events', [
+        'tv.nomercy.player.core.device.SourceChosen',
+        'tv.nomercy.player.core.device.SourceEvents',
+        'tv.nomercy.player.core.device.SourceRefused',
+        'tv.nomercy.player.core.device.SourceSwitched',
+        'tv.nomercy.player.core.player.ActionOptions',
+      ]),
+    },
+    {
+      path: resolve(PLAYER_KMP, 'packages/video-player', source, 'video/GeneratedVideoEvents.kt'),
+      content: kotlinRegistry('VideoEvents', 'video', 'tv.nomercy.player.video', [eventKey]),
+    },
+    {
+      path: resolve(PLAYER_KMP, 'packages/music-player', source, 'music/GeneratedMusicEvents.kt'),
+      content: kotlinRegistry('MusicEvents', 'music', 'tv.nomercy.player.music', [before, eventKey]),
+    },
+  ];
+}
+
 export function outputs(): Output[] {
   const kit: string = resolve(dirname(fileURLToPath(import.meta.url)), '..');
   const device: string = resolve(PLAYER_KMP, 'packages/core/src/commonMain/kotlin/tv/nomercy/player/core/device');
@@ -74,6 +108,7 @@ export function outputs(): Output[] {
     },
     { path: resolve(device, '../player/GeneratedSettings.kt'), content: kotlinSettings(COPYRIGHT) },
     ...codeOutputs(),
+    ...eventOutputs(),
     { path: resolve(kit, 'contract/docs/parts-and-reasons.md'), content: docsValues() },
   ];
 }

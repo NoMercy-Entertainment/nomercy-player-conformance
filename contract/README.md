@@ -1,7 +1,8 @@
 # The player contract
 
 `source/` is the one place for what both players must say the same way: parts, reasons,
-error codes, error scopes, the fields of an error event, and settings with their defaults.
+error codes, error scopes, the fields of an error event, settings with their defaults, and
+the events of the three event maps with their payload types.
 
 ```
 yarn generate:code   # write the files into both players and docs/
@@ -12,7 +13,8 @@ yarn check:code      # fail when a written file is old, or a player writes a cod
 The written files are committed in the player repos. Change the source, never a written file.
 
 `contract.json` is older and works the other way round: it is read out of the web source
-(`yarn generate`, `yarn check`). It still holds the events and the methods.
+(`yarn generate`, `yarn check`). It still holds the methods, and reads the events back from
+the written event maps.
 
 ## Rules for what the two languages write differently
 
@@ -25,3 +27,4 @@ The written files are committed in the player repos. Change the source, never a 
   id that is text, because a plugin must be able to name itself. A native backend names
   itself with the class name of its engine.
 - A code is in the source when a player writes it. An example in a comment does not count.
+- An event has one name on both sides, and it is the name web uses.

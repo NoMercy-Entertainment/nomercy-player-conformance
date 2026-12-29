@@ -2,7 +2,7 @@
   "version": "2.17.0",
   "provenance": {
     "version": "2.17.0",
-    "commit": "e0051ae5",
+    "commit": "da805182",
     "commitsAheadOfTag": -1,
     "dirty": false
   },
@@ -5709,7 +5709,7 @@
       "name": "BaseEventMap",
       "kind": "interface",
       "area": "types",
-      "file": "types/events.ts"
+      "file": "types/event-map.ts"
     },
     {
       "name": "BasePlayerConfig",
