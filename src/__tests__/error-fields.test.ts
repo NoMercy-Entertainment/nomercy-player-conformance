@@ -20,14 +20,14 @@ function absent(declaration: string, names: readonly string[], pattern: (name: s
 
 describe('the fields of an error event', () => {
 	it('are all declared by the web player', () => {
-		const web: string = block(resolve(PACKAGES.core, 'src/errors/player.ts'), 'interface PlayerErrorEvent');
+		const web: string = block(resolve(PACKAGES.core, 'src/errors/error-event.ts'), 'interface PlayerErrorEvent');
 
 		expect(absent(web, ERROR_FIELDS.map(field => field.web), name => new RegExp(`\\n\\s+${name}\\??:`))).toEqual([]);
 	});
 
 	it('are all declared by the native player', () => {
 		const native: string = block(
-			resolve(PLAYER_KMP, 'packages/core/src/commonMain/kotlin/tv/nomercy/player/core/events/NamedEventPayloads.kt'),
+			resolve(PLAYER_KMP, 'packages/core/src/commonMain/kotlin/tv/nomercy/player/core/events/PlayerErrorEvent.kt'),
 			'class PlayerErrorEvent',
 		);
 

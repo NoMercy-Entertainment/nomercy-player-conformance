@@ -6,6 +6,7 @@ import { codeProblems } from './code/check-codes';
 import { kotlinCodes, kotlinScopeKinds, typescriptCodes, typescriptScopes } from './code/emit-codes';
 import { kotlinPayloads, kotlinRegistry, typescriptEventMap } from './code/emit-events';
 import { docsValues } from './code/emit-docs';
+import { kotlinErrorEvent, typescriptErrorEvent } from './code/emit-error-event';
 import { COPYRIGHT, kotlinPart, kotlinReasonCode } from './code/emit-kotlin';
 import {
   kotlinSettings,
@@ -61,6 +62,8 @@ function eventOutputs(): Output[] {
   const before = 'tv.nomercy.player.core.events.BeforeEvent';
 
   return [
+    { path: resolve(PACKAGES.core, 'src/errors/error-event.ts'), content: typescriptErrorEvent() },
+    { path: resolve(events, 'PlayerErrorEvent.kt'), content: kotlinErrorEvent('tv.nomercy.player.core.events') },
     { path: resolve(PACKAGES.core, 'src/types/event-map.ts'), content: typescriptEventMap('base') },
     { path: resolve(PACKAGES.video, 'src/event-map.ts'), content: typescriptEventMap('video') },
     { path: resolve(PACKAGES.music, 'src/event-map.ts'), content: typescriptEventMap('music') },
