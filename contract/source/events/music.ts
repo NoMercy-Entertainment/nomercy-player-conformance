@@ -13,14 +13,14 @@ export const MUSIC: readonly EventEntry[] = [
     id: 'waiting',
     meaning: 'The player waits for data.',
     web: 'void',
-    missing: { native: 'The native music player does not forward this engine signal yet.' },
+    native: { key: 'Waiting', type: 'Unit' },
   },
   {
     map: 'music',
     id: 'stalled',
-    meaning: 'The browser stopped getting data.',
+    meaning: 'The player stopped getting data.',
     web: 'void',
-    missing: { native: 'The native music player does not forward this engine signal yet.' },
+    native: { key: 'Stalled', type: 'Unit' },
   },
   {
     map: 'music',
