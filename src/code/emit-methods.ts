@@ -1,4 +1,4 @@
-import type { MethodArg, MethodEntry, MethodForm, MethodGroup, MethodSubject, Side, ValueType, VideoValueType, ViewValueType } from '../../contract/source/methods/model';
+import type { MethodArg, MethodEntry, MethodForm, MethodGroup, MethodSubject, PluginValueType, Side, ValueType, VideoValueType, ViewValueType } from '../../contract/source/methods/model';
 import { COPYRIGHT } from './emit-kotlin';
 import { HEADER } from './header';
 
@@ -11,6 +11,9 @@ interface TypeName {
   readonly webLocal?: readonly string[];
   /** Imports of the native file, under core's package, or whole where they start with `tv.`. */
   readonly nativeImports?: readonly string[];
+  /** The type parameter a signature declares to name this type. */
+  readonly webGeneric?: string;
+  readonly nativeGeneric?: string;
 }
 
 const ITEM: readonly string[] = ['media.PlaylistItem'];
@@ -55,7 +58,34 @@ const VIDEO_TYPES: Record<VideoValueType, TypeName> = {
   videoRectOrNone: { web: 'VideoRect | null', native: 'VideoRect?', webLocal: ['VideoRect'] },
 };
 
+const PLUGIN_LIST: TypeName = {
+  web: 'ReadonlyArray<Plugin>',
+  native: 'List<Plugin<*>>',
+  webImports: ['Plugin'],
+  nativeImports: ['plugin.Plugin'],
+};
+
+const PLUGIN_CLASS = 'PluginCtorWithId & (new () => P)';
+
+const PLUGIN_TYPES: Record<PluginValueType, TypeName> = {
+  addedPlugin: { web: 'never', native: 'Plugin<O>', nativeImports: ['plugin.Plugin'], nativeGeneric: 'O : Any' },
+  chromeSlot: same('ChromeSlot', 'plugin'),
+  contributions: { web: 'never', native: 'List<ContributionBinding>', nativeImports: ['plugin.ContributionBinding'] },
+  cueParser: { web: 'ICueParser', native: 'CueParser<*>', webImports: ['ICueParser'], nativeImports: ['ports.CueParser'] },
+  lookedUpClass: { web: PLUGIN_CLASS, native: 'never', webImports: ['PluginCtorWithId'], webGeneric: 'P extends object' },
+  player: { web: 'this', native: 'ComposedPlayer' },
+  pluginClass: { web: PLUGIN_CLASS, native: 'never', webImports: ['AnyPlugin', 'PluginCtorWithId'], webGeneric: 'P extends AnyPlugin' },
+  pluginInstance: { web: 'never', native: 'Plugin<*>', nativeImports: ['plugin.Plugin'] },
+  pluginList: PLUGIN_LIST,
+  pluginOfClass: { web: 'P | undefined', native: 'never' },
+  pluginOfId: { web: 'P | undefined', native: 'never', webGeneric: 'P extends object = object' },
+  pluginOptions: { web: `P['opts']`, native: 'O?' },
+  pluginOrNone: { web: 'never', native: 'Plugin<*>?', nativeImports: ['plugin.Plugin'] },
+  streamFactory: { web: 'IStreamFactory', native: 'StreamFactory', webImports: ['IStreamFactory'], nativeImports: ['ports.StreamFactory'] },
+};
+
 const TYPES: Record<ValueType, TypeName> = {
+  ...PLUGIN_TYPES,
   ...VIEW_TYPES,
   ...VIDEO_TYPES,
   audioSelection: { web: 'CurrentAudioTrackSelection | null', native: 'AudioTrack?', webImports: ['CurrentAudioTrackSelection'], nativeImports: AUDIO },
@@ -242,14 +272,29 @@ function webArgs(form: MethodForm, indent: string): string {
   return `(\n${args.map(arg => `${indent}  ${arg},\n`).join('')}${indent})`;
 }
 
+/** The type parameters one signature declares. */
+function generics(form: MethodForm, side: Side): string[] {
+  const named: ValueType[] = form.args.filter(on(side)).map(arg => side === 'native' ? nativeType(arg) : arg.type);
+  if (form.gives !== 'done' && form.gives !== 'nothing') named.push(form.gives);
+  const declared = named.map(type => side === 'native' ? TYPES[type].nativeGeneric : TYPES[type].webGeneric);
+
+  return [...new Set(declared.filter((one): one is string => one !== undefined))];
+}
+
+function webSignature(form: MethodForm, indent: string): string {
+  const declared: string[] = generics(form, 'web');
+
+  return `${declared.length ? `<${declared.join(', ')}>` : ''}${webArgs(form, indent)}`;
+}
+
 function webMember(entry: MethodEntry): string {
   const forms: readonly MethodForm[] = entry.forms.filter(on('web'));
   const [only] = forms;
   const doc = `  /** ${entry.meaning} */\n`;
 
-  if (only && forms.length === 1) return `${doc}  ${entry.id}: ${webArgs(only, '  ')} => ${webGives(only)};`;
+  if (only && forms.length === 1) return `${doc}  ${entry.id}: ${webSignature(only, '  ')} => ${webGives(only)};`;
 
-  const overloads: string = forms.map(form => `    ${webArgs(form, '    ')}: ${webGives(form)};\n`).join('');
+  const overloads: string = forms.map(form => `    ${webSignature(form, '    ')}: ${webGives(form)};\n`).join('');
 
   return `${doc}  ${entry.id}: {\n${overloads}  };`;
 }
@@ -320,7 +365,10 @@ function nativeArgs(form: MethodForm): string {
 function nativeHead(entry: MethodEntry, form: MethodForm): string {
   const gives: string = form.gives === 'done' || form.gives === 'nothing' ? '' : `: ${TYPES[form.gives].native}`;
 
-  return `${form.gives === 'done' || form.waits ? 'suspend ' : ''}fun ${entry.id}${nativeArgs(form)}${gives}`;
+  const declared: string[] = generics(form, 'native');
+  const typed: string = declared.length ? `<${declared.join(', ')}> ` : '';
+
+  return `${form.gives === 'done' || form.waits ? 'suspend ' : ''}fun ${typed}${entry.id}${nativeArgs(form)}${gives}`;
 }
 
 function nativeForward(entry: MethodEntry, form: MethodForm): string {

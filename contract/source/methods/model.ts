@@ -70,8 +70,25 @@ export type ValueType =
   | 'timeState'
   | 'verdicts'
   | 'volumeState'
+  | PluginValueType
   | ViewValueType
   | VideoValueType;
+
+export type PluginValueType =
+  | 'addedPlugin'
+  | 'chromeSlot'
+  | 'contributions'
+  | 'cueParser'
+  | 'lookedUpClass'
+  | 'player'
+  | 'pluginClass'
+  | 'pluginInstance'
+  | 'pluginList'
+  | 'pluginOfClass'
+  | 'pluginOfId'
+  | 'pluginOptions'
+  | 'pluginOrNone'
+  | 'streamFactory';
 
 export type ViewValueType =
   | 'networkState'
