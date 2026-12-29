@@ -158,7 +158,7 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
       { id: 'core:stream/playlist', meaning: 'A stream playlist could not be loaded.', missing: WEB_ENGINE },
       { id: 'libass:engine/crashed', meaning: 'The styled subtitle engine stopped working.', missing: NOT_PORTED },
       { id: 'video:subtitles/windows-failed', meaning: 'A large styled subtitle file could not be read in windows.' },
-      { id: 'video:subtitles/too-large', meaning: 'A styled subtitle file is too large to read whole. Facts: `url` without query, `sizeBytes`, `limitBytes`.', missing: NOT_PORTED },
+      { id: 'video:subtitles/too-large', meaning: 'A styled subtitle file is too large to read whole. Facts: `url` without query, `sizeBytes`, `limitBytes`.' },
       { id: 'core:state/vite-plugin-not-configured', meaning: 'The build did not set up the translation loader.', missing: { native: 'it names a web build tool' } },
       { id: 'equalizer:band/unknown-frequency', meaning: 'There is no equalizer band at this frequency.', missing: NOT_PORTED },
     ],

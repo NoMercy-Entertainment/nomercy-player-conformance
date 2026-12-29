@@ -245,7 +245,7 @@
 | `core:stream/playlist` | A stream playlist could not be loaded. | yes | only the web stream engine says it |
 | `libass:engine/crashed` | The styled subtitle engine stopped working. | yes | not built in the native players |
 | `video:subtitles/windows-failed` | A large styled subtitle file could not be read in windows. | yes | yes |
-| `video:subtitles/too-large` | A styled subtitle file is too large to read whole. Facts: `url` without query, `sizeBytes`, `limitBytes`. | yes | not built in the native players |
+| `video:subtitles/too-large` | A styled subtitle file is too large to read whole. Facts: `url` without query, `sizeBytes`, `limitBytes`. | yes | yes |
 | `core:state/vite-plugin-not-configured` | The build did not set up the translation loader. | yes | it names a web build tool |
 | `equalizer:band/unknown-frequency` | There is no equalizer band at this frequency. | yes | not built in the native players |
 | `core:player/element-missing` | No page element has the given id. | yes | a native player is given no page element |
