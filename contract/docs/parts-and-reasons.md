@@ -232,6 +232,7 @@
 | `plugin:scrobble/scrobble-failed` | The service refused the finished play. | yes | yes |
 | `canvas:render/renderer-failed` | A registered canvas renderer threw and was removed. | yes | yes |
 | `core:network/stalled` | A request is open and sends nothing. | yes | yes |
+| `core:media/no-key` | The file is encrypted and nothing gives a key. | not built in the web player | yes |
 | `core:not-implemented/<name>` | This player does not have the named feature. | yes | yes |
 | `plugin:<name>/<name>` | A warning about a plugin, filled in when it is added. | yes | yes |
 | `core:lifecycle/<name>-failed` | The named step of setup failed. | yes | not built in the native players |
@@ -243,7 +244,7 @@
 | `core:stream/hls-attach-failed` | The stream engine could not take the media element. | yes | only the web stream engine says it |
 | `core:stream/playlist` | A stream playlist could not be loaded. | yes | only the web stream engine says it |
 | `libass:engine/crashed` | The styled subtitle engine stopped working. | yes | not built in the native players |
-| `video:subtitles/windows-failed` | A large styled subtitle file could not be read in windows. | yes | not built in the native players |
+| `video:subtitles/windows-failed` | A large styled subtitle file could not be read in windows. | yes | yes |
 | `core:state/vite-plugin-not-configured` | The build did not set up the translation loader. | yes | it names a web build tool |
 | `equalizer:band/unknown-frequency` | There is no equalizer band at this frequency. | yes | not built in the native players |
 | `core:player/element-missing` | No page element has the given id. | yes | a native player is given no page element |

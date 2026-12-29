@@ -140,6 +140,7 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
     codes: [
       { id: 'canvas:render/renderer-failed', meaning: 'A registered canvas renderer threw and was removed.' },
       { id: 'core:network/stalled', meaning: 'A request is open and sends nothing.' },
+      { id: 'core:media/no-key', meaning: 'The file is encrypted and nothing gives a key.', missing: NOT_ON_WEB },
       { id: 'core:not-implemented/<name>', meaning: 'This player does not have the named feature.' },
       { id: 'plugin:<name>/<name>', meaning: 'A warning about a plugin, filled in when it is added.' },
       { id: 'core:lifecycle/<name>-failed', meaning: 'The named step of setup failed.', missing: NOT_PORTED },
@@ -156,7 +157,7 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
       { id: 'core:stream/hls-attach-failed', meaning: 'The stream engine could not take the media element.', missing: WEB_ENGINE },
       { id: 'core:stream/playlist', meaning: 'A stream playlist could not be loaded.', missing: WEB_ENGINE },
       { id: 'libass:engine/crashed', meaning: 'The styled subtitle engine stopped working.', missing: NOT_PORTED },
-      { id: 'video:subtitles/windows-failed', meaning: 'A large styled subtitle file could not be read in windows.', missing: NOT_PORTED },
+      { id: 'video:subtitles/windows-failed', meaning: 'A large styled subtitle file could not be read in windows.' },
       { id: 'core:state/vite-plugin-not-configured', meaning: 'The build did not set up the translation loader.', missing: { native: 'it names a web build tool' } },
       { id: 'equalizer:band/unknown-frequency', meaning: 'There is no equalizer band at this frequency.', missing: NOT_PORTED },
     ],
