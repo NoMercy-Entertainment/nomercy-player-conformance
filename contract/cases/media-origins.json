@@ -1,5 +1,5 @@
 {
-	"about": "Which addresses get the bearer token. listed: auth.mediaOrigins; no key = not set. listedBy function: the list comes from a function; listed null = it returns nothing, which still counts as set. base: the player's baseUrl, its origin always counts when a list is set. page: the address of the web page, native players have none. sends: what a player does; nativeSends: only where native differs.",
+	"about": "Which addresses get the bearer token. listed: auth.mediaOrigins; no key = not set. listedBy function: the list comes from a function; listed null = it returns nothing, which still counts as set. base: the player's baseUrl, its origin always counts when a list is set. page: the address of the web page, native players have none. sends: what a player does on its own requests and on media requests; mediaSends: only where a media request differs on web; nativeSends: only where native differs.",
 	"token": "test-token",
 	"cases": [
 		{ "id": "listed", "listed": ["https://media.example.org"], "url": "https://media.example.org/a.vtt", "sends": true },
@@ -24,7 +24,7 @@
 		{ "id": "empty-list-own-base", "listed": [], "base": "https://api.example.org", "url": "https://api.example.org/items", "sends": true },
 		{ "id": "function-returns-nothing", "listedBy": "function", "listed": null, "url": "https://media.example.org/a.vtt", "sends": false },
 		{ "id": "function-returns-nothing-own-base", "listedBy": "function", "listed": null, "base": "https://api.example.org", "url": "https://api.example.org/items", "sends": true },
-		{ "id": "no-list", "url": "https://media.example.org/a.vtt", "sends": true, "nativeSends": false, "why": "Native players sent this token nowhere before the list existed; an app must not start sending it by updating." }
+		{ "id": "no-list", "url": "https://media.example.org/a.vtt", "sends": true, "mediaSends": false, "nativeSends": false, "why": "The list is how an app opts its media in: web sends it on its own fetches only. Native players sent this token nowhere before the list existed; an app must not start sending it by updating." }
 	],
 	"nativeLimits": [
 		"`credentials` is not read by native players: they keep no cookie jar.",
