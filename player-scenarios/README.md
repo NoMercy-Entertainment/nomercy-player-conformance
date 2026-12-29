@@ -41,7 +41,7 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | `needs` | Abilities from the contract that a run must have. A runner without them skips the scenario. `real_screen`: only a real engine runs it. |
 | `queue` | Names from `items.json`. Add an item there when none fits. Addresses are made up. |
 | `history` | The names of the old bugs this guards. |
-| `served` on a subtitle in `items.json` | How the server answers that file: `missing` or `never`. Without it, the file comes. |
+| `served` on a subtitle in `items.json` | How the server answers that file: `missing`, `never`, `late` (after 5 seconds) or `broken` (not a subtitle file). Without it, the file comes. |
 | `setup.signedIn` | The player is set up with a made-up sign-in. |
 | `steps.call` | A method of the public API, with `value` or `items`. |
 | `steps.refuse` | A listener says no to this `before` event. |
