@@ -112,13 +112,24 @@
     },
     {
       "id": "controls/mute",
-      "promise": "Mute silences the player and leaves the volume as it was.",
+      "promise": "Mute silences the player: it says that it is muted and that the volume is nothing.",
       "players": ["video", "music"],
       "queue": ["a"],
       "steps": [{ "call": "volume", "value": 70 }, { "call": "mute" }],
       "then": {
         "events": [{ "name": "beforeMute" }, { "name": "mute", "with": { "muted": true } }],
-        "state": { "muted": true, "volume": 70 }
+        "state": { "muted": true, "volume": 0 }
+      }
+    },
+    {
+      "id": "controls/unmute",
+      "promise": "Unmute brings back the volume from before the mute.",
+      "players": ["video", "music"],
+      "queue": ["a"],
+      "steps": [{ "call": "volume", "value": 70 }, { "call": "mute" }, { "call": "unmute" }],
+      "then": {
+        "events": [{ "name": "mute", "with": { "muted": true } }, { "name": "mute", "with": { "muted": false } }],
+        "state": { "muted": false, "volume": 70 }
       }
     },
     {

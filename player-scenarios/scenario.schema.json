@@ -54,7 +54,7 @@
           "additionalProperties": false,
           "required": ["engine"],
           "properties": {
-            "engine": { "enum": ["ended", "stalled", "waiting", "time", "quality", "fails"] },
+            "engine": { "enum": ["ready", "ended","stalled", "waiting", "time", "quality", "fails"] },
             "seconds": { "type": "number", "minimum": 0 },
             "level": { "type": "integer", "minimum": 0 },
             "what": { "enum": ["playlist", "empty_playlist", "piece"] },
