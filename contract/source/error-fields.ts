@@ -1,3 +1,42 @@
+/** A part of the player that can raise an error, and the ids it names itself with. */
+export interface ScopeKind {
+  readonly kind: string;
+  readonly meaning: string;
+  readonly ids?: { readonly web: readonly string[]; readonly native: readonly string[] };
+  /** The id is free text: the id of a plugin. */
+  readonly openId?: true;
+}
+
+const STREAMS: readonly string[] = ['native', 'hls', 'dash'];
+const CUES: readonly string[] = ['lrc', 'vtt', 'sprite-vtt', 'ttml'];
+
+// A native backend names itself with the class name of its engine.
+const NATIVE_BACKENDS: readonly string[] = [
+  'ExoPlayerVideoBackend',
+  'ExoPlayerAudioBackend',
+  'AVPlayerVideoBackend',
+  'AVPlayerAudioBackend',
+  'MpvVideoBackend',
+  'MpvAudioBackend',
+  'Html5VideoBackend',
+  'Html5AudioBackend',
+  'unknown',
+];
+
+export const SCOPE_KINDS: readonly ScopeKind[] = [
+  { kind: 'core', meaning: 'The player itself: queue, item, state, setup.' },
+  {
+    kind: 'backend',
+    meaning: 'The part that drives the sound or picture hardware.',
+    ids: { web: ['audio-element', 'webaudio', 'video', 'html5', 'mse', 'webcodecs'], native: NATIVE_BACKENDS },
+  },
+  { kind: 'stream', meaning: 'The stream reader.', ids: { web: STREAMS, native: STREAMS } },
+  { kind: 'cue', meaning: 'A file of timed lines: lyrics, subtitles, thumbnails.', ids: { web: CUES, native: CUES } },
+  { kind: 'network', meaning: 'A request or its answer.' },
+  { kind: 'auth', meaning: 'Sign-in and permission.' },
+  { kind: 'plugin', meaning: 'A plugin.', openId: true },
+];
+
 /** One field of the error event a listener gets. */
 export interface ErrorField {
   readonly name: string;
