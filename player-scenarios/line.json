@@ -38,6 +38,23 @@
       }
     },
     {
+      "id": "line/comes-back-after-giving-up",
+      "promise": "When the picture plays on after the player gave up, the player says that it plays again.",
+      "players": ["video"],
+      "queue": ["stream"],
+      "steps": [
+        { "call": "play" },
+        { "engine": "ready" },
+        { "engine": "time", "seconds": 12 },
+        { "engine": "fails", "what": "playlist", "status": 500 },
+        { "engine": "playing" }
+      ],
+      "then": {
+        "events": [{ "name": "playing" }, { "name": "pause" }, { "name": "itemFailed" }, { "name": "play" }],
+        "state": { "playing": true, "item": "stream" }
+      }
+    },
+    {
       "id": "line/late-failure-heard",
       "promise": "A failure after the item was ready still leads to a new try or an error.",
       "players": ["video"],
