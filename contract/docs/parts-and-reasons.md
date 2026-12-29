@@ -241,10 +241,11 @@
 | `core:media/hls-unsupported` | This browser cannot play HLS. | yes | only the web stream engine says it |
 | `core:network/aborted` | A request was stopped before its answer. | yes | not built in the native players |
 | `core:network/slow-line` | The line is too slow for this stream. | yes | yes |
-| `core:media/stalled` | The picture stands and nothing more is asked for. A warning first, then the error that ends the source. | yes | not built in the native players |
+| `core:media/stalled` | The picture stands and nothing more is asked for. A warning first, then the error that ends the source. | yes | yes |
 | `core:stream/hls-attach-failed` | The stream engine could not take the media element. | yes | only the web stream engine says it |
-| `core:stream/playlist` | A stream playlist could not be loaded. | yes | only the web stream engine says it |
+| `core:stream/playlist` | A stream playlist could not be loaded. | yes | yes |
 | `libass:engine/crashed` | The styled subtitle engine stopped working. | yes | not built in the native players |
+| `libass:engine/out-of-memory` | The styled subtitle engine has no memory left. | yes | the native players say video:subtitles/too-large |
 | `video:subtitles/windows-failed` | A large styled subtitle file could not be read in windows. | yes | yes |
 | `video:subtitles/too-large` | A styled subtitle file is too large to read whole. Facts: `url` without query, `sizeBytes`, `limitBytes`. | yes | yes |
 | `core:state/vite-plugin-not-configured` | The build did not set up the translation loader. | yes | it names a web build tool |

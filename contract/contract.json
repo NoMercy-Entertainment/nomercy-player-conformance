@@ -2,7 +2,7 @@
   "version": "2.17.0",
   "provenance": {
     "version": "2.17.0",
-    "commit": "cd5a6ba7",
+    "commit": "2c54fc0c",
     "commitsAheadOfTag": -1,
     "dirty": false
   },
@@ -4126,6 +4126,7 @@
     "core:test/vitest-globals-missing",
     "equalizer:band/unknown-frequency",
     "libass:engine/crashed",
+    "libass:engine/out-of-memory",
     "plugin:canvas/not-mounted",
     "plugin:lyrics/fetch-failed",
     "plugin:lyrics/no-parser",
@@ -4135,6 +4136,7 @@
     "plugin:twitch/stream-unavailable",
     "plugin:twitch/title-unavailable",
     "video:media/hdr-unplayable",
+    "video:subtitles/too-large",
     "video:subtitles/windows-failed",
     "visualization:render/failed"
   ],
