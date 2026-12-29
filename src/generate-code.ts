@@ -7,6 +7,9 @@ import { PLAYBACK } from '../contract/source/methods/playback';
 import { QUALITY } from '../contract/source/methods/quality';
 import { QUEUE } from '../contract/source/methods/queue';
 import { TRACKS, VIDEO_TRACKS } from '../contract/source/methods/tracks';
+import { VIDEO_PLAYBACK } from '../contract/source/methods/video-playback';
+import { VIDEO_VIEW } from '../contract/source/methods/video-view';
+import { VIEW } from '../contract/source/methods/view';
 import { codeProblems } from './code/check-codes';
 import { kotlinCodes, kotlinScopeKinds, typescriptCodes, typescriptScopes } from './code/emit-codes';
 import { kotlinPayloads, kotlinRegistry, typescriptEventMap } from './code/emit-events';
@@ -105,6 +108,13 @@ function methodOutputs(): Output[] {
     { web: 'track-methods.ts', native: 'GeneratedTrackMethods.kt', subject: TRACKS },
     { web: 'quality-methods.ts', native: 'GeneratedQualityMethods.kt', subject: QUALITY },
     { web: 'cast-methods.ts', native: 'GeneratedCastMethods.kt', subject: CAST },
+    { web: 'view-methods.ts', native: 'GeneratedViewMethods.kt', subject: VIEW },
+  ];
+
+  const videoSubjects = [
+    { web: 'track-methods.ts', native: 'GeneratedTrackMethods.kt', subject: VIDEO_TRACKS },
+    { web: 'view-methods.ts', native: 'GeneratedViewMethods.kt', subject: VIDEO_VIEW },
+    { web: 'playback-methods.ts', native: 'GeneratedPlaybackMethods.kt', subject: VIDEO_PLAYBACK },
   ];
 
   const video = 'packages/video-player/src/commonMain/kotlin/tv/nomercy/player/video';
@@ -114,8 +124,10 @@ function methodOutputs(): Output[] {
       { path: resolve(PACKAGES.core, 'src/core', web), content: typescriptMethods(subject) },
       { path: resolve(PLAYER_KMP, folder, native), content: kotlinMethods(subject, 'tv.nomercy.player.core.controllers') },
     ]),
-    { path: resolve(PACKAGES.video, 'src/track-methods.ts'), content: typescriptMethods(VIDEO_TRACKS) },
-    { path: resolve(PLAYER_KMP, video, 'GeneratedTrackMethods.kt'), content: kotlinMethods(VIDEO_TRACKS, 'tv.nomercy.player.video') },
+    ...videoSubjects.flatMap(({ web, native, subject }) => [
+      { path: resolve(PACKAGES.video, 'src', web), content: typescriptMethods(subject) },
+      { path: resolve(PLAYER_KMP, video, native), content: kotlinMethods(subject, 'tv.nomercy.player.video') },
+    ]),
   ];
 }
 

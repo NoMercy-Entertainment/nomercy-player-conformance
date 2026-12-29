@@ -1,4 +1,4 @@
-import type { MethodArg, MethodEntry, MethodForm, MethodGroup, MethodSubject, Side, ValueType } from '../../contract/source/methods/model';
+import type { MethodArg, MethodEntry, MethodForm, MethodGroup, MethodSubject, Side, ValueType, VideoValueType, ViewValueType } from '../../contract/source/methods/model';
 import { COPYRIGHT } from './emit-kotlin';
 import { HEADER } from './header';
 
@@ -28,7 +28,36 @@ const shaped = (name: string, pkg: string, shape: 'list' | 'one' | 'orNone'): Ty
 
 const AUDIO: readonly string[] = ['ports.AudioTrack'];
 
+/** A screen mode of the video player: the state, and what web also takes in its place. */
+const mode = (name: string): TypeName => ({ web: name, native: name, webLocal: [name] });
+const modeChoice = (name: string): TypeName => ({ web: `${name} | boolean`, native: name, webLocal: [name] });
+
+const VIEW_TYPES: Record<ViewValueType, TypeName> = {
+  networkState: same('NetworkState', 'player'),
+  platform: { web: 'IPlatform', native: 'Platform', webImports: ['IPlatform'], nativeImports: ['ports.Platform'] },
+  streamState: { web: 'string', native: 'BackendState', nativeImports: ['ports.BackendState'] },
+  visibilityState: same('VisibilityState', 'player'),
+};
+
+const VIDEO_TYPES: Record<VideoValueType, TypeName> = {
+  fullscreenChoice: modeChoice('FullscreenState'),
+  fullscreenState: mode('FullscreenState'),
+  numberOrNone: { web: 'number | undefined', native: 'Double?' },
+  pipChoice: modeChoice('PipState'),
+  pipState: mode('PipState'),
+  prefetchOptions: { web: '{ seconds?: number }', native: 'Double?' },
+  segmentBoundary: { web: 'never', native: 'SegmentBoundary' },
+  segmentEnd: { web: 'never', native: 'SegmentEndBehaviour' },
+  segmentOptions: { web: 'SegmentOptions', native: 'SegmentBoundary', webLocal: ['SegmentOptions'] },
+  stretching: mode('Stretching'),
+  theaterChoice: modeChoice('TheaterState'),
+  theaterState: mode('TheaterState'),
+  videoRectOrNone: { web: 'VideoRect | null', native: 'VideoRect?', webLocal: ['VideoRect'] },
+};
+
 const TYPES: Record<ValueType, TypeName> = {
+  ...VIEW_TYPES,
+  ...VIDEO_TYPES,
   audioSelection: { web: 'CurrentAudioTrackSelection | null', native: 'AudioTrack?', webImports: ['CurrentAudioTrackSelection'], nativeImports: AUDIO },
   allLevels: { web: '{ includeUnsupported: true }', native: 'Boolean' },
   audioState: same('AudioTrackState', 'player'),
@@ -144,7 +173,7 @@ const KOTLIN_WIDEST = 120;
 const on = (side: Side) => (part: { readonly missing?: Partial<Record<Side, string>>; readonly only?: Side }): boolean =>
   !part.missing?.[side] && (part.only ?? side) === side;
 
-const groups = (subject: MethodSubject): MethodGroup[] => [...subject.groups, ...(subject.own ? [subject.own] : [])];
+const groups = (subject: MethodSubject): MethodGroup[] => [...subject.groups, ...(subject.own ?? [])];
 
 function all(subject: MethodSubject, side: Side): MethodEntry[] {
   return groups(subject).flatMap(group => group.methods.filter(on(side)));
@@ -173,15 +202,17 @@ function webImportBlock(subject: MethodSubject): string[] {
 
   if (subject.generic) core.push(...WEB_ITEM);
 
+  const composed: boolean = subject.groups.length > 0;
+
   if (subject.player) {
     return [
-      ...webImport([...core, 'playerCoreMethods'], '@nomercy-entertainment/nomercy-player-core'),
+      ...webImport(composed ? [...core, 'playerCoreMethods'] : core, '@nomercy-entertainment/nomercy-player-core'),
       ...(subject.own ? webImport(['NMVideoPlayer'], './index') : []),
       ...webImport(local, './types'),
     ];
   }
 
-  return [...webImport(core, '../index'), `import type { playerCoreMethods } from './index';`];
+  return [...webImport(core, '../index'), ...(composed ? [`import type { playerCoreMethods } from './index';`] : [])];
 }
 
 /** The Kotlin linter sorts by character code, so case counts. */
@@ -230,10 +261,25 @@ function webInterface(name: string, meaning: string, entries: readonly MethodEnt
 /** No composed module gives these, so the player class itself has to fit the interface. */
 function classProof(name: string): string[] {
   return [
-    `type Fits<Player extends ${name}> = Player;`,
+    `type ${name}Fits<Player extends ${name}> = Player;`,
     '',
     '/** A method the player class stops having, or has in another shape, is named in a compile error here. */',
-    `export type ${name}Proof = Fits<NMVideoPlayer>;`,
+    `export type ${name}Proof = ${name}Fits<NMVideoPlayer>;`,
+    '',
+  ];
+}
+
+/** The interface the composed modules give, and the proof that they give all of it. */
+function composedInterface(subject: MethodSubject, item: string): string[] {
+  if (!subject.groups.length) return [];
+
+  return [
+    ...webInterface(`${subject.id}${item}`, subject.meaning, subject.groups.flatMap(group => group.methods)),
+    'type Given<Module> = Module extends unknown ? keyof Module : never;',
+    'type NoneMissing<Missing extends never> = Missing;',
+    '',
+    '/** A method that no composed module gives is named in a compile error here. */',
+    `export type ${subject.id}Proof = NoneMissing<Exclude<keyof ${subject.id}, Given<(typeof playerCoreMethods)[number]>>>;`,
     '',
   ];
 }
@@ -243,24 +289,18 @@ export function typescriptMethods(subject: MethodSubject): string {
 
   const item: string = subject.generic ? '<T extends BasePlaylistItem = BasePlaylistItem>' : '';
 
-  const own: string[] = subject.own
-    ? webInterface(subject.own.id, `${subject.meaning} The player class writes these itself.`, subject.own.methods)
-    : [];
+  const own: string[] = (subject.own ?? []).flatMap(group => [
+    ...webInterface(group.id, `${subject.meaning} The player class writes these itself.`, group.methods),
+    ...classProof(group.id),
+  ]);
 
   return [
     HEADER,
     ...webImportBlock(subject),
     '',
     ...(values ? [values] : []),
-    ...webInterface(`${subject.id}${item}`, subject.meaning, subject.groups.flatMap(group => group.methods)),
+    ...composedInterface(subject, item),
     ...own,
-    'type Given<Module> = Module extends unknown ? keyof Module : never;',
-    'type NoneMissing<Missing extends never> = Missing;',
-    '',
-    '/** A method that no composed module gives is named in a compile error here. */',
-    `export type ${subject.id}Proof = NoneMissing<Exclude<keyof ${subject.id}, Given<(typeof playerCoreMethods)[number]>>>;`,
-    '',
-    ...(subject.own ? classProof(subject.own.id) : []),
   ].join('\n');
 }
 
@@ -310,7 +350,15 @@ function nativeGroups(subject: MethodSubject): string {
   }).join('\n');
 }
 
+/** The Kotlin linter keeps one super type on the line of the name. */
+function superTypes(members: readonly MethodGroup[]): string {
+  const names: string[] = members.map(group => group.id);
+
+  return names.length === 1 ? `: ${names[0]}` : `:\n\t${names.join(',\n\t')}`;
+}
+
 export function kotlinMethods(subject: MethodSubject, pkg: string): string {
+  const imports: string = nativeImportLines(subject);
   const player: string = subject.player ? 'NMVideoPlayer' : 'ComposedPlayer';
   const values: string = subject.defaults
     .map(value => `internal const val ${value.name}: ${TYPES[value.type].native} = ${value.type === 'int' ? value.value : value.value.toFixed(1)}\n`)
@@ -323,11 +371,11 @@ export function kotlinMethods(subject: MethodSubject, pkg: string): string {
     COPYRIGHT,
     HEADER,
     `package ${pkg}\n`,
-    nativeImportLines(subject),
+    ...(imports ? [imports] : []),
     ...(values ? [values] : []),
     nativeGroups(subject),
     `/** ${subject.meaning} */`,
-    `internal interface ${subject.id} :\n\t${groups(subject).map(group => group.id).join(',\n\t')}\n`,
+    `internal interface ${subject.id} ${superTypes(groups(subject))}\n`,
     `/** Compiles only while [${player}] has every method above. */`,
     `internal class ${subject.id}Proof(`,
     `\tprivate val player: ${player},`,

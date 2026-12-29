@@ -108,6 +108,6 @@ export const VIDEO_TRACKS: MethodSubject = {
     { id: 'SubtitleMethods', methods: SUBTITLES },
     { id: 'DescriptionMethods', methods: DESCRIPTIONS },
   ],
-  own: { id: 'VideoTrackCommands', methods: COMMANDS },
+  own: [{ id: 'VideoTrackCommands', methods: COMMANDS }],
   defaults: [],
 };

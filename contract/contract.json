@@ -2,7 +2,7 @@
   "version": "2.17.0",
   "provenance": {
     "version": "2.17.0",
-    "commit": "0e7fc872",
+    "commit": "b54e1f34",
     "commitsAheadOfTag": -1,
     "dirty": true
   },
@@ -1334,6 +1334,14 @@
       "arities": [
         0
       ]
+    },
+    {
+      "name": "errorText",
+      "signature": "IPlayer['errorText']",
+      "player": "music",
+      "group": "core/i18n",
+      "kind": "property",
+      "arities": []
     },
     {
       "name": "experimental",
@@ -2807,6 +2815,14 @@
       ]
     },
     {
+      "name": "errorText",
+      "signature": "IPlayer['errorText']",
+      "player": "video",
+      "group": "core/i18n",
+      "kind": "property",
+      "arities": []
+    },
+    {
       "name": "experimental",
       "signature": "PlayerExperimental",
       "player": "video",
@@ -4055,6 +4071,7 @@
     "canvas:render/renderer-failed",
     "cast:command/refused",
     "cast:discovery/failed",
+    "cast:message/unreadable",
     "cast:receiver/launch-failed",
     "cast:receiver/launch-timeout",
     "cast:receiver/no-ack",
@@ -4064,9 +4081,13 @@
     "core:auth/refresh-failed",
     "core:auth/request-build-failed",
     "core:auth/unauthenticated",
+    "core:drm/key-request-failed",
     "core:drm/license-empty",
+    "core:drm/license-refused",
+    "core:drm/license-request-failed",
     "core:drm/license-url-missing",
     "core:drm/output-not-protected",
+    "core:drm/unsupported-scheme",
     "core:lifecycle/already-setup",
     "core:lifecycle/cleanup-failed",
     "core:lifecycle/use-plugin-after-dispose",
@@ -4078,6 +4099,7 @@
     "core:media/hls-unsupported",
     "core:media/load-failed",
     "core:media/missing-url",
+    "core:media/no-key",
     "core:media/nothing-left",
     "core:media/preload-failed",
     "core:media/stalled",
@@ -4118,13 +4140,17 @@
     "core:plugin/missing-dep",
     "core:plugin/state-uninitialized",
     "core:plugin/version-mismatch",
+    "core:policy/autoplay-blocked",
     "core:resource/playlist-fetch-failed",
+    "core:resource/worker-init-failed",
+    "core:state/platform-context-missing",
     "core:state/queue-empty",
     "core:state/vite-plugin-not-configured",
     "core:stream/fragment-failed",
     "core:stream/hls-attach-failed",
     "core:stream/media-absent",
     "core:stream/no-factory-match",
+    "core:stream/no-video-track",
     "core:stream/playlist",
     "core:stream/server-error",
     "core:test/getplugin-returned-undefined",
@@ -4134,6 +4160,7 @@
     "equalizer:band/unknown-frequency",
     "libass:engine/crashed",
     "libass:engine/out-of-memory",
+    "lyrics:parse/bad-lrc",
     "plugin:canvas/not-mounted",
     "plugin:lyrics/fetch-failed",
     "plugin:lyrics/no-parser",
@@ -4145,7 +4172,8 @@
     "video:media/hdr-unplayable",
     "video:subtitles/too-large",
     "video:subtitles/windows-failed",
-    "visualization:render/failed"
+    "visualization:render/failed",
+    "viz:render/canvas-init-failed"
   ],
   "types": [
     {

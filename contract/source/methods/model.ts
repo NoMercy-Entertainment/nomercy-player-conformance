@@ -69,7 +69,30 @@ export type ValueType =
   | 'textOrNone'
   | 'timeState'
   | 'verdicts'
-  | 'volumeState';
+  | 'volumeState'
+  | ViewValueType
+  | VideoValueType;
+
+export type ViewValueType =
+  | 'networkState'
+  | 'platform'
+  | 'streamState'
+  | 'visibilityState';
+
+export type VideoValueType =
+  | 'fullscreenChoice'
+  | 'fullscreenState'
+  | 'numberOrNone'
+  | 'pipChoice'
+  | 'pipState'
+  | 'prefetchOptions'
+  | 'segmentBoundary'
+  | 'segmentEnd'
+  | 'segmentOptions'
+  | 'stretching'
+  | 'theaterChoice'
+  | 'theaterState'
+  | 'videoRectOrNone';
 
 /** A default both players read from their generated file. It is part of the API: one value. */
 export interface MethodDefault {
@@ -128,5 +151,5 @@ export interface MethodSubject {
   /** Only this player has the subject; without it, core has it for both players. */
   readonly player?: 'video';
   /** Methods the web player class writes itself, so no composed module proves them. */
-  readonly own?: MethodGroup;
+  readonly own?: readonly MethodGroup[];
 }
