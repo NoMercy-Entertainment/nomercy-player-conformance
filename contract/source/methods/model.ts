@@ -5,11 +5,19 @@ export type Missing = Readonly<Partial<Record<Side, string>>>;
 
 /** A value a method takes or gives. The emitter names it per language. */
 export type ValueType =
+  | 'audioSelection'
+  | 'audioState'
+  | 'audioTrack'
+  | 'audioTrackOrNone'
+  | 'audioTracks'
   | 'bool'
+  | 'chapterOrNone'
+  | 'chapters'
   | 'compare'
   | 'id'
   | 'idOrNone'
   | 'int'
+  | 'intOrNone'
   | 'item'
   | 'itemOrItems'
   | 'itemOrNone'
@@ -29,7 +37,18 @@ export type ValueType =
   | 'repeatState'
   | 'shuffleChoice'
   | 'shuffleState'
+  | 'sidecar'
+  | 'sidecarTracks'
+  | 'subtitleSelection'
+  | 'subtitleState'
+  | 'subtitleStyle'
+  | 'subtitleStylePatch'
+  | 'subtitleTrack'
+  | 'subtitleTrackOrNone'
+  | 'subtitleTracks'
   | 'target'
+  | 'text'
+  | 'textOrNone'
   | 'timeState'
   | 'volumeState';
 
@@ -83,4 +102,8 @@ export interface MethodSubject {
   readonly defaults: readonly MethodDefault[];
   /** The web interface takes the item type of the queue. */
   readonly generic?: true;
+  /** Only this player has the subject; without it, core has it for both players. */
+  readonly player?: 'video';
+  /** Methods the web player class writes itself, so no composed module proves them. */
+  readonly own?: MethodGroup;
 }

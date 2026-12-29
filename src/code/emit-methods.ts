@@ -1,13 +1,15 @@
-import type { MethodArg, MethodEntry, MethodForm, MethodSubject, Side, ValueType } from '../../contract/source/methods/model';
+import type { MethodArg, MethodEntry, MethodForm, MethodGroup, MethodSubject, Side, ValueType } from '../../contract/source/methods/model';
 import { COPYRIGHT } from './emit-kotlin';
 import { HEADER } from './header';
 
 interface TypeName {
   readonly web: string;
   readonly native: string;
-  /** Names the web file imports for it. */
+  /** Names the web file imports from core. */
   readonly webImports?: readonly string[];
-  /** Imports of the native file, under the player's root package. */
+  /** Names the web file imports from the player's own types. */
+  readonly webLocal?: readonly string[];
+  /** Imports of the native file, under core's package, or whole where they start with `tv.`. */
   readonly nativeImports?: readonly string[];
 }
 
@@ -16,8 +18,57 @@ const WEB_ITEM: readonly string[] = ['BasePlaylistItem'];
 
 const same = (name: string, pkg: string): TypeName => ({ web: name, native: name, webImports: [name], nativeImports: [`${pkg}.${name}`] });
 
+/** A type both languages call by the same name, alone, in a list or absent. */
+const shaped = (name: string, pkg: string, shape: 'list' | 'one' | 'orNone'): TypeName => ({
+  web: { list: `${name}[]`, one: name, orNone: `${name} | null` }[shape],
+  native: { list: `List<${name}>`, one: name, orNone: `${name}?` }[shape],
+  webImports: [name],
+  nativeImports: [`${pkg}.${name}`],
+});
+
+const AUDIO: readonly string[] = ['ports.AudioTrack'];
+
 const TYPES: Record<ValueType, TypeName> = {
+  audioSelection: { web: 'CurrentAudioTrackSelection | null', native: 'AudioTrack?', webImports: ['CurrentAudioTrackSelection'], nativeImports: AUDIO },
+  audioState: same('AudioTrackState', 'player'),
+  audioTrack: shaped('AudioTrack', 'ports', 'one'),
+  audioTrackOrNone: shaped('AudioTrack', 'ports', 'orNone'),
+  audioTracks: shaped('AudioTrack', 'ports', 'list'),
   bool: { web: 'boolean', native: 'Boolean' },
+  chapterOrNone: shaped('Chapter', 'media', 'orNone'),
+  chapters: shaped('Chapter', 'media', 'list'),
+  intOrNone: { web: 'number | null', native: 'Int?' },
+  sidecar: {
+    web: 'SidecarSubtitleInput',
+    native: 'SubtitleTrack',
+    webImports: ['SidecarSubtitleInput'],
+    nativeImports: ['ports.SubtitleTrack'],
+  },
+  sidecarTracks: {
+    web: 'SidecarTracksInput',
+    native: 'SidecarTracksInput',
+    webLocal: ['SidecarTracksInput'],
+    nativeImports: ['tv.nomercy.player.video.item.SidecarTracksInput'],
+  },
+  subtitleSelection: {
+    web: 'CurrentSubtitleSelection | null',
+    native: 'SubtitleTrack?',
+    webImports: ['CurrentSubtitleSelection'],
+    nativeImports: ['ports.SubtitleTrack'],
+  },
+  subtitleState: { web: 'SubtitleState', native: 'AudioTrackState', webLocal: ['SubtitleState'], nativeImports: ['player.AudioTrackState'] },
+  subtitleStyle: shaped('SubtitleStyle', 'events', 'one'),
+  subtitleStylePatch: {
+    web: 'Partial<SubtitleStyle>',
+    native: 'SubtitleStyle',
+    webImports: ['SubtitleStyle'],
+    nativeImports: ['events.SubtitleStyle'],
+  },
+  subtitleTrack: shaped('SubtitleTrack', 'ports', 'one'),
+  subtitleTrackOrNone: shaped('SubtitleTrack', 'ports', 'orNone'),
+  subtitleTracks: shaped('SubtitleTrack', 'ports', 'list'),
+  text: { web: 'string', native: 'String' },
+  textOrNone: { web: 'string | null', native: 'String?' },
   compare: { web: '(itemA: T, itemB: T) => number', native: 'Comparator<PlaylistItem>', nativeImports: ITEM },
   id: { web: 'string | number', native: 'String' },
   idOrNone: { web: 'string | number', native: 'String?' },
@@ -59,23 +110,52 @@ const KOTLIN_WIDEST = 120;
 const on = (side: Side) => (part: { readonly missing?: Partial<Record<Side, string>>; readonly only?: Side }): boolean =>
   !part.missing?.[side] && (part.only ?? side) === side;
 
+const groups = (subject: MethodSubject): MethodGroup[] => [...subject.groups, ...(subject.own ? [subject.own] : [])];
+
 function all(subject: MethodSubject, side: Side): MethodEntry[] {
-  return subject.groups.flatMap(group => group.methods.filter(on(side)));
+  return groups(subject).flatMap(group => group.methods.filter(on(side)));
 }
 
-/** Every import the types of one side ask for. The web linter ignores case, detekt does not. */
-function imports(subject: MethodSubject, side: Side): string[] {
-  const types: ValueType[] = all(subject, side).flatMap(entry => entry.forms.filter(on(side)).flatMap(form => [
-    ...form.args.filter(on(side)).map(arg => arg.type),
-    ...(form.gives === 'done' || form.gives === 'nothing' ? [] : [form.gives]),
+/** Every value type one side of the subject names. */
+function used(subject: MethodSubject, side: Side): TypeName[] {
+  return all(subject, side).flatMap(entry => entry.forms.filter(on(side)).flatMap(form => [
+    ...form.args.filter(on(side)).map(arg => TYPES[arg.type]),
+    ...(form.gives === 'done' || form.gives === 'nothing' ? [] : [TYPES[form.gives]]),
   ]));
-  const names: string[] = types.flatMap(type => [...((side === 'web' ? TYPES[type].webImports : TYPES[type].nativeImports) ?? [])]);
+}
 
-  if (side === 'web' && subject.generic) names.push(...WEB_ITEM);
+const byName = (names: readonly string[]): string[] => [...new Set(names)].sort((first, second) => first.localeCompare(second));
 
-  const unique: string[] = [...new Set(names)];
+function webImport(names: readonly string[], from: string): string[] {
+  if (!names.length) return [];
 
-  return side === 'web' ? unique.sort((first, second) => first.localeCompare(second)) : unique.sort();
+  return [`import type {\n${byName(names).map(name => `  ${name},\n`).join('')}} from '${from}';`];
+}
+
+function webImportBlock(subject: MethodSubject): string[] {
+  const types: TypeName[] = used(subject, 'web');
+  const core: string[] = types.flatMap(type => [...(type.webImports ?? [])]);
+  const local: string[] = types.flatMap(type => [...(type.webLocal ?? [])]);
+
+  if (subject.generic) core.push(...WEB_ITEM);
+
+  if (subject.player) {
+    return [
+      ...webImport([...core, 'playerCoreMethods'], '@nomercy-entertainment/nomercy-player-core'),
+      ...webImport(local, './types'),
+    ];
+  }
+
+  return [...webImport(core, '../index'), `import type { playerCoreMethods } from './index';`];
+}
+
+/** The Kotlin linter sorts by character code, so case counts. */
+function nativeImportLines(subject: MethodSubject): string {
+  const names: string[] = used(subject, 'native')
+    .flatMap(type => [...(type.nativeImports ?? [])])
+    .map(name => name.startsWith('tv.') ? name : `tv.nomercy.player.core.${name}`);
+
+  return [...new Set(names)].sort().map(name => `import ${name}\n`).join('');
 }
 
 function webGives(form: MethodForm): string {
@@ -108,22 +188,26 @@ function webMember(entry: MethodEntry): string {
   return `${doc}  ${entry.id}: {\n${overloads}  };`;
 }
 
+function webInterface(name: string, meaning: string, entries: readonly MethodEntry[]): string[] {
+  return [`/** ${meaning} */`, `export interface ${name} {`, entries.filter(on('web')).map(webMember).join('\n'), '}', ''];
+}
+
 export function typescriptMethods(subject: MethodSubject): string {
   const values: string = subject.defaults.map(value => `export const ${value.name} = ${value.value};\n`).join('');
 
   const item: string = subject.generic ? '<T extends BasePlaylistItem = BasePlaylistItem>' : '';
 
+  const own: string[] = subject.own
+    ? webInterface(subject.own.id, `${subject.meaning} The player class writes these itself.`, subject.own.methods)
+    : [];
+
   return [
     HEADER,
-    `import type {\n${imports(subject, 'web').map(name => `  ${name},\n`).join('')}} from '../index';`,
-    `import type { playerCoreMethods } from './index';`,
+    ...webImportBlock(subject),
     '',
     ...(values ? [values] : []),
-    `/** ${subject.meaning} */`,
-    `export interface ${subject.id}${item} {`,
-    all(subject, 'web').map(webMember).join('\n'),
-    '}',
-    '',
+    ...webInterface(`${subject.id}${item}`, subject.meaning, subject.groups.flatMap(group => group.methods)),
+    ...own,
     'type Given<Module> = Module extends unknown ? keyof Module : never;',
     'type NoneMissing<Missing extends never> = Missing;',
     '',
@@ -170,7 +254,7 @@ function nativeMember(entry: MethodEntry): string {
 }
 
 function nativeGroups(subject: MethodSubject): string {
-  return subject.groups.map((group) => {
+  return groups(subject).map((group) => {
     const members: string = group.methods.filter(on('native')).map(nativeMember).join('\n\n');
 
     return `internal interface ${group.id} {\n${members}\n}\n`;
@@ -178,7 +262,7 @@ function nativeGroups(subject: MethodSubject): string {
 }
 
 export function kotlinMethods(subject: MethodSubject, pkg: string): string {
-  const root: string = pkg.slice(0, pkg.lastIndexOf('.'));
+  const player: string = subject.player ? 'NMVideoPlayer' : 'ComposedPlayer';
   const values: string = subject.defaults
     .map(value => `internal const val ${value.name}: ${TYPES[value.type].native} = ${value.type === 'int' ? value.value : value.value.toFixed(1)}\n`)
     .join('');
@@ -190,14 +274,14 @@ export function kotlinMethods(subject: MethodSubject, pkg: string): string {
     COPYRIGHT,
     HEADER,
     `package ${pkg}\n`,
-    imports(subject, 'native').map(name => `import ${root}.${name}\n`).join(''),
+    nativeImportLines(subject),
     ...(values ? [values] : []),
     nativeGroups(subject),
     `/** ${subject.meaning} */`,
-    `internal interface ${subject.id} :\n\t${subject.groups.map(group => group.id).join(',\n\t')}\n`,
-    '/** Compiles only while [ComposedPlayer] has every method above. */',
+    `internal interface ${subject.id} :\n\t${groups(subject).map(group => group.id).join(',\n\t')}\n`,
+    `/** Compiles only while [${player}] has every method above. */`,
     `internal class ${subject.id}Proof(`,
-    '\tprivate val player: ComposedPlayer,',
+    `\tprivate val player: ${player},`,
     `) : ${subject.id} {`,
     forwards,
     '}',
