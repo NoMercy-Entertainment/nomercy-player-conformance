@@ -154,6 +154,7 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
       { id: 'core:media/hls-unsupported', meaning: 'This browser cannot play HLS.', missing: WEB_ENGINE },
       { id: 'core:network/aborted', meaning: 'A request was stopped before its answer.', missing: NOT_PORTED },
       { id: 'core:network/slow-line', meaning: 'The line is too slow for this stream.' },
+      { id: 'core:media/stalled', meaning: 'The picture stands and nothing more is asked for. A warning first, then the error that ends the source.', missing: NOT_PORTED },
       { id: 'core:stream/hls-attach-failed', meaning: 'The stream engine could not take the media element.', missing: WEB_ENGINE },
       { id: 'core:stream/playlist', meaning: 'A stream playlist could not be loaded.', missing: WEB_ENGINE },
       { id: 'libass:engine/crashed', meaning: 'The styled subtitle engine stopped working.', missing: NOT_PORTED },
