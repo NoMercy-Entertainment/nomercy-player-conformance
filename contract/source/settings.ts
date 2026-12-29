@@ -1,0 +1,78 @@
+import type { PlatformId } from './model';
+
+/** A setting an app can give, with the value the players use when it does not. */
+export interface Setting {
+  readonly name: string;
+  readonly fallback: boolean | number;
+  readonly meaning: string;
+  readonly missing?: Readonly<Partial<Record<PlatformId, string>>>;
+}
+
+const BROWSER_ONLY = 'the browser engine tells these two apart; the native engines do not';
+const NATIVE: readonly PlatformId[] = ['jvm', 'android', 'ios', 'tvos'];
+
+function onWebOnly(reason: string): Partial<Record<PlatformId, string>> {
+  return Object.fromEntries(NATIVE.map(platform => [platform, reason]));
+}
+
+/** The fields of `recoveryLimits`, in the order both players declare them. */
+export const RECOVERY_LIMITS: readonly Setting[] = [
+  {
+    name: 'silentPieceSeconds',
+    fallback: 45,
+    meaning: 'A request that is open and sends nothing for this long ends the source.',
+  },
+  {
+    name: 'noLineSeconds',
+    fallback: 140,
+    meaning: 'A picture that stands this long with nothing coming in ends the source.',
+    missing: onWebOnly(BROWSER_ONLY),
+  },
+  {
+    name: 'signInSeconds',
+    fallback: 40,
+    meaning: 'How long a sign-in that ran out halfway may take to renew.',
+  },
+  {
+    name: 'missingPiecesInARow',
+    fallback: 3,
+    meaning: 'This many missing pieces in a row end the source; fewer are skipped.',
+    missing: onWebOnly(BROWSER_ONLY),
+  },
+  {
+    name: 'slowLineSeconds',
+    fallback: 5,
+    meaning: 'Waiting this long while bytes still come in says `line_too_slow`.',
+    missing: onWebOnly(BROWSER_ONLY),
+  },
+  {
+    name: 'damagedSkipSeconds',
+    fallback: 1,
+    meaning: 'How far a plain file jumps past a damaged place, times the jump count.',
+  },
+  {
+    name: 'damagedSkipsInARow',
+    fallback: 5,
+    meaning: 'This many jumps in a row end a damaged plain file.',
+  },
+];
+
+export const PAUSE_WHEN_HIDDEN: Setting = {
+  name: 'pauseWhenHidden',
+  fallback: false,
+  meaning: 'Playback pauses when the app or the page is no longer on screen.',
+};
+
+export const AUDIO_FOCUS: Setting = {
+  name: 'audioFocus',
+  fallback: true,
+  meaning: 'The player asks the system for the sound output and gives way to a call.',
+  missing: { web: 'a browser gives a page no audio focus to ask for' },
+};
+
+export const WHOLE_FILE_LIMIT_BYTES: Setting = {
+  name: 'wholeFileLimitBytes',
+  fallback: 10 * 1024 * 1024,
+  meaning: 'A styled subtitle file up to this size is read in one go; a larger one in windows.',
+  missing: onWebOnly('the native subtitle engine reads the file itself'),
+};

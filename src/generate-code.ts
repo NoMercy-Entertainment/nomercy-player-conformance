@@ -3,7 +3,8 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { docsValues } from './code/emit-docs';
-import { kotlinPart, kotlinReasonCode } from './code/emit-kotlin';
+import { COPYRIGHT, kotlinPart, kotlinReasonCode } from './code/emit-kotlin';
+import { kotlinSettings, typescriptRecoveryLimits, typescriptSubtitleOptions } from './code/emit-settings';
 import { typescriptVerdictValues } from './code/emit-typescript';
 import { PACKAGES, PLAYER_KMP, REPO_ROOT } from './paths';
 
@@ -23,6 +24,15 @@ export function outputs(): Output[] {
     },
     { path: resolve(device, 'GeneratedReasonCode.kt'), content: kotlinReasonCode() },
     { path: resolve(device, 'GeneratedPart.kt'), content: kotlinPart() },
+    {
+      path: resolve(PACKAGES.video, 'src/adapters/video-backend/recovery-limit-values.ts'),
+      content: typescriptRecoveryLimits(),
+    },
+    {
+      path: resolve(PACKAGES.video, 'src/plugins/ass-subtitles/option-values.ts'),
+      content: typescriptSubtitleOptions(),
+    },
+    { path: resolve(device, '../player/GeneratedSettings.kt'), content: kotlinSettings(COPYRIGHT) },
     { path: resolve(kit, 'contract/docs/parts-and-reasons.md'), content: docsValues() },
   ];
 }

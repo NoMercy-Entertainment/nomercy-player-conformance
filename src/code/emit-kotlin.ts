@@ -3,7 +3,7 @@ import { OTHER_ERROR_PARTS, SOURCE_PARTS } from '../../contract/source/parts';
 import { REASON_GROUPS } from '../../contract/source/reasons';
 import { HEADER } from './header';
 
-const COPYRIGHT: string = [
+export const COPYRIGHT: string = [
   '// -----------------------------------------------------------------------------',
   '//  Copyright (c) NoMercy Entertainment',
   '//',
