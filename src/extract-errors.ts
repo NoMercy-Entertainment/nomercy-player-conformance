@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { globSync, readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 
 import { Project, SyntaxKind } from 'ts-morph';
 
@@ -8,16 +9,18 @@ const CODE_SHAPE = /^[a-z0-9-]+:[a-z0-9-]+\/[a-z0-9-]+$/;
 
 const PART = String.raw`(?:[a-zA-Z0-9_-]|\$\{[^}]*\}|\$[A-Za-z_]+)+`;
 const LITERAL = new RegExp(String.raw`(['"\x60])([a-z][a-z0-9-]*(?::${PART})+/${PART})\1`, 'g');
-const TEST_PATH = /(?:^|\/)(?:node_modules|dist|build|__tests__|[A-Za-z]*Test)\/|\.test\./;
+const SKIPPED: ReadonlySet<string> = new Set(['node_modules', 'dist', 'build', '__tests__']);
+const TEST_PATH = /(?:^|\/)[A-Za-z]*Test\/|\.test\./;
 // The sentence tables of `errorText` name codes without writing them.
 const TABLE_PATH = /(?:^|\/)(?:errorKeys\.ts|GeneratedErrorKeys\.kt)$/;
 
 /** Every code written in a player's sources, in either language. `<name>` is a filled-in part. */
 export function codeLiterals(root: string, extension: '.ts' | '.kt'): Set<string> {
   const codes = new Set<string>();
-  const files: string[] = readdirSync(root, { recursive: true, encoding: 'utf8' })
+  // Skipped before the walk goes in: a player's build folders hold far more files than its sources.
+  const files: string[] = globSync(`**/src/**/*${extension}`, { cwd: root, exclude: path => SKIPPED.has(basename(path)) })
     .map(file => file.replaceAll('\\', '/'))
-    .filter(file => file.endsWith(extension) && /(?:^|\/)src\//.test(file) && !TEST_PATH.test(file) && !TABLE_PATH.test(file));
+    .filter(file => !TEST_PATH.test(file) && !TABLE_PATH.test(file));
 
   for (const file of files) {
     const code: string = readFileSync(`${root}/${file}`, 'utf8')
