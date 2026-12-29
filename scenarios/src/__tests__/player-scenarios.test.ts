@@ -40,17 +40,18 @@ const files = names.map(name => ({
 }));
 const scenarios = files.flatMap(({ file }) => file.scenarios);
 
-const contract = json<{ events: { name: string }[]; methods: { name: string }[]; errors: string[] }>(
-  '../../../contract/contract.json',
-);
+interface Contract {
+  events: { name: string }[];
+  methods: { name: string }[];
+  errors: string[];
+  abilities: { entries: { id: string }[] };
+}
+
+const contract = json<Contract>('../../../contract/contract.json');
+const abilities = new Set(contract.abilities.entries.map(({ id }) => id));
 const events = new Set(contract.events.map(({ name }) => name));
 const methods = new Set(contract.methods.map(({ name }) => name));
-// Web raises this code through a constant, which the contract generator does not read. It fails here once it does.
-const MISSING_FROM_CONTRACT = ['core:media/empty-playlist', 'core:media/decode-skip'];
-const codes = new Set([
-  ...contract.errors,
-  ...MISSING_FROM_CONTRACT,
-]);
+const codes = new Set(contract.errors);
 const parts = new Set([
   ...SOURCE_PARTS,
   ...OTHER_ERROR_PARTS,
@@ -71,13 +72,8 @@ describe('the shared player scenarios', () => {
     expect(scenarios.length).toBeGreaterThan(0);
   });
 
-  it('keeps no code as missing that the contract has', () => {
-    expect(MISSING_FROM_CONTRACT.filter(code => contract.errors.includes(code))).toEqual([]);
-  });
-
-  // The contract source names no abilities yet, so nothing can be needed.
   it('need only what the contract names', () => {
-    expect(scenarios.flatMap(({ needs }) => needs ?? [])).toEqual([]);
+    expect(unknown(scenarios.flatMap(({ needs }) => needs ?? []), abilities)).toEqual([]);
   });
 
   it('have one id each', () => {
