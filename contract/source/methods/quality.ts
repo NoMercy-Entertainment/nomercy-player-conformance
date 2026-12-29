@@ -37,7 +37,7 @@ const LEVELS: readonly MethodEntry[] = [
     'quality',
     'The selected quality level; with a choice, pin it or go back to automatic.',
     onWeb(reads('qualitySelection')),
-    onWeb(sets({ name: 'idx', type: 'qualityTarget' })),
+    sets({ name: 'idx', nativeName: 'index', type: 'qualityTarget', nativeType: 'int' }),
     onNative(reads('qualityLevelOrNone')),
     onNative(sets({ name: 'level', type: 'qualityLevelOrNone' })),
   ),

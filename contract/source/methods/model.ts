@@ -77,6 +77,8 @@ export interface MethodArg {
   /** Where the native parameter has another name, so named calls keep working. */
   readonly nativeName?: string;
   readonly type: ValueType;
+  /** Where native takes a narrower value than web, so another native form stays unambiguous. */
+  readonly nativeType?: ValueType;
   readonly optional?: true;
   readonly default?: MethodDefault;
   readonly missing?: Missing;

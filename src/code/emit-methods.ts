@@ -147,7 +147,7 @@ function all(subject: MethodSubject, side: Side): MethodEntry[] {
 /** Every value type one side of the subject names. */
 function used(subject: MethodSubject, side: Side): TypeName[] {
   return all(subject, side).flatMap(entry => entry.forms.filter(on(side)).flatMap(form => [
-    ...form.args.filter(on(side)).map(arg => TYPES[arg.type]),
+    ...form.args.filter(on(side)).map(arg => TYPES[side === 'native' ? nativeType(arg) : arg.type]),
     ...(form.gives === 'done' || form.gives === 'nothing' ? [] : [TYPES[form.gives]]),
   ]));
 }
@@ -170,6 +170,7 @@ function webImportBlock(subject: MethodSubject): string[] {
   if (subject.player) {
     return [
       ...webImport([...core, 'playerCoreMethods'], '@nomercy-entertainment/nomercy-player-core'),
+      ...(subject.own ? webImport(['NMVideoPlayer'], './index') : []),
       ...webImport(local, './types'),
     ];
   }
@@ -220,6 +221,17 @@ function webInterface(name: string, meaning: string, entries: readonly MethodEnt
   return [`/** ${meaning} */`, `export interface ${name} {`, entries.filter(on('web')).map(webMember).join('\n'), '}', ''];
 }
 
+/** No composed module gives these, so the player class itself has to fit the interface. */
+function classProof(name: string): string[] {
+  return [
+    `type Fits<Player extends ${name}> = Player;`,
+    '',
+    '/** A method the player class stops having, or has in another shape, is named in a compile error here. */',
+    `export type ${name}Proof = Fits<NMVideoPlayer>;`,
+    '',
+  ];
+}
+
 export function typescriptMethods(subject: MethodSubject): string {
   const values: string = subject.defaults.map(value => `export const ${value.name} = ${value.value};\n`).join('');
 
@@ -242,14 +254,17 @@ export function typescriptMethods(subject: MethodSubject): string {
     '/** A method that no composed module gives is named in a compile error here. */',
     `export type ${subject.id}Proof = NoneMissing<Exclude<keyof ${subject.id}, Given<(typeof playerCoreMethods)[number]>>>;`,
     '',
+    ...(subject.own ? classProof(subject.own.id) : []),
   ].join('\n');
 }
 
 const nativeName = (arg: MethodArg): string => arg.nativeName ?? arg.name;
 
+const nativeType = (arg: MethodArg): ValueType => arg.nativeType ?? arg.type;
+
 /** The Kotlin linter puts two or more arguments on a line each. */
 function nativeArgs(form: MethodForm): string {
-  const args: string[] = form.args.filter(on('native')).map(arg => `${nativeName(arg)}: ${TYPES[arg.type].native}`);
+  const args: string[] = form.args.filter(on('native')).map(arg => `${nativeName(arg)}: ${TYPES[nativeType(arg)].native}`);
 
   if (args.length < 2) return `(${args.join('')})`;
 
