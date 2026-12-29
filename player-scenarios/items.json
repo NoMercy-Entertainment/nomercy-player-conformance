@@ -12,6 +12,15 @@
     ]
   },
   {
+    "id": "chapters-late",
+    "title": "Chapters that start a second late",
+    "url": "https://media.example.com/chapters-late.mp4",
+    "chapters": [
+      { "index": 0, "start": 1, "end": 30, "title": "Intro" },
+      { "index": 1, "start": 30, "end": 120, "title": "Main" }
+    ]
+  },
+  {
     "id": "hdr",
     "title": "HDR only",
     "url": "https://media.example.com/hdr/master.m3u8",

@@ -25,6 +25,32 @@
       }
     },
     {
+      "id": "subtitles/every-variant-has-its-row",
+      "promise": "Two subtitle tracks of one language each get their own row, in the order the title lists them.",
+      "players": ["video"],
+      "history": ["subtitles/same-language-variants-kept"],
+      "queue": ["tracks"],
+      "steps": [{ "call": "play" }],
+      "then": {
+        "events": [{ "name": "playing" }],
+        "never": ["error"],
+        "state": { "subtitles": ["English signs", "English", "Nederlands"] }
+      }
+    },
+    {
+      "id": "subtitles/no-empty-first-chapter",
+      "promise": "A chapter list that starts a second late adds no empty entry of its own.",
+      "players": ["video"],
+      "history": ["line-start/chapters-filler-shown", "system-setup/chapter-gaps-absorbed"],
+      "queue": ["chapters-late"],
+      "steps": [{ "call": "play" }],
+      "then": {
+        "events": [{ "name": "playing" }],
+        "never": ["error"],
+        "state": { "chapterTitles": ["Intro", "Main"] }
+      }
+    },
+    {
       "id": "subtitles/picked-sound-language-is-on",
       "promise": "When the viewer picks another sound language, that language is the one that plays.",
       "players": ["video"],

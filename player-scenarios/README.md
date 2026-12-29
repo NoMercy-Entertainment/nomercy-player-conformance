@@ -53,6 +53,8 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | `then.state.cues` | How many cues the last `subtitleCue` showed. |
 | `then.state.subtitle` | The label of the chosen track, or `off`. |
 | `then.state.audio` | The language of the sound track that is on. An item with `sound` has these languages in this order. |
+| `then.state.subtitles` | The subtitle rows the player offers, by label, in order. |
+| `then.state.chapterTitles` | The chapter entries the player offers, by title, in order. |
 | `then.state.fields` | These fields of the current item. Others are not compared. |
 | `steps.before_ready` | The call runs after the queue is given and before the player is ready. |
 | `then.error` | `code`, `reason` and `part` of the failure. A failed item is told with `itemFailed`, a fatal one also with `error`. |
