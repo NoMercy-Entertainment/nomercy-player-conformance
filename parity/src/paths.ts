@@ -2,16 +2,16 @@ import { existsSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { PLAYER_WEB } from '../../src/paths';
+
+export { PLAYER_WEB };
+
 const here: string = dirname(fileURLToPath(import.meta.url));
 
 // testing/nomercy-player-conformance/parity/src -> the conformance repo is two
 // levels up, the workspace root four.
 export const CONFORMANCE_ROOT: string = resolve(here, '..', '..');
 export const REPO_ROOT: string = resolve(here, '..', '..', '..', '..');
-
-/** The web players' repo; NM_PLAYER_WEB points at another checkout of it. */
-export const PLAYER_WEB: string = process.env.NM_PLAYER_WEB
-  ?? resolve(REPO_ROOT, 'packages', 'player-web', 'nomercy-player-web');
 
 /** The web oracle: the generated contract every native port is graded against. */
 export const CONTRACT: string = resolve(CONFORMANCE_ROOT, 'contract', 'contract.json');
