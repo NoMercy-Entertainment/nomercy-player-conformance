@@ -76,7 +76,7 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
       { id: 'core:drm/key-request-failed', constant: 'KEY_REQUEST_FAILED', meaning: 'A key could not be fetched.', missing: NATIVE_DRM },
       { id: 'core:drm/license-request-failed', constant: 'LICENSE_REQUEST_FAILED', meaning: 'The license request failed.', missing: NATIVE_DRM },
       { id: 'core:drm/license-refused', constant: 'LICENSE_REFUSED', meaning: 'The license server said no.', missing: NATIVE_DRM },
-      { id: 'core:drm/license-empty', constant: 'LICENSE_EMPTY', meaning: 'The license server sent an empty license.', missing: NATIVE_DRM },
+      { id: 'core:drm/license-empty', constant: 'LICENSE_EMPTY', meaning: 'The license server sent an empty license.' },
       { id: 'core:drm/output-not-protected', constant: 'OUTPUT_NOT_PROTECTED', meaning: 'The screen or cable does not protect the picture enough.' },
       { id: 'core:drm/license-url-missing', constant: 'LICENSE_URL_MISSING', meaning: 'The content is protected and there is no license address.' },
     ],

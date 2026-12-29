@@ -342,8 +342,17 @@ function composedInterface(subject: MethodSubject, item: string): string[] {
   ];
 }
 
+function typescriptDefaults(defaults: MethodSubject['defaults']): string {
+  return defaults.map(value => `/** ${value.meaning} */\nexport const ${value.name} = ${value.value};\n`).join('');
+}
+
+/** A file of its own, for a package that has no dependency on the core. */
+export function typescriptDefaultsFile(defaults: MethodSubject['defaults']): string {
+  return [COPYRIGHT, HEADER, typescriptDefaults(defaults)].join('\n');
+}
+
 export function typescriptMethods(subject: MethodSubject): string {
-  const values: string = subject.defaults.map(value => `/** ${value.meaning} */\nexport const ${value.name} = ${value.value};\n`).join('');
+  const values: string = typescriptDefaults(subject.defaults);
 
   const item: string = subject.generic ? '<T extends BasePlaylistItem = BasePlaylistItem>' : '';
 

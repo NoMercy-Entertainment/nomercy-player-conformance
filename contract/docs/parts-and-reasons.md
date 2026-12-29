@@ -206,7 +206,7 @@
 | `core:drm/key-request-failed` | A key could not be fetched. | the browser reports this step through its own media key errors | yes |
 | `core:drm/license-request-failed` | The license request failed. | the browser reports this step through its own media key errors | yes |
 | `core:drm/license-refused` | The license server said no. | the browser reports this step through its own media key errors | yes |
-| `core:drm/license-empty` | The license server sent an empty license. | the browser reports this step through its own media key errors | yes |
+| `core:drm/license-empty` | The license server sent an empty license. | yes | yes |
 | `core:drm/output-not-protected` | The screen or cable does not protect the picture enough. | yes | yes |
 | `core:drm/license-url-missing` | The content is protected and there is no license address. | yes | yes |
 | `core:plugin/missing-dep` | A plugin it needs is not added. | yes | yes |

@@ -15,7 +15,7 @@ import { VIEW } from '../contract/source/methods/view';
 import { codeProblems } from './code/check-codes';
 import { kotlinCodes, kotlinScopeKinds, typescriptCodes, typescriptScopes } from './code/emit-codes';
 import { kotlinPayloads, kotlinRegistry, typescriptEventMap } from './code/emit-events';
-import { kotlinMethods, typescriptMethods } from './code/emit-methods';
+import { kotlinMethods, typescriptDefaultsFile, typescriptMethods } from './code/emit-methods';
 import { docsValues } from './code/emit-docs';
 import { kotlinErrorEvent, typescriptErrorEvent } from './code/emit-error-event';
 import { COPYRIGHT, kotlinPart, kotlinReasonCode } from './code/emit-kotlin';
@@ -159,6 +159,10 @@ export function outputs(): Output[] {
     ...codeOutputs(),
     ...eventOutputs(),
     ...methodOutputs(),
+    {
+      path: resolve(PACKAGES.core, '../media-session/src/skip-values.ts'),
+      content: typescriptDefaultsFile(PLAYBACK.defaults.filter(value => value.name === 'SKIP_SECONDS')),
+    },
     { path: resolve(kit, 'contract/docs/parts-and-reasons.md'), content: docsValues() },
   ];
 }

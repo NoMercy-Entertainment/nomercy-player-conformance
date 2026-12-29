@@ -58,7 +58,7 @@ export function kotlinCodes(holder: string, packageName: string): string {
   const entries: CodeEntry[] = named(group, 'native');
   const constants: string = entries
     .map(entry => `${comment(entry.meaning, '\t')}\tpublic const val ${entry.constant}: String = "${entry.id}"\n`)
-    .join('');
+    .join('\n');
 
   return [
     COPYRIGHT,
@@ -72,7 +72,7 @@ export function kotlinCodes(holder: string, packageName: string): string {
 export function kotlinScopeKinds(packageName: string): string {
   const entries: string = SCOPE_KINDS
     .map(scope => `${comment(scope.meaning, '\t')}\t${scope.kind.toUpperCase()}("${scope.kind}"),\n`)
-    .join('');
+    .join('\n');
 
   return [
     COPYRIGHT,

@@ -40,8 +40,8 @@ describe('the playback methods', () => {
   });
 
   it('give both players one value for the skip step', () => {
-    expect(read(resolve(WEB, 'playback-methods.ts'))).toContain('export const SKIP_SECONDS = 5;');
-    expect(read(resolve(NATIVE, 'GeneratedPlaybackMethods.kt'))).toContain('SKIP_SECONDS: Double = 5.0');
+    expect(read(resolve(WEB, 'playback-methods.ts'))).toContain('export const SKIP_SECONDS = 10;');
+    expect(read(resolve(NATIVE, 'GeneratedPlaybackMethods.kt'))).toContain('SKIP_SECONDS: Double = 10.0');
   });
 
   it('take their step defaults from the contract on both players', () => {
