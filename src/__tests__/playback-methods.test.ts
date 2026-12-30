@@ -104,7 +104,24 @@ describe('the playback methods', () => {
       expect(transport).toContain(`${direction}(this: Internals, seconds = this.seekStep()`);
     }
 
-    expect(read(resolve(WEB, 'mixins/volume.ts'))).toContain('step: number = VOLUME_STEP');
     expect(read(resolve(NATIVE, 'ComposedPlayer.kt'))).not.toContain('private const val SKIP_SECONDS');
   });
+
+	it('uses the configured volume step in both directions with the contract default', () => {
+		const volume = read(resolve(WEB, 'mixins/volume.ts'));
+		const player = read(resolve(NATIVE, 'ComposedPlayer.kt'));
+		const config = read(resolve(NATIVE, '../player/PlayerConfig.kt'));
+
+		expect(volume).toContain('import { VOLUME_STEP } from \'../playback-methods\';');
+		expect(config).toContain('import tv.nomercy.player.core.controllers.VOLUME_STEP');
+		expect(config).toContain('val volumeStep: Int = VOLUME_STEP,');
+
+		for (const method of ['volumeUp', 'volumeDown']) {
+			expect(volume).toContain(
+				`${method}(this: Internals, step: number = this.options?.volumeStep ?? VOLUME_STEP)`,
+			);
+
+			expect(player).toContain(`fun ${method}(\n\t\tstep: Int = configuration.volumeStep,`);
+		}
+	});
 });

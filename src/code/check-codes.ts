@@ -56,12 +56,44 @@ export function tableProblems(listed: readonly CodeEntry[] = CODE_GROUPS.flatMap
   ];
 }
 
+// The native subtitle plugin forwards the library's enum code without a string literal.
+export function reportedTrackCodes(reader: string, plugin: string): string[] {
+	const reports = /^\s*if \(failure != null\) report\(failure\.code,/m;
+
+	if (!reports.test(plugin))
+		return [];
+
+	const dropped = found(reader, /^\s*return drop\(Failure\.(\w+)\)/gm);
+
+	return CODE_GROUPS.flatMap((group) => group.codes)
+		.filter((entry) => entry.id.startsWith('libass:') && dropped.includes(entry.constant ?? ''))
+		.map((entry) => entry.id);
+}
+
+function nativeCodes(): Set<string> {
+	const packages = resolve(PLAYER_KMP, 'packages');
+	const codes = codeLiterals(packages, '.kt');
+	const folder = resolve(
+		packages,
+		'video-player/ass-subtitles/src/commonMain/kotlin',
+		'tv/nomercy/player/video/ass',
+	);
+	const reader = read(folder, 'TrackReading.kt');
+	const plugin = read(folder, 'AssSubtitlesPlugin.kt');
+
+	for (const code of reportedTrackCodes(reader, plugin)) {
+		codes.add(code);
+	}
+
+	return codes;
+}
+
 /** Where the contract's code list and the two players disagree. */
 export function codeProblems(): string[] {
   const listed: CodeEntry[] = CODE_GROUPS.flatMap(group => [...group.codes]);
 
   return [
     ...against('web', codeLiterals(resolve(PLAYER_WEB, 'packages'), '.ts'), listed),
-    ...against('native', codeLiterals(resolve(PLAYER_KMP, 'packages'), '.kt'), listed),
+		...against('native', nativeCodes(), listed),
   ];
 }

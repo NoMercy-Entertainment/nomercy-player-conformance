@@ -4,10 +4,14 @@ export type EventMapId = 'base' | 'video' | 'music';
 export interface NativeEvent {
   /** The name of the key in the registry object of its map. */
   readonly key: string;
+	/** The message on a public getter kept for apps that still use it. */
+	readonly deprecated?: string;
   /** The Kotlin payload type. */
   readonly type: string;
   /** The parameters of the payload class, when it is generated. Empty: a class without any. */
   readonly payload?: readonly string[];
+	/** Apps can also read the payload fields by name as a map. */
+	readonly asMap?: true;
   /** The key that is declared elsewhere and only repeated in the registry. */
   readonly from?: string;
 }

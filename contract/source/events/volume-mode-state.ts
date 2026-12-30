@@ -1,6 +1,28 @@
 import type { EventEntry } from './model';
 
 export const VOLUME_MODE_STATE: readonly EventEntry[] = [
+	{
+		map: 'base',
+		id: 'audioOutputs:changed',
+		meaning: 'A device change refreshed the list of available sound outputs.',
+		web: '{ outputs: MediaDeviceInfo[] }',
+		native: {
+			key: 'AudioOutputsChanged',
+			type: 'AudioOutputsChangedPayload',
+			payload: ['val outputs: List<AudioOutput>'],
+		},
+	},
+	{
+		map: 'base',
+		id: 'audioOutput:changed',
+		meaning: 'The active sound output changed. A null deviceId means the system default.',
+		web: '{ deviceId: string | null }',
+		native: {
+			key: 'AudioOutputChanged',
+			type: 'AudioOutputChangedPayload',
+			payload: ['val deviceId: String?'],
+		},
+	},
   {
     map: 'base',
     id: 'volume',

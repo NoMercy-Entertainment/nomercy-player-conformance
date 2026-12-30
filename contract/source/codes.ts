@@ -74,7 +74,11 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
     codes: [
       { id: 'core:drm/unsupported-scheme', constant: 'UNSUPPORTED_SCHEME', meaning: 'This device cannot do the protection scheme.', missing: NATIVE_DRM },
       { id: 'core:drm/key-request-failed', constant: 'KEY_REQUEST_FAILED', meaning: 'A key could not be fetched.', missing: NATIVE_DRM },
-      { id: 'core:drm/license-request-failed', constant: 'LICENSE_REQUEST_FAILED', meaning: 'The license request failed.', missing: NATIVE_DRM },
+			{
+				id: 'core:drm/license-request-failed',
+				constant: 'LICENSE_REQUEST_FAILED',
+				meaning: 'The license request failed.',
+			},
       { id: 'core:drm/license-refused', constant: 'LICENSE_REFUSED', meaning: 'The license server said no.', missing: NATIVE_DRM },
       { id: 'core:drm/license-empty', constant: 'LICENSE_EMPTY', meaning: 'The license server sent an empty license.' },
       { id: 'core:drm/output-not-protected', constant: 'OUTPUT_NOT_PROTECTED', meaning: 'The screen or cable does not protect the picture enough.' },
@@ -149,7 +153,7 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
     ],
   },
   {
-    meaning: 'Codes of the web stream engine and the web player alone.',
+		meaning: 'Errors while loading media, streams and subtitles.',
     codes: [
       { id: 'core:media/empty-playlist', meaning: 'A playlist holds nothing to play.' },
       { id: 'core:media/hls-unsupported', meaning: 'This browser cannot play HLS.', missing: WEB_ENGINE },
@@ -160,6 +164,11 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
       { id: 'core:stream/playlist', meaning: 'A stream playlist could not be loaded.' },
       { id: 'libass:engine/crashed', meaning: 'The styled subtitle engine stopped working.', missing: NOT_PORTED },
       { id: 'libass:engine/out-of-memory', meaning: 'The styled subtitle engine has no memory left.', missing: { native: 'the native players say video:subtitles/too-large' } },
+			{
+				id: 'libass:track/invalid',
+				constant: 'TRACK_INVALID',
+				meaning: 'The subtitle engine could not read the selected track.',
+			},
       { id: 'video:subtitles/windows-failed', meaning: 'A large styled subtitle file could not be read in windows.' },
       { id: 'video:subtitles/too-large', meaning: 'A styled subtitle file is too large to read whole. Facts: `url` without query, `sizeBytes`, `limitBytes`.' },
       { id: 'core:state/vite-plugin-not-configured', meaning: 'The build did not set up the translation loader.', missing: { native: 'it names a web build tool' } },
@@ -182,7 +191,39 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
     codes: [
       { id: 'core:policy/airplayUnavailable', meaning: 'AirPlay is not there.', missing: NO_BROWSER },
       { id: 'core:policy/audioContextUnsupported', meaning: 'Web Audio is not there.', missing: NO_BROWSER },
-      { id: 'core:policy/audioOutputPickerUnsupported', meaning: 'The browser has no sound output picker.', missing: NO_BROWSER },
+			{
+				id: 'core:policy/audioOutputBlocked',
+				meaning: 'The browser blocked the sound output change.',
+				missing: { native: 'Native apps do not use browser security policies to switch outputs.' },
+			},
+			{
+				id: 'core:policy/audioOutputFailed',
+				meaning: 'The sound output could not be changed.',
+				missing: { native: 'The native router treats a failed selection as a refusal.' },
+			},
+			{
+				id: 'core:policy/audioOutputFormatUnsupported',
+				meaning: 'The selected sound output cannot play this audio format.',
+				missing: { web: 'The browser does not report which formats an output accepts.' },
+			},
+			{
+				id: 'core:policy/audioOutputGone',
+				meaning: 'The selected sound output is no longer available.',
+			},
+			{
+				id: 'core:policy/audioOutputPermissionDenied',
+				meaning: 'Permission to use the selected sound output was denied.',
+				missing: { native: 'Android reports denied access as an unavailable output or picker.' },
+			},
+			{
+				id: 'core:policy/audioOutputPickerUnsupported',
+				meaning: 'The device cannot open a sound output picker.',
+			},
+			{
+				id: 'core:policy/audioOutputTimeout',
+				meaning: 'The sound output did not respond in time.',
+				missing: { native: 'The native router does not set a time limit on output changes.' },
+			},
       { id: 'core:policy/canvas2dUnsupported', meaning: 'A 2D canvas is not there.', missing: NO_BROWSER },
       { id: 'core:policy/captureStreamUnsupported', meaning: 'Stream capture is not there.', missing: NO_BROWSER },
       { id: 'core:policy/castLoadFailed', meaning: 'The receiver refused the load.', missing: NATIVE_CAST },
@@ -196,7 +237,7 @@ export const CODE_GROUPS: readonly CodeGroup[] = [
       { id: 'core:policy/pausedWhileHidden', meaning: 'Playback paused because the page is hidden.', missing: NO_BROWSER },
       { id: 'core:policy/pipUnsupported', meaning: 'Picture-in-picture is not there.', missing: NO_BROWSER },
       { id: 'core:policy/remotePlaybackUnavailable', meaning: 'Remote playback is not there.', missing: NO_BROWSER },
-      { id: 'core:policy/setSinkIdUnsupported', meaning: 'The sound output cannot be chosen.', missing: NO_BROWSER },
+			{ id: 'core:policy/setSinkIdUnsupported', meaning: 'The sound output cannot be chosen.' },
       { id: 'core:policy/transferTargetUnknown', meaning: 'The player does not know this transfer target.', missing: NOT_PORTED },
       { id: 'core:policy/wakeLockUnsupported', meaning: 'The screen cannot be kept awake.', missing: NO_BROWSER },
     ],

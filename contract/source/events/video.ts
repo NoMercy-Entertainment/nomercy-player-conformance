@@ -131,7 +131,11 @@ and handle routing (e.g. router.back(), close the player modal).
 The back button in the UI is only visible when at least one listener
 is registered (checked via \`player.hasListeners('back')\` at ready time).`,
     web: 'void',
-    native: { key: 'Back', type: 'Unit' },
+		native: {
+			key: 'Back',
+			type: 'Unit',
+			deprecated: 'Native controls use host callbacks for back requests.',
+		},
   },
   {
     map: 'video',
@@ -142,7 +146,11 @@ and handle dismissal (e.g. hide the player overlay).
 The close button is only visible when at least one listener is registered
 (checked via \`player.hasListeners('close')\` at ready time).`,
     web: 'void',
-    native: { key: 'Close', type: 'Unit' },
+		native: {
+			key: 'Close',
+			type: 'Unit',
+			deprecated: 'Native controls use host callbacks for close requests.',
+		},
   },
   {
     map: 'video',
@@ -154,7 +162,11 @@ own device picker — never route it through \`CastSenderPlugin\` /
 \`session.loadMedia()\`. Opt-in via \`DesktopUiButtonOptions.cast\` (default
 off) — unlike back/close, visibility does NOT depend on listener presence.`,
     web: 'void',
-    native: { key: 'Cast', type: 'Unit' },
+		native: {
+			key: 'Cast',
+			type: 'Unit',
+			deprecated: 'Native controls use host callbacks for cast requests.',
+		},
   },
   {
     map: 'video',

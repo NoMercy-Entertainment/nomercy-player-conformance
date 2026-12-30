@@ -1,4 +1,12 @@
-import type { EventEntry } from './model';
+import type { EventEntry, NativeEvent } from './model';
+
+function setupError(key: string): NativeEvent {
+	return {
+		key,
+		type: 'PlayerErrorEvent',
+		deprecated: 'Setup has no separate failure at this stage. Handle the setup failure directly.',
+	};
+}
 
 export const SETUP_LIFECYCLE: readonly EventEntry[] = [
   {
@@ -94,42 +102,42 @@ export const SETUP_LIFECYCLE: readonly EventEntry[] = [
     id: 'setupStartError',
     meaning: 'The first stage of setup failed.',
     web: 'PlayerErrorEvent',
-    native: { key: 'SetupStartError', type: 'PlayerErrorEvent' },
+		native: setupError('SetupStartError'),
   },
   {
     map: 'base',
     id: 'configResolvedError',
     meaning: 'The settings could not be completed.',
     web: 'PlayerErrorEvent',
-    native: { key: 'ConfigResolvedError', type: 'PlayerErrorEvent' },
+		native: setupError('ConfigResolvedError'),
   },
   {
     map: 'base',
     id: 'pluginsRegisteringError',
     meaning: 'The registration of the plugins failed to start.',
     web: 'PlayerErrorEvent',
-    native: { key: 'PluginsRegisteringError', type: 'PlayerErrorEvent' },
+		native: setupError('PluginsRegisteringError'),
   },
   {
     map: 'base',
     id: 'pluginsRegisteredError',
     meaning: 'The registration of the plugins failed to finish.',
     web: 'PlayerErrorEvent',
-    native: { key: 'PluginsRegisteredError', type: 'PlayerErrorEvent' },
+		native: setupError('PluginsRegisteredError'),
   },
   {
     map: 'base',
     id: 'streamsReadyError',
     meaning: 'The stream readers could not be made ready.',
     web: 'PlayerErrorEvent',
-    native: { key: 'StreamsReadyError', type: 'PlayerErrorEvent' },
+		native: setupError('StreamsReadyError'),
   },
   {
     map: 'base',
     id: 'authReadyError',
     meaning: 'Sign-in could not be made ready.',
     web: 'PlayerErrorEvent',
-    native: { key: 'AuthReadyError', type: 'PlayerErrorEvent' },
+		native: setupError('AuthReadyError'),
   },
   {
     map: 'base',
@@ -143,6 +151,6 @@ export const SETUP_LIFECYCLE: readonly EventEntry[] = [
     id: 'mediaReadyError',
     meaning: 'The media stage of setup failed.',
     web: 'PlayerErrorEvent',
-    native: { key: 'MediaReadyError', type: 'PlayerErrorEvent' },
+		native: setupError('MediaReadyError'),
   },
 ];

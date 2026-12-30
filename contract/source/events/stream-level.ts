@@ -45,6 +45,11 @@ export const STREAM_LEVEL: readonly EventEntry[] = [
     id: 'stream:encrypted',
     meaning: 'The stream says that it is encrypted.',
     web: '{ initData: ArrayBuffer; initDataType: string }',
-    native: { key: 'StreamEncrypted', type: 'StreamEncryptedPayload', payload: ['val initData: Any? = null', 'val initDataType: String'] },
+		native: {
+			key: 'StreamEncrypted',
+			type: 'StreamEncryptedPayload',
+			payload: ['val initData: Any? = null', 'val initDataType: String'],
+			deprecated: 'Native engines handle encryption without exposing initialization data.',
+		},
   },
 ];

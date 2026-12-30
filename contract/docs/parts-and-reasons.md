@@ -204,7 +204,7 @@
 | `core:media/decode-fatal-all` | No source of the item plays on this device. | yes | yes |
 | `core:drm/unsupported-scheme` | This device cannot do the protection scheme. | the browser reports this step through its own media key errors | yes |
 | `core:drm/key-request-failed` | A key could not be fetched. | the browser reports this step through its own media key errors | yes |
-| `core:drm/license-request-failed` | The license request failed. | the browser reports this step through its own media key errors | yes |
+| `core:drm/license-request-failed` | The license request failed. | yes | yes |
 | `core:drm/license-refused` | The license server said no. | the browser reports this step through its own media key errors | yes |
 | `core:drm/license-empty` | The license server sent an empty license. | yes | yes |
 | `core:drm/output-not-protected` | The screen or cable does not protect the picture enough. | yes | yes |
@@ -247,6 +247,7 @@
 | `core:stream/playlist` | A stream playlist could not be loaded. | yes | yes |
 | `libass:engine/crashed` | The styled subtitle engine stopped working. | yes | not built in the native players |
 | `libass:engine/out-of-memory` | The styled subtitle engine has no memory left. | yes | the native players say video:subtitles/too-large |
+| `libass:track/invalid` | The subtitle engine could not read the selected track. | yes | yes |
 | `video:subtitles/windows-failed` | A large styled subtitle file could not be read in windows. | yes | yes |
 | `video:subtitles/too-large` | A styled subtitle file is too large to read whole. Facts: `url` without query, `sizeBytes`, `limitBytes`. | yes | yes |
 | `core:state/vite-plugin-not-configured` | The build did not set up the translation loader. | yes | it names a web build tool |
@@ -259,7 +260,13 @@
 | `plugin:canvas/not-mounted` | The canvas is not on the page. | yes | a native player is given no page element |
 | `core:policy/airplayUnavailable` | AirPlay is not there. | yes | it names a browser API a native player does not use |
 | `core:policy/audioContextUnsupported` | Web Audio is not there. | yes | it names a browser API a native player does not use |
-| `core:policy/audioOutputPickerUnsupported` | The browser has no sound output picker. | yes | it names a browser API a native player does not use |
+| `core:policy/audioOutputBlocked` | The browser blocked the sound output change. | yes | Native apps do not use browser security policies to switch outputs. |
+| `core:policy/audioOutputFailed` | The sound output could not be changed. | yes | The native router treats a failed selection as a refusal. |
+| `core:policy/audioOutputFormatUnsupported` | The selected sound output cannot play this audio format. | The browser does not report which formats an output accepts. | yes |
+| `core:policy/audioOutputGone` | The selected sound output is no longer available. | yes | yes |
+| `core:policy/audioOutputPermissionDenied` | Permission to use the selected sound output was denied. | yes | Android reports denied access as an unavailable output or picker. |
+| `core:policy/audioOutputPickerUnsupported` | The device cannot open a sound output picker. | yes | yes |
+| `core:policy/audioOutputTimeout` | The sound output did not respond in time. | yes | The native router does not set a time limit on output changes. |
 | `core:policy/canvas2dUnsupported` | A 2D canvas is not there. | yes | it names a browser API a native player does not use |
 | `core:policy/captureStreamUnsupported` | Stream capture is not there. | yes | it names a browser API a native player does not use |
 | `core:policy/castLoadFailed` | The receiver refused the load. | yes | the native players use the `cast:` codes |
@@ -273,7 +280,7 @@
 | `core:policy/pausedWhileHidden` | Playback paused because the page is hidden. | yes | it names a browser API a native player does not use |
 | `core:policy/pipUnsupported` | Picture-in-picture is not there. | yes | it names a browser API a native player does not use |
 | `core:policy/remotePlaybackUnavailable` | Remote playback is not there. | yes | it names a browser API a native player does not use |
-| `core:policy/setSinkIdUnsupported` | The sound output cannot be chosen. | yes | it names a browser API a native player does not use |
+| `core:policy/setSinkIdUnsupported` | The sound output cannot be chosen. | yes | yes |
 | `core:policy/transferTargetUnknown` | The player does not know this transfer target. | yes | not built in the native players |
 | `core:policy/wakeLockUnsupported` | The screen cannot be kept awake. | yes | it names a browser API a native player does not use |
 | `plugin:twitch/clip-unavailable` | Twitch has no clip for this link. | yes | this plugin ships on web only |

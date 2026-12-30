@@ -5,7 +5,7 @@ export const PERFORMANCE_METRICS: readonly EventEntry[] = [
     map: 'base',
     id: 'playback:metrics',
     meaning: 'The figures about how playback goes.',
-    web: 'PlaybackMetrics',
+		web: 'PlaybackSnapshot',
     native: { key: 'PlaybackMetrics', type: 'PlaybackMetrics' },
   },
   {

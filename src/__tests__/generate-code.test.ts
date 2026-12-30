@@ -2,10 +2,40 @@ import { describe, expect, it } from 'vitest';
 
 import { CODE_GROUPS } from '../../contract/source/codes';
 import { REASON_GROUPS } from '../../contract/source/reasons';
-import { codeProblems, tableProblems } from '../code/check-codes';
+import { codeProblems, reportedTrackCodes, tableProblems } from '../code/check-codes';
+import { kotlinPayloads, kotlinRegistry } from '../code/emit-events';
 import { outputs, stale } from '../generate-code';
 
 describe('generated player code', () => {
+	it('keeps the public getter and registers its private key for deprecated events', () => {
+		const registry = kotlinRegistry('CoreEvents', 'base', 'tv.nomercy.player.core.events', []);
+		const declaration = registry.split('\n').filter((line) => /[Ss]treamEncrypted/.test(line));
+
+		expect(declaration).toEqual([
+			'\tprivate val streamEncryptedKey: EventKey<StreamEncryptedPayload> = ' +
+			'EventKey("stream:encrypted")',
+			'\tpublic val StreamEncrypted: EventKey<StreamEncryptedPayload> = streamEncryptedKey',
+			'\t\t\tstreamEncryptedKey,',
+		]);
+
+		expect(registry).toContain(
+			'@get:Deprecated("Native engines handle encryption without exposing initialization data.")\n' +
+			'\tpublic val StreamEncrypted:',
+		);
+	});
+
+	it('exposes exactly the installed and disposed plugin fields as map entries', () => {
+		const payloads = kotlinPayloads('tv.nomercy.player.core.events');
+		const maps = payloads.split('\n\n').filter((block) => block.includes('by mapOf('));
+
+		expect(maps.map((block) => block.trim())).toEqual([
+			'public data class PluginDisposedPayload(\n\tval id: String,\n)' +
+			' : Map<String, Any?> by mapOf("id" to id)',
+			'public data class PluginInstalledPayload(\n\tval id: String,\n\tval version: String,\n)' +
+			' : Map<String, Any?> by mapOf("id" to id, "version" to version)',
+		]);
+	});
+
 	it('is what the contract source says today', () => {
 		expect(stale(outputs())).toEqual([]);
 	});
@@ -21,6 +51,16 @@ describe('generated player code', () => {
 
 	it('lists every error code the two players write, and no other', () => {
 		expect(codeProblems()).toEqual([]);
+	});
+
+	it('counts a libass track failure only when the plugin reports its code', () => {
+		const reader = 'return drop(Failure.TRACK_INVALID)';
+		const plugin = 'if (failure != null) report(failure.code, failure.suggestion, Severity.WARNING)';
+
+		expect(reportedTrackCodes(reader, plugin)).toEqual(['libass:track/invalid']);
+		expect(reportedTrackCodes('return drop(null)', plugin)).toEqual([]);
+		expect(reportedTrackCodes(reader, 'current = null')).toEqual([]);
+		expect(reportedTrackCodes(`// ${reader}`, plugin)).toEqual([]);
 	});
 
 	it('gives every error code a sentence on both sides', () => {

@@ -148,7 +148,7 @@ export function outputs(): Output[] {
     { path: resolve(device, 'Part.kt'), content: kotlinPart() },
     { path: resolve(PACKAGES.core, 'src/adapters/quality/memory-values.ts'), content: typescriptMemoryValues() },
     {
-      path: resolve(PACKAGES.video, 'src/adapters/video-backend/recovery-limit-values.ts'),
+			path: resolve(PACKAGES.core, 'src/adapters/recovery/recovery-limit-values.ts'),
       content: typescriptRecoveryLimits(),
     },
     {

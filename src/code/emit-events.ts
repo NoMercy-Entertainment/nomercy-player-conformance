@@ -44,7 +44,7 @@ import type { Chapter } from './chapter';
 import type { BasePlayerConfig, CastTarget } from './config';
 import type { CueEventPayload, SubtitleCueChange } from './cues';
 import type { BeforeEvent } from './events';
-import type { PlaybackMetrics } from './metrics';
+import type { PlaybackSnapshot } from './metrics';
 import type { TimeState } from './playback';
 import type {
   ActionOptions,
@@ -92,10 +92,29 @@ function sortedNative(map: EventMapId): (EventEntry & { native: NativeEvent })[]
     .sort((left, right) => left.id.localeCompare(right.id, 'en'));
 }
 
+function registryKey(native: NativeEvent): string {
+	if (!native.deprecated)
+		return native.key;
+
+	return `${native.key.charAt(0).toLowerCase()}${native.key.slice(1)}Key`;
+}
+
 function key(entry: EventEntry & { native: NativeEvent }): string {
   const { native } = entry;
   const head = `\tpublic val ${native.key}: EventKey<${native.type}> =`;
   const value: string = native.from ?? `EventKey("${entry.id}")`;
+
+	if (native.deprecated) {
+		const name = registryKey(native);
+
+		return [
+			`\tprivate val ${name}: EventKey<${native.type}> = ${value}`,
+			'',
+			`\t@get:Deprecated("${native.deprecated}")`,
+			`${head} ${name}\n`,
+		].join('\n');
+	}
+
   const joined = `${head} ${value}`;
 
   return `${comment(entry.meaning, '\t')}${joined.length <= KOTLIN_WIDTH ? joined : `${head}\n\t\t${value}`}\n`;
@@ -103,7 +122,7 @@ function key(entry: EventEntry & { native: NativeEvent }): string {
 
 export function kotlinRegistry(holder: string, map: EventMapId, packageName: string, imports: readonly string[]): string {
   const entries = sortedNative(map);
-  const all: string = entries.map(entry => `\t\t\t${entry.native.key},\n`).join('');
+	const all = entries.map((entry) => `\t\t\t${registryKey(entry.native)},\n`).join('');
 
   return `${COPYRIGHT}
 package ${packageName}
@@ -121,25 +140,43 @@ ${all}\t\t)
 `;
 }
 
-function payloadClass(name: string, parameters: readonly string[]): string {
-  return parameters.length
-    ? `public data class ${name}(\n${parameters.map(line => `\t${line},\n`).join('')})\n`
-    : `public class ${name}\n`;
+function mapEntry(parameter: string): string {
+	const name = /^val (\w+):/.exec(parameter)?.[1];
+
+	if (!name)
+		throw new Error(`Invalid map field: ${parameter}`);
+
+	return `"${name}" to ${name}`;
+}
+
+function payloadClass(native: NativeEvent, parameters: readonly string[]): string {
+	const type = native.type.replace(/^BeforeEvent<(.*)>$/, '$1');
+	const name = type.slice(type.lastIndexOf('.') + 1);
+
+	if (!parameters.length)
+		return `public class ${name}\n`;
+
+	const fields = parameters.map((line) => `\t${line},\n`).join('');
+	const delegate = native.asMap
+		? ` : Map<String, Any?> by mapOf(${parameters.map(mapEntry).join(', ')})`
+		: '';
+
+	return `public data class ${name}(\n${fields})${delegate}\n`;
 }
 
 /** The payload classes that no one wrote by hand. */
 export function kotlinPayloads(packageName: string): string {
-  const classes: string[] = EVENTS.flatMap((entry) => {
-    const payload: readonly string[] | undefined = entry.native?.payload;
-    const type: string = entry.native?.type.replace(/^BeforeEvent<(.*)>$/, '$1') ?? '';
-
-    return payload ? [payloadClass(type.slice(type.lastIndexOf('.') + 1), payload)] : [];
-  });
+	const classes = EVENTS.flatMap(({ native }) =>
+		native?.payload
+			? [payloadClass(native, native.payload)]
+			: [],
+	);
 
   return `${COPYRIGHT}
 package ${packageName}
 
 import tv.nomercy.player.core.media.PlaylistItem
+import tv.nomercy.player.core.ports.AudioOutput
 
 // One class per event whose payload is not written by hand.
 ${[...new Set(classes)].sort((left, right) => left.localeCompare(right, 'en')).join('\n')}`;

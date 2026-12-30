@@ -6,7 +6,12 @@ export const PLUGIN_LIFECYCLE_CHANNEL: readonly EventEntry[] = [
     id: 'plugin:installed',
     meaning: 'A plugin was installed.',
     web: '{ id: string; version: string }',
-    native: { key: 'PluginInstalled', type: 'PluginInstalledPayload', payload: ['val id: String', 'val version: String'] },
+		native: {
+			key: 'PluginInstalled',
+			type: 'PluginInstalledPayload',
+			payload: ['val id: String', 'val version: String'],
+			asMap: true,
+		},
   },
   {
     map: 'base',
@@ -34,7 +39,12 @@ export const PLUGIN_LIFECYCLE_CHANNEL: readonly EventEntry[] = [
     id: 'plugin:disposed',
     meaning: 'A plugin was removed.',
     web: '{ id: string }',
-    native: { key: 'PluginDisposed', type: 'PluginDisposedPayload', payload: ['val id: String'] },
+		native: {
+			key: 'PluginDisposed',
+			type: 'PluginDisposedPayload',
+			payload: ['val id: String'],
+			asMap: true,
+		},
   },
   {
     map: 'base',
