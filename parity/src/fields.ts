@@ -15,7 +15,7 @@ const setup = new Set([
 	'PlaybackSettings', 'BasePlayerConfig', 'PlayerConfig', 'VideoPlayerConfig', 'MusicPlayerConfig',
 ]);
 
-const primitives = new Map([
+export const primitives = new Map([
 	['Long', 'number'],
 	['Int', 'number'],
 	['Float', 'number'],
@@ -232,6 +232,10 @@ export function webFields(source: string | SourceFile, defaults = webDefaults(so
 }
 
 export function parameters(source: string, start: number) {
+	return parameterList(source, start).parts;
+}
+
+export function parameterList(source: string, start: number) {
 	const parts: string[] = [];
 	let depth = 0;
 	let begin = start;
@@ -248,7 +252,7 @@ export function parameters(source: string, start: number) {
 			parts.push(part);
 
 			if (token !== ',')
-				return parts;
+				return { parts, end: match.index + 1 };
 
 			begin = match.index + 1;
 		}
@@ -284,7 +288,7 @@ export function nativeFields(source: string, values = constants(source), options
 		for (const part of parts) {
 			const member = /\bva[lr]\s+(\w+)\s*:\s*(.+?)(?:\s+=\s+(.+))?$/s.exec(part);
 
-			if (!member || part.includes('private val')) continue;
+			if (!member || hiddenField(part)) continue;
 
 			const value = normalize(member[3], values);
 
@@ -299,4 +303,10 @@ export function nativeFields(source: string, values = constants(source), options
 	}
 
 	return entries;
+}
+
+export function hiddenField(part: string) {
+	const modifiers = part.split(/\bva[lr]\b/)[0];
+
+	return /@(?:\w+:)?Deprecated\b|\b(?:private|protected|internal)\b/.test(modifiers);
 }

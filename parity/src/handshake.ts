@@ -1,5 +1,8 @@
+import { type TypeSources, typeEntries } from './types';
+
 export const subjects = [
 	'methods', 'events', 'errors', 'settings', 'options', 'plugins', 'buttons', 'slots', 'texts',
+	'types', 'fields', 'choices', 'payloads', 'units',
 ] as const;
 
 export type Subject = typeof subjects[number];
@@ -34,7 +37,7 @@ function index(entries: Entry[]) {
 	for (const entry of entries) {
 		const base = entry.name.replace(/^\w+Plugin\./, 'Plugin.');
 
-		if (base !== entry.name && inherited.has(base)) continue;
+		if (entry.subject === 'methods' && base !== entry.name && inherited.has(base)) continue;
 
 		const key = identity(entry);
 		const previous = result.get(key);
@@ -117,9 +120,15 @@ function waiverKey(row: Row, waivers: Record<string, string>) {
 	return key;
 }
 
-export function audit(web: Entry[], native: Entry[], waivers: Record<string, string>) {
-	const left = index(web);
-	const right = index(native);
+export function audit(
+	web: Entry[],
+	native: Entry[],
+	waivers: Record<string, string>,
+	sources?: TypeSources,
+) {
+	const extra = sources && typeEntries(sources);
+	const left = index(web.concat(extra?.web ?? []));
+	const right = index(native.concat(extra?.native ?? []));
 	const keys = new Set(left.keys());
 
 	for (const key of right.keys()) {

@@ -6,14 +6,13 @@ import { expect, it } from 'vitest';
 import { compareChrome, nativeName } from './chrome';
 import { audit, subjects } from './handshake';
 import { CONFORMANCE_ROOT } from './paths';
-import { readNative, readWeb } from './players';
+import { readPlayers } from './players';
 import { formatReport } from './table';
 import { loadWaivers } from './waivers';
 
 it('explains every difference between the two checkouts', () => {
 	const waivers = loadWaivers();
-	const native = readNative();
-	const web = readWeb();
+	const { web, native, types } = readPlayers();
 	const controls = compareChrome();
 
 	for (const name of controls.web) {
@@ -24,7 +23,7 @@ it('explains every difference between the two checkouts', () => {
 		native.push({ subject: 'buttons', name: 'control.' + name });
 	}
 
-	const result = audit(web, native, waivers);
+	const result = audit(web, native, waivers, types);
 	const output = join(CONFORMANCE_ROOT, 'parity', 'out');
 	const { summary, report } = formatReport(result);
 
@@ -33,6 +32,8 @@ it('explains every difference between the two checkouts', () => {
 	process.stdout.write(summary + '\nSee parity/out/comparison.md\n');
 
 	for (const subject of subjects) {
+		if (subject === 'units') continue;
+
 		const rows = result.rows.filter((row) => row.subject === subject);
 
 		expect(rows.length).toBeGreaterThan(0);

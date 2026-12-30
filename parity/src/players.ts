@@ -13,7 +13,8 @@ import { nativeMethods, webMethods, webPluginMethods } from './forms';
 import type { Entry } from './handshake';
 import { nativeNames, pluginIds, webNames } from './inventory';
 import { kotlinSourceFiles } from './native-strings';
-import { NATIVE } from './paths';
+import { CONTRACT, NATIVE } from './paths';
+import { hasEvents } from './types';
 
 export function required(folder: string) {
 	if (!statSync(folder, { throwIfNoEntry: false })?.isDirectory())
@@ -112,11 +113,11 @@ function verifyWeb(entries: Entry[]) {
 	}
 }
 
-export function readWeb() {
-	const project = new Project();
+export function readWeb(project = new Project()) {
 	const entries: Entry[] = [];
 
 	for (const [name, paths] of webSources()) {
+		project.addSourceFilesAtPaths(paths);
 		entries.push(...webGroup(paths, project, name !== ''));
 	}
 
@@ -137,7 +138,7 @@ function nativeSources() {
 	const files = new Map<string, string>();
 
 	for (const path of kotlinSourceFiles()) {
-		if (!path.includes('commonMain') || path.includes('templates')) continue;
+		if (path.includes('templates')) continue;
 
 		files.set(path, source(path));
 	}
@@ -145,7 +146,7 @@ function nativeSources() {
 	return files;
 }
 
-export function readNative() {
+export function readNative(sources = nativeSources()) {
 	const entries: Entry[] = [];
 
 	for (const repo of Object.values(NATIVE)) {
@@ -153,7 +154,7 @@ export function readNative() {
 		entries.push(...errors(repo.root, '.kt'));
 	}
 
-	const files = nativeSources();
+	const files = new Map([...sources].filter(([path]) => path.includes('commonMain')));
 	const all = [...files.values()].join('\n');
 	const values = constants(all);
 	const ids = pluginIds(files.values());
@@ -174,4 +175,27 @@ export function readNative() {
 	}
 
 	return entries.concat(nativeMethods(classes));
+}
+
+export function readPlayers() {
+	const contract = JSON.parse(readFileSync(CONTRACT, 'utf8'));
+
+	if (!hasEvents(contract))
+		throw new Error('Invalid contract events in ' + CONTRACT);
+
+	const project = new Project();
+	const sources = nativeSources();
+	const web = readWeb(project);
+	const native = readNative(sources);
+	const types = {
+		web: project.getSourceFiles(),
+		native: [...sources.values()],
+		events: contract.events,
+	};
+
+	return {
+		web,
+		native,
+		types,
+	};
 }
