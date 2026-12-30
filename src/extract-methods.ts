@@ -1,4 +1,14 @@
-import { ClassDeclaration, InterfaceDeclaration, Project, PropertySignature, SourceFile, SyntaxKind, TypeNode } from 'ts-morph';
+import {
+  ClassDeclaration,
+  InterfaceDeclaration,
+  MethodDeclaration,
+  Project,
+  PropertyDeclaration,
+  PropertySignature,
+  SourceFile,
+  SyntaxKind,
+  TypeNode,
+} from 'ts-morph';
 
 import { extractGroups } from './extract-groups';
 import { PACKAGES } from './paths';
@@ -34,10 +44,21 @@ const PLAYERS: PlayerSpec[] = [
   { tsconfig: `${PACKAGES.music}/tsconfig.json`, file: `${PACKAGES.music}/src/index.ts`, cls: 'NMMusicPlayer', player: 'music' },
 ];
 
-// Public declared surface only: `_`-prefixed internals and `__`-prefixed
-// phantom brands (`__eventMap__`) are not part of the contract.
-function isPublic(name: string): boolean {
-  return !name.startsWith('_');
+type Member = MethodDeclaration | PropertyDeclaration | PropertySignature;
+
+function isMarkedInternal(member: Member): boolean {
+  return member.getJsDocs().some(doc => doc.getTags().some(tag => tag.getTagName() === 'internal'));
+}
+
+function isScoped(member: Member): boolean {
+  return member.getKind() !== SyntaxKind.PropertySignature
+    && (member.hasModifier(SyntaxKind.PrivateKeyword) || member.hasModifier(SyntaxKind.ProtectedKeyword));
+}
+
+// Public declared surface only: `_`-prefixed and `@internal` members, private
+// ones and phantom brands (`__eventMap__`) are not part of the contract.
+function isPublic(member: Member): boolean {
+  return !member.getName().startsWith('_') && !isScoped(member) && !isMarkedInternal(member);
 }
 
 // A stateful noun is a reader and a writer sharing one name: a call taking
@@ -145,7 +166,7 @@ function readClass(spec: PlayerSpec, groups: Map<string, string>): MethodEntry[]
   const inherited = mergedMembers(source, spec.cls).filter(member => !declared.has(member.getName()));
 
   for (const prop of [...cls.getProperties(), ...inherited]) {
-    if (!isPublic(prop.getName())) continue;
+    if (!isPublic(prop)) continue;
     entries.push({
       name: prop.getName(),
       signature: normalizeNewlines(prop.getTypeNode()?.getText() ?? 'unknown'),
@@ -157,7 +178,7 @@ function readClass(spec: PlayerSpec, groups: Map<string, string>): MethodEntry[]
   }
 
   for (const method of cls.getMethods()) {
-    if (!isPublic(method.getName())) continue;
+    if (!isPublic(method)) continue;
     const params = method.getParameters().map(p => p.getText()).join(', ');
     const ret = method.getReturnTypeNode()?.getText() ?? 'void';
     entries.push({

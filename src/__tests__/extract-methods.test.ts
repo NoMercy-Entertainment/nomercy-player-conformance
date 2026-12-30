@@ -27,6 +27,14 @@ describe('extractMethods', () => {
     expect(names.some(n => n.startsWith('_'))).toBe(false);
   });
 
+  it('excludes members the class keeps to itself without an underscore', () => {
+    // `private posterRequest` and `@internal clearThumbnails()` on the video player.
+    expect(names).not.toContain('posterRequest');
+    expect(names).not.toContain('loadThumbnails');
+    expect(names).not.toContain('clearThumbnails');
+    expect(names).toContain('thumbnailAt');
+  });
+
   it('files a kit method under the mixin that declares it', () => {
     expect(methods.find(m => m.name === 'play' && m.player === 'video')?.group).toBe('core/transport');
     expect(methods.find(m => m.name === 'volume' && m.player === 'music')?.group).toBe('core/volume');
