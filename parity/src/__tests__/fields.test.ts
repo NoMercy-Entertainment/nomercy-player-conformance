@@ -67,8 +67,7 @@ const native = nativeFields(`
 
 it.each([
 	'default settings seekStep',
-	'web settings controls:boolean',
-	'native settings controls:string',
+	'other type settings controls',
 	'default options CanvasOptions.width',
 	'web buttons play',
 	'native buttons pause',

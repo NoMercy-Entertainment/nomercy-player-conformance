@@ -28,9 +28,13 @@ it('reports missing fields and both incompatible types', () => {
 
 	expect(result.failures).toEqual([
 		'native fields Timing.end',
-		'native fields Timing.startAt:string',
-		'web fields Timing.startAt:number',
+		'other type fields Timing.startAt',
 	]);
+
+	const row = result.rows.find((entry) => entry.name === 'Timing.startAt');
+
+	expect(row?.native?.type).toBe('string');
+	expect(row?.web?.type).toBe('number');
 });
 
 it('counts an inherited field once on each side', () => {
@@ -157,9 +161,13 @@ it('keeps events with the same name separate by contract map', () => {
 	});
 
 	expect(result.failures).toEqual([
-		'native payloads music.waiting.$value:boolean',
-		'web payloads music.waiting.$value:void',
+		'other type payloads music.waiting.$value',
 	]);
+
+	const row = result.rows.find((entry) => entry.name === 'music.waiting.$value');
+
+	expect(row?.native?.type).toBe('boolean');
+	expect(row?.web?.type).toBe('void');
 });
 
 it('resolves inherited generic fields and alias choices', () => {

@@ -8,9 +8,14 @@ dependencies. The checkout locations come from `src/paths.ts`. Set
 
 The command writes [the comparison](out/comparison.md) and fails for missing
 inputs, an empty subject, an unexplained difference or a stale waiver.
-It reads the web source and the native source and JVM dumps. A method name
-ends in its argument count. A plain name is a property. A type mismatch
-contributes one typed setting on each side.
+It reads the web source and the native source and JVM dumps. Shared methods
+appear once under `player`. Each side lists its supported argument counts
+or `property`. Different call forms, types and names each occupy one row.
+The dedicated subjects take precedence over repeated field declarations.
+
+Event rows check source paths to dispatch, including forwarding helpers.
+“Declared but never sent” means the scan found no send site for that side.
+Dynamic calls can escape the scan. Playback still needs a runtime check.
 
 Defaults come from declarations, constants, option reads and documented
 literal defaults. `unset` means the reader found no concrete value. A slash

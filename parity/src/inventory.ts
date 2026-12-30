@@ -1,9 +1,9 @@
 import { Project, SyntaxKind } from 'ts-morph';
 
+import { dispatched, event, nativeDispatch, variants, webDispatch } from './dispatch';
 import { constants } from './fields';
 import { nativeScreens, textFields, webButtons } from './screens';
 import { webPluginMethods } from './forms';
-import type { Entry } from './handshake';
 
 function unquote(value: string) {
 	return value.replace(/^['"\x60]|['"\x60]$/g, '');
@@ -23,7 +23,7 @@ function webIdentifiers(source: string) {
 	return entries;
 }
 
-export function webNames(source: string, english: boolean) {
+export function webNames(source: string, english: boolean, sent = webDispatch(source)) {
 	const entries = webIdentifiers(source);
 
 	if (!english && !entries.length)
@@ -35,6 +35,10 @@ export function webNames(source: string, english: boolean) {
 
 	if (english) {
 		for (const property of file.getDescendantsOfKind(SyntaxKind.PropertyAssignment)) {
+			const table = property.getFirstAncestorByKind(SyntaxKind.VariableDeclaration);
+
+			if (table?.getName() === 'defaultTranslations') continue;
+
 			entries.push({ subject: 'texts', name: unquote(property.getName()) });
 		}
 	}
@@ -48,9 +52,12 @@ export function webNames(source: string, english: boolean) {
 		if (!declaration.getName().endsWith('Events')) continue;
 
 		for (const key of declaration.getProperties()) {
-			const name = 'plugin:' + plugin + ':' + unquote(key.getName());
+			const local = unquote(key.getName());
+			const name = 'plugin:' + plugin + ':' + local;
 
-			entries.push({ subject: 'events', name });
+			const active = sent.has(local) || sent.has(name);
+
+			entries.push(event(name, active));
 		}
 	}
 
@@ -105,14 +112,8 @@ export function pluginIds(sources: Iterable<string>) {
 	return ids;
 }
 
-function events(source: string, ids: Map<string, string>) {
-	const entries: Entry[] = [];
-	const local = new Set<string>();
-	const values = constants(source);
-	const declaration = source.matchAll(manifest).next().value;
-	const emitted = Array.from(source.matchAll(/\bemit\(\s*(\w+),/g), (match) =>
-		match[1]);
-	const owner = declaration && unquote(values.get(declaration[1]) ?? declaration[1]);
+function scopedEvents(source: string, ids: Map<string, string>, sent: Set<string>) {
+	const local = new Map<string, ReturnType<typeof event>>();
 	const scoped = /pluginEventKey\(\s*(\w+)\.Manifest,\s*"([^"]+)"/g;
 
 	for (const match of source.matchAll(scoped)) {
@@ -121,30 +122,51 @@ function events(source: string, ids: Map<string, string>) {
 		if (!plugin)
 			throw new Error('Missing plugin manifest ' + match[1]);
 
-		local.add(match[2]);
-		entries.push({ subject: 'events', name: 'plugin:' + plugin + ':' + match[2] });
+		const active = dispatched(source.slice(0, match.index), sent);
+		const name = 'plugin:' + plugin + ':' + match[2];
+
+		local.set(match[2], event(name, active));
 	}
+
+	return local;
+}
+
+function events(source: string, ids: Map<string, string>, sent: Set<string>) {
+	const entries = variants(source, sent);
+	const local = scopedEvents(source, ids, sent);
+	const values = constants(source);
+	const declaration = source.matchAll(manifest).next().value;
+	const owner = declaration && unquote(values.get(declaration[1]) ?? declaration[1]);
 
 	for (const match of source.matchAll(/\bEventKey(?:<[^()]*>)?\(\s*("[^"]+"|\w+)\s*\)/g)) {
 		const literal = values.get(match[1]) ?? match[1];
 		const name = unquote(literal);
 
-		if (!literal.startsWith('"') || literal.includes('$') || local.has(name)) continue;
+		if (!literal.startsWith('"') || literal.includes('$')) continue;
 
 		const before = source.slice(0, match.index);
-		const key = /\bval (\w+):\s*EventKey<[^=]+>\s*=\s*$/.exec(before)?.[1];
-		const scopedName = owner && emitted.includes(key ?? '') && !name.startsWith('plugin:')
+		const emitted = dispatched(before, sent);
+		const scopedName = owner && emitted && !name.startsWith('plugin:')
 			? 'plugin:' + owner + ':' + name
 			: name;
 
-		entries.push({ subject: 'events', name: scopedName });
+		const scopedEvent = local.get(name);
+		const scopedSend = scopedEvent !== undefined && !('unsent' in scopedEvent);
+		const active = emitted || sent.has(name) || scopedSend;
+
+		entries.push(event(scopedEvent?.name ?? scopedName, active));
+		local.delete(name);
 	}
 
-	return entries;
+	return entries.concat([...local.values()]);
 }
 
-export function nativeNames(source: string, ids = pluginIds([source])) {
-	const entries = events(source, ids);
+export function nativeNames(
+	source: string,
+	ids = pluginIds([source]),
+	sent = nativeDispatch(source),
+) {
+	const entries = events(source, ids, sent);
 	const values = constants(source);
 
 	for (const match of source.matchAll(manifest)) {

@@ -97,12 +97,22 @@ export function textFields(source: string) {
 
 	for (const block of source.matchAll(/public data class (\w+Strings)\(/g)) {
 		const start = block.index + block[0].length;
+		const menu = /(\w+) = menuString\(locale, "([^"]+)"\)/g;
+		const keys = new Map<string, string>();
+
+		for (const match of source.matchAll(menu)) {
+			keys.set(match[1], 'plugin.desktop-ui.menu.' + match[2]);
+		}
 
 		for (const part of parameters(source, start)) {
 			const key = /\bval (\w+):\s*String\b/.exec(part);
 
 			if (key) {
-				entries.push({ subject: 'texts', name: block[1] + '.' + key[1] });
+				entries.push({
+					subject: 'texts',
+					name: block[1] + '.' + key[1],
+					alias: keys.get(key[1]),
+				});
 			}
 		}
 	}

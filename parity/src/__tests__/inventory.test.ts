@@ -113,7 +113,11 @@ it('uses the manifest from the plugin class for a separate event file', () => {
 		public val Scoped: EventKey<Frame> = pluginEventKey(CanvasPlugin.Manifest, "frame")
 	`, new Map([['CanvasPlugin', 'canvas']]));
 
-	expect(entries).toEqual([{ subject: 'events', name: 'plugin:canvas:frame' }]);
+	expect(entries).toEqual([{
+		subject: 'events',
+		name: 'plugin:canvas:frame',
+		unsent: true,
+	}]);
 });
 
 it('finds replaceable content on the public screen', () => {
@@ -146,8 +150,8 @@ const native = nativeNames(`
 it.each([
 	'web plugins canvas',
 	'native plugins surface',
-	'web events plugin:canvas:frame',
-	'native events draw',
+	'declared but never sent events plugin:canvas:frame',
+	'declared but never sent events draw',
 	'web texts plugin.canvas.draw',
 	'native texts plugin.canvas.clear',
 ])('reports %s from the public declarations', (difference) => {

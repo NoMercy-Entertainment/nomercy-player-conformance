@@ -1,12 +1,16 @@
 import { AUDIO_FOCUS } from '@contract/settings';
 
-import { type audit, type Entry, type Row, subjects, type Verdict } from './handshake';
+import { type audit, type Entry, type Row, subjects, type Verdict, verdicts } from './handshake';
 
 const advice = {
 	same: '',
 	web: 'Build on native',
 	native: 'Build on web',
 	default: 'Build on native to match the web default',
+	'other type': 'Match types',
+	'called another way': 'Match call forms',
+	'other name': 'Match names',
+	'declared but never sent': 'Check event dispatch',
 };
 
 function cell(text: string) {
@@ -16,6 +20,9 @@ function cell(text: string) {
 function describe(entry?: Entry) {
 	if (!entry)
 		return '—';
+
+	if (entry.unsent)
+		return 'declared but never sent';
 
 	const details = [entry.type, entry.value].filter(Boolean);
 
@@ -48,7 +55,9 @@ function line(row: Row) {
 		cell(row.name),
 		row.verdict,
 		describe(row.web),
-		describe(row.native),
+		row.verdict === 'other name'
+			? cell(row.native?.name ?? '') + ' ' + describe(row.native)
+			: describe(row.native),
 		cell(recommendation(row)),
 	];
 
@@ -57,20 +66,21 @@ function line(row: Row) {
 
 export function formatReport(result: ReturnType<typeof audit>) {
 	const summary = [
-		'| Subject | Same | Only web | Only native | Other default |',
-		'|---|---:|---:|---:|---:|',
+		'| Subject | Same | Only web | Only native | Other default | Called another way | ' +
+		'Other type | Other name | Declared but never sent |',
+		'|---|' + '---:|'.repeat(verdicts.length),
 	];
 	const report: string[] = [];
 
 	for (const subject of subjects) {
 		const rows = result.rows.filter((row) => row.subject === subject);
 		const count = (kind: Verdict) => rows.filter((row) => row.verdict === kind).length;
-		const counts = [count('same'), count('web'), count('native'), count('default')];
+		const counts = verdicts.map(count);
 
 		summary.push('| ' + subject + ' | ' + counts.join(' | ') + ' |');
 
 		report.push('', '## ' + subject, '',
-			'| Name | Side | Web | Native | Advice or platform reason |', '|---|---|---|---|---|');
+			'| Name | Kind | Web | Native | Advice or platform reason |', '|---|---|---|---|---|');
 
 		for (const row of rows) {
 			report.push(line(row));
@@ -85,7 +95,6 @@ export function formatReport(result: ReturnType<typeof audit>) {
 
 	const waived = result.rows.filter((row) => row.reason).length;
 	const open = result.failures.length - stale.length;
-
 	const counts = open + ' open differences, ' + waived + ' waived, ';
 
 	summary.push('', counts + stale.length + ' stale waivers.');

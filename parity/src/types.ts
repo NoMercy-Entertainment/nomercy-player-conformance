@@ -152,7 +152,7 @@ function compareEvent(
 
 export function typeEntries(sources: TypeSources) {
 	const web = webTypes(sources.web);
-	const native = nativeTypes(sources.native);
+	const native = nativeTypes(sources.native, web.shapes);
 	const result: Entries = { web: [], native: [] };
 
 	typeNames(result.web, web.names);

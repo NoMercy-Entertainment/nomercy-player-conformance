@@ -37,7 +37,7 @@ function settingType(raw: string) {
 	return primitives.get(type) ?? type;
 }
 
-function field(owner: string, name: string, type: string, value?: string) {
+export function field(owner: string, name: string, type: string, value?: string) {
 	if (owner.endsWith('Slots'))
 		return { subject: 'slots', name } as const satisfies Entry;
 
@@ -269,9 +269,54 @@ export function parameterList(source: string, start: number) {
 	throw new Error('Unclosed declaration near ' + source.slice(start, start + 60));
 }
 
+export const quoted = /"""[\s\S]*?"""|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g;
+
+export function bodyOf(source: string) {
+	const tokens = new RegExp(quoted.source + '|[{}]', 'g');
+	let depth = 1;
+	let start = 1;
+	let body = '';
+
+	tokens.lastIndex = start;
+
+	for (const match of source.matchAll(tokens)) {
+		if (match[0] === '{') {
+			if (depth === 1) {
+				body += source.slice(start, match.index);
+			}
+
+			depth++;
+		} else if (match[0] === '}') {
+			depth--;
+
+			if (!depth)
+				return body + source.slice(start, match.index);
+
+			start = match.index + 1;
+		}
+	}
+
+	throw new Error('Unclosed class near ' + source.slice(0, 60));
+}
+
+export function bodyFields(body: string) {
+	const nested = /\bclass\s+\w+(?:<[^>]+>)?\s*(?:\w+\s+constructor\s*)?\(/g;
+	let start = 0;
+	let properties = '';
+
+	for (const match of body.matchAll(nested)) {
+		properties += body.slice(start, match.index);
+		start = parameterList(body, match.index + match[0].length).end;
+	}
+
+	const flat = properties + body.slice(start);
+
+	return flat.replace(/(@(?:\w+:)?Deprecated\([\s\S]*?\))\s+(?=\w)/g, '$1 ').split(/[\n;]/);
+}
+
 export function nativeFields(source: string, values = constants(source), options?: Set<string>) {
 	const entries: Entry[] = [];
-	const pattern = /\bclass\s+(\w+)(?:<[^>]+>)?\s*(?:(?:public|internal)\s+constructor\s*)?\(/g;
+	const pattern = /\bclass\s+(\w+)(?:<[^>]+>)?\s*(?:(?:public|internal)\s+constructor\s*)?([({])/g;
 	const plugin = /\bpackage [\w.]+\.plugins\.|\bPluginManifest\b/.test(source);
 
 	for (const match of source.matchAll(pattern)) {
@@ -283,22 +328,26 @@ export function nativeFields(source: string, values = constants(source), options
 
 		if (options && option && !plugin && !options.has(owner)) continue;
 
-		const parts = parameters(source, match.index + match[0].length);
+		const start = match.index + match[0].length;
+		const { parts, end } = match[2] === '('
+			? parameterList(source, start)
+			: { parts: new Array<string>(), end: start - 1 };
+		const rest = source.slice(end).trimStart();
+
+		if (rest.startsWith('{')) {
+			const body = bodyOf(rest);
+
+			parts.push(...bodyFields(body));
+		}
 
 		for (const part of parts) {
-			const member = /\bva[lr]\s+(\w+)\s*:\s*(.+?)(?:\s+=\s+(.+))?$/s.exec(part);
+			const member = /\bva[lr]\s+(\w+)\s*:\s*(.+?)(?:\s+=\s+(.+))?$/s.exec(part.trim());
 
 			if (!member || hiddenField(part)) continue;
 
 			const value = normalize(member[3], values);
 
 			entries.push(field(owner, member[1], member[2], value));
-		}
-	}
-
-	for (const block of source.matchAll(/class RecoveryLimits\s*\{([^}]+)}/g)) {
-		for (const member of block[1].matchAll(/var (\w+): (\w+) = (\d+)/g)) {
-			entries.push(field('RecoveryLimits', member[1], member[2], member[3]));
 		}
 	}
 

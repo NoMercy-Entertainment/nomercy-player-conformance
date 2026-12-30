@@ -42,7 +42,10 @@ function indexedChoices(shape: Shape, node: TypeNode) {
 	}
 }
 
-function alias(shape: Shape, node: TypeNode) {
+function alias(shape: Shape, node: TypeNode): void {
+	if (Node.isParenthesizedTypeNode(node))
+		return alias(shape, node.getTypeNode());
+
 	if (Node.isIndexedAccessTypeNode(node))
 		return indexedChoices(shape, node);
 

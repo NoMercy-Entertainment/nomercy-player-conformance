@@ -1,5 +1,5 @@
-import { constants, hiddenField, parameterList } from './fields';
-import { type Shape, shapeOf } from './type-shape';
+import { bodyFields, bodyOf, constants, hiddenField, parameterList, quoted } from './fields';
+import { type Fields, type Shape, shapeOf, type Shapes } from './type-shape';
 
 const modifiers = '(?:(?:data|open|sealed|abstract|value|actual|expect|fun|final|inner)\\s+)*';
 const kinds = '(enum class|class|interface|typealias|object)';
@@ -8,52 +8,16 @@ const declaration = new RegExp(
 	'g',
 );
 const property = /\bva[lr]\s+(\w+)\s*:\s*([^=\n;{}]+?)(?=\s+get\(|\s*[=\n;{}]|$)/;
-const quoted = /"""[\s\S]*?"""|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g;
-
-function bodyOf(source: string) {
-	const tokens = new RegExp(quoted.source + '|[{}]', 'g');
-	let depth = 1;
-	let start = 1;
-	let body = '';
-
-	tokens.lastIndex = start;
-
-	for (const match of source.matchAll(tokens)) {
-		if (match[0] === '{') {
-			if (depth === 1) {
-				body += source.slice(start, match.index);
-			}
-
-			depth++;
-		} else if (match[0] === '}') {
-			depth--;
-
-			if (!depth)
-				return body + source.slice(start, match.index);
-
-			start = match.index + 1;
-		}
-	}
-
-	throw new Error('Unclosed class near ' + source.slice(0, 60));
-}
-
-function bodyFields(body: string) {
-	const nested = /\bclass\s+\w+(?:<[^>]+>)?\s*(?:\w+\s+constructor\s*)?\(/g;
-	let start = 0;
-	let properties = '';
-
-	for (const match of body.matchAll(nested)) {
-		properties += body.slice(start, match.index);
-		start = parameterList(body, match.index + match[0].length).end;
-	}
-
-	const flat = properties + body.slice(start);
-
-	return flat.replace(/(@(?:\w+:)?Deprecated\([\s\S]*?\))\s+(?=\w)/g, '$1 ').split(/[\n;]/);
-}
 
 function addField(shape: Shape, part: string) {
+	const constant = /\bpublic const val \w+(?:: String)?\s*=\s*"([^"]+)"/.exec(part);
+
+	if (constant) {
+		shape.choices.add(constant[1]);
+
+		return;
+	}
+
 	const match = property.exec(part);
 
 	if (!match) return;
@@ -81,7 +45,27 @@ function choices(shape: Shape, body: string, parts: string[]) {
 	}
 }
 
-function classBody(shape: Shape, tail: string, enumeration: boolean) {
+function callbacks(shape: Shape, body: string, web: Fields) {
+	const signature = /\bpublic (suspend )?fun (\w+)\(/g;
+
+	for (const match of body.matchAll(signature)) {
+		const name = match[2];
+
+		if (!web.get(name)?.includes('=>') || shape.fields.has(name)) continue;
+
+		const { parts, end } = parameterList(body, match.index + match[0].length);
+		const tail = body.slice(end);
+		const returns = /^\s*:\s*([^=\n;]+)/.exec(tail)?.[1].trim() ?? 'Unit';
+		const type = match[1]
+			? 'suspend '
+			: '';
+		const args = parts.filter(Boolean).map((part) => part.replace(/^\w+:\s*/, ''));
+
+		shape.fields.set(name, type + '(' + args.join(',') + ') -> ' + returns);
+	}
+}
+
+function classBody(shape: Shape, tail: string, enumeration: boolean, web?: Fields) {
 	const constructor = /^\s*(?:(?:(?:public|internal|private|protected)\s+)?constructor\s*)?\(/;
 	const start = constructor.exec(tail)?.[0].length;
 	const { parts, end } = start
@@ -98,13 +82,21 @@ function classBody(shape: Shape, tail: string, enumeration: boolean) {
 		return choices(shape, body, parts);
 
 	if (bases) {
-		const parents = bases[1].replace(/\([^()]*\)/g, '').split(/,\s*(?![^<]*>)/);
+		const parents = bases[1].replace(/\((?:[^()]|\([^()]*\))*\)/g, '').split(/,\s*(?![^<]*>)/);
+
+		if (/^Exception\(/.test(bases[1])) {
+			shape.fields.set('cause', 'Throwable?');
+		}
 
 		shape.bases.push(...parents.map((parent) => parent.trim()));
 	}
 
 	for (const part of parts.concat(bodyFields(body))) {
 		addField(shape, part);
+	}
+
+	if (web) {
+		callbacks(shape, body, web);
 	}
 }
 
@@ -128,7 +120,7 @@ function eventKeys(source: string, events: Map<string, string>) {
 	}
 }
 
-export function nativeTypes(files: string[]) {
+export function nativeTypes(files: string[], web?: Shapes) {
 	const shapes = new Map<string, Shape>();
 	const events = new Map<string, string>();
 
@@ -154,7 +146,7 @@ export function nativeTypes(files: string[]) {
 				continue;
 			}
 
-			classBody(shape, tail, match[1] === 'enum class');
+			classBody(shape, tail, match[1] === 'enum class', web?.get(match[2])?.fields);
 		}
 	}
 

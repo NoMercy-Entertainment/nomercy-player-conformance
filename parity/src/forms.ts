@@ -1,7 +1,8 @@
-import { basename } from 'node:path';
+import { basename, join } from 'node:path';
 
 import { extractMethods } from '@kit/extract-methods';
-import type { MethodDeclaration, SourceFile } from 'ts-morph';
+import { PACKAGES } from '@kit/paths';
+import type { ClassDeclaration, MethodDeclaration, Project, SourceFile } from 'ts-morph';
 
 import { parameters } from './fields';
 import type { Entry } from './handshake';
@@ -17,10 +18,39 @@ function forms(owner: string, method: string, counts: number[]): Entry[] {
 	return counts.map((count) => ({ subject: 'methods', name: name + '(' + count + ')' }));
 }
 
-export function webMethods() {
+export function webMethods(project: Project) {
 	const methods = extractMethods();
+	const entries: Entry[] = [];
 
-	return methods.flatMap((method) => forms(method.player, method.name, method.arities));
+	for (const player of ['video', 'music'] as const) {
+		const path = join(PACKAGES[player], 'src', 'index.ts');
+		const file = project.getSourceFileOrThrow(path);
+		const declaration = file.getClassOrThrow(basename(PLAYER_CLASS[player]));
+		const base = declaration.getBaseClassOrThrow();
+
+		const hidden = declaredNames(declaration);
+		const members = declaration.getInstanceMembers();
+		const privateNames = members.filter((member) => member.getScope() !== 'public');
+		const excluded = new Set(privateNames.map((member) => member.getName()));
+
+		entries.push(...classMethods(player, base, hidden));
+
+		for (const getter of declaration.getGetAccessors()) {
+			if (getter.isStatic() || excluded.has(getter.getName())) continue;
+
+			const name = getter.getName();
+
+			entries.push(...forms(player, name, []));
+		}
+
+		for (const method of methods) {
+			if (method.player !== player || excluded.has(method.name)) continue;
+
+			entries.push(...forms(player, method.name, method.arities));
+		}
+	}
+
+	return entries;
 }
 
 function pluginForms(owner: string, method: MethodDeclaration) {
@@ -35,6 +65,41 @@ function pluginForms(owner: string, method: MethodDeclaration) {
 	return forms(owner, method.getName(), counts);
 }
 
+function declaredNames(declaration: ClassDeclaration) {
+	return new Set(declaration.getInstanceMembers().map((member) => member.getName()));
+}
+
+function classMethods(owner: string, declaration: ClassDeclaration, hidden = new Set<string>()) {
+	const entries: Entry[] = [];
+
+	for (const method of declaration.getInstanceMethods()) {
+		if (method.getScope() !== 'public' || method.getName().startsWith('_')) continue;
+
+		if (hidden.has(method.getName())) continue;
+
+		const overloads = method.getOverloads();
+		const calls = overloads.length
+			? overloads
+			: [method];
+
+		entries.push(...calls.flatMap((call) => pluginForms(owner, call)));
+	}
+
+	const base = declaration.getBaseClass();
+
+	if (base && !base.getStaticProperty('id')) {
+		const shadowed = declaredNames(declaration);
+
+		for (const name of hidden) {
+			shadowed.add(name);
+		}
+
+		entries.push(...classMethods(owner, base, shadowed));
+	}
+
+	return entries;
+}
+
 export function webPluginMethods(file: SourceFile) {
 	const entries: Entry[] = [];
 
@@ -45,19 +110,21 @@ export function webPluginMethods(file: SourceFile) {
 
 		if (!declaration.getStaticProperty('id')) continue;
 
-		for (const method of declaration.getInstanceMethods()) {
-			if (method.getScope() !== 'public' || method.getName().startsWith('_')) continue;
-
-			const overloads = method.getOverloads();
-			const calls = overloads.length
-				? overloads
-				: [method];
-
-			entries.push(...calls.flatMap((call) => pluginForms(owner, call)));
-		}
+		entries.push(...classMethods(owner, declaration));
 	}
 
 	return entries;
+}
+
+function defaultCounts(parts: string[]) {
+	const counts = [parts.length];
+
+	while (parts.at(-1)?.includes('=')) {
+		parts.pop();
+		counts.push(parts.length);
+	}
+
+	return counts;
 }
 
 export function arities(member: NativeMember, source: string) {
@@ -76,9 +143,8 @@ export function arities(member: NativeMember, source: string) {
 
 		if (parts.length !== member.arity) continue;
 
-		while (parts.at(-1)?.includes('=')) {
-			parts.pop();
-			counts.add(parts.length);
+		for (const count of defaultCounts(parts)) {
+			counts.add(count);
 		}
 	}
 
@@ -121,6 +187,22 @@ function nativePluginMethods(members: NativeMember[], files: Map<string, string>
 		const counts = arities(member, source);
 
 		entries.push(...forms(name, member.name, counts));
+	}
+
+	return entries;
+}
+
+export function extensions(source: string) {
+	const entries: Entry[] = [];
+	const pattern = /\bpublic (?:suspend )?fun ComposedPlayer\.(\w+)\(/g;
+
+	for (const match of source.matchAll(pattern)) {
+		const args = parameters(source, match.index + match[0].length).filter(Boolean);
+		const counts = defaultCounts(args);
+
+		for (const player of Object.keys(PLAYER_CLASS)) {
+			entries.push(...forms(player, match[1], counts));
+		}
 	}
 
 	return entries;

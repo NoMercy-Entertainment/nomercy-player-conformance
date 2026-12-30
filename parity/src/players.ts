@@ -8,8 +8,9 @@ import { extractTypes } from '@kit/extract-types';
 import { PACKAGES } from '@kit/paths';
 import { Project } from 'ts-morph';
 
+import { event, nativeDispatch, webDispatch } from './dispatch';
 import { clean, constants, nativeFields, webDefaults, webFields } from './fields';
-import { nativeMethods, webMethods, webPluginMethods } from './forms';
+import { extensions, nativeMethods, webMethods, webPluginMethods } from './forms';
 import type { Entry } from './handshake';
 import { nativeNames, pluginIds, webNames } from './inventory';
 import { kotlinSourceFiles } from './native-strings';
@@ -64,12 +65,17 @@ function webSources() {
 	return groups;
 }
 
-function webGroup(paths: string[], project: Project, plugin: boolean) {
+function webGroup(paths: string[], project: Project, plugin: boolean, inherited: Set<string>) {
 	const entries: Entry[] = [];
 	const files = paths.map((path) => ({ path, text: source(path) }));
 	const relevant = files.filter((file) => /\?\?|[Oo]pts|[Dd]efault|const /.test(file.text));
 	const all = relevant.map((file) => file.text).join('\n');
 	const defaults = webDefaults(all);
+	const sent = webDispatch(files.map((file) => file.text).join('\n'));
+
+	for (const name of inherited) {
+		sent.add(name);
+	}
 
 	for (const { path, text } of files) {
 		const english = basename(path) === 'en.ts';
@@ -77,7 +83,7 @@ function webGroup(paths: string[], project: Project, plugin: boolean) {
 		const declarations = plugin && /static |createButton\(/.test(text);
 
 		if (english || declarations) {
-			entries.push(...webNames(text, english));
+			entries.push(...webNames(text, english, sent));
 		}
 
 		if (!plugin && /\bexport class Plugin</.test(text)) {
@@ -113,12 +119,24 @@ function verifyWeb(entries: Entry[]) {
 	}
 }
 
-export function readWeb(project = new Project()) {
+function webProject() {
+	return new Project({
+		compilerOptions: {
+			paths: {
+				'@nomercy-entertainment/nomercy-player-core': [join(PACKAGES.core, 'src/index.ts')],
+			},
+		},
+	});
+}
+
+export function readWeb(project = webProject()) {
 	const entries: Entry[] = [];
+	const base = join(PACKAGES.core, 'src/core/plugin/base.ts');
+	const inherited = webDispatch(source(base));
 
 	for (const [name, paths] of webSources()) {
 		project.addSourceFilesAtPaths(paths);
-		entries.push(...webGroup(paths, project, name !== ''));
+		entries.push(...webGroup(paths, project, name !== '', inherited));
 	}
 
 	verifyWeb(entries);
@@ -127,11 +145,16 @@ export function readWeb(project = new Project()) {
 		entries.push(...errors(root, '.ts'));
 	}
 
-	for (const event of extractEvents()) {
-		entries.push({ subject: 'events', name: event.name });
+	const texts = project.getSourceFiles().map((file) => clean(file.getFullText()));
+	const sent = webDispatch(texts.join('\n'));
+
+	for (const { name } of extractEvents()) {
+		const active = sent.has(name);
+
+		entries.push(event(name, active));
 	}
 
-	return entries.concat(webMethods());
+	return entries.concat(webMethods(project));
 }
 
 function nativeSources() {
@@ -158,6 +181,7 @@ export function readNative(sources = nativeSources()) {
 	const all = [...files.values()].join('\n');
 	const values = constants(all);
 	const ids = pluginIds(files.values());
+	const sent = nativeDispatch([...sources.values()].join('\n'));
 	const classes = new Map<string, string>();
 	const declarations = all.matchAll(/override val options:\s*(\w+)(?:<[^>]+>)?/g);
 	const names = Array.from(declarations, (match) =>
@@ -167,14 +191,14 @@ export function readNative(sources = nativeSources()) {
 	for (const text of files.values()) {
 		const namespace = /^package ([\w.]+)/m.exec(text)?.[1]?.replaceAll('.', '/');
 
-		for (const match of text.matchAll(/\bclass (\w+)\b/g)) {
+		for (const match of text.matchAll(/\b(?:class|interface) (\w+)\b/g)) {
 			classes.set(namespace + '/' + match[1], text);
 		}
 
-		entries.push(...nativeFields(text, values, options), ...nativeNames(text, ids));
+		entries.push(...nativeFields(text, values, options), ...nativeNames(text, ids, sent));
 	}
 
-	return entries.concat(nativeMethods(classes));
+	return entries.concat(nativeMethods(classes), extensions(all));
 }
 
 export function readPlayers() {
@@ -183,7 +207,7 @@ export function readPlayers() {
 	if (!hasEvents(contract))
 		throw new Error('Invalid contract events in ' + CONTRACT);
 
-	const project = new Project();
+	const project = webProject();
 	const sources = nativeSources();
 	const web = readWeb(project);
 	const native = readNative(sources);

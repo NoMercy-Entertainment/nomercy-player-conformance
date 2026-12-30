@@ -73,7 +73,7 @@ it('keeps a waiver tied to one side and one default', () => {
 });
 
 it('rejects a statement with no platform reason', () => {
-	const key = 'web methods video.volume(0)';
+	const key = 'web methods video.volume';
 	const waiver = { [key]: 'We chose to leave this out.' };
 
 	expect(audit([reader], [], waiver).failures).toContain(key);
@@ -82,7 +82,7 @@ it('rejects a statement with no platform reason', () => {
 it.each(['later', 'not implemented', 'not yet built', 'pending', 'planned'])(
 	'rejects a schedule as a platform reason (%s)',
 	(reason) => {
-		const key = 'web methods video.volume(0)';
+		const key = 'web methods video.volume';
 
 		expect(audit([reader], [], { [key]: reason }).failures).toContain(key);
 	},
@@ -91,11 +91,15 @@ it.each(['later', 'not implemented', 'not yet built', 'pending', 'planned'])(
 it('rejects a missing writer even when the reader exists', () => {
 	const writer = { ...reader, name: 'video.volume(1)' };
 
-	expect(audit([reader, writer], [reader], {}).failures).toEqual(['web methods video.volume(1)']);
+	const result = audit([reader, writer], [reader], {});
+
+	expect(result.failures).toEqual(['called another way methods video.volume']);
+	expect(result.rows[0].web?.value).toBe('(0), (1)');
+	expect(result.rows[0].native?.value).toBe('(0)');
 });
 
 it('rejects stale exemptions and unfinished work', () => {
-	const key = 'web methods video.volume(0)';
+	const key = 'web methods video.volume';
 	const waiver = { [key]: 'Browser DOM nodes have no native handle.' };
 
 	expect(audit([reader], [], waiver).failures).toEqual([]);
