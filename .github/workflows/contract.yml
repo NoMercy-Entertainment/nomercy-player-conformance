@@ -67,8 +67,12 @@ jobs:
         working-directory: testing/nomercy-player-conformance
         run: yarn run check:release
 
-  # The parity grader reads the contract above and the KMP trio's ABI dumps.
-  # Its unit tests use fixtures, so the repo alone is enough here.
+      - name: Compare both player checkouts
+        if: ${{ !cancelled() }}
+        working-directory: testing/nomercy-player-conformance
+        run: yarn parity
+
+  # The fixture job uses the root install for the shared source readers.
   parity:
     runs-on: ${{ (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) && fromJSON('["self-hosted","Linux","X64","beast-unit"]') || 'ubuntu-latest' }}
     timeout-minutes: 7200
@@ -85,16 +89,16 @@ jobs:
         run: corepack enable
 
       - name: Install
-        working-directory: testing/nomercy-player-conformance/parity
+        working-directory: testing/nomercy-player-conformance
         run: yarn install --immutable
 
       - name: Typecheck
-        working-directory: testing/nomercy-player-conformance/parity
-        run: yarn tsc --noEmit
+        working-directory: testing/nomercy-player-conformance
+        run: yarn tsc --noEmit -p parity
 
       - name: Test
-        working-directory: testing/nomercy-player-conformance/parity
-        run: yarn test
+        working-directory: testing/nomercy-player-conformance
+        run: yarn vitest run --root parity src/__tests__
 
   # The scenario harness drives the real trio, so the trio has to be here and
   # built. The relative paths mirror the monorepo, which is what the link: deps

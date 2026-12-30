@@ -1,5 +1,35 @@
 # player-parity
 
+## Compare the two checkouts
+
+Run `yarn parity` at the conformance repository root after installing its
+dependencies. The checkout locations come from `src/paths.ts`. Set
+`NM_PLAYER_WEB` and `NM_PLAYER_KMP` to read different worktrees.
+
+The command writes [the comparison](out/comparison.md) and fails for missing
+inputs, an empty subject, an unexplained difference or a stale waiver.
+It reads the web source and the native source and JVM dumps. A method name
+ends in its argument count. A plain name is a property. A type mismatch
+contributes one typed setting on each side.
+
+Defaults come from declarations, constants, option reads and documented
+literal defaults. `unset` means the reader found no concrete value. A slash
+between defaults means multiple declarations supplied different values.
+Expressions are compared as source. This checks declarations, not playback.
+
+The button table includes visibility settings and named controls.
+The text table includes English dictionary keys and public string fields.
+The slot table covers replaceable content parameters and slot declarations.
+
+Each key in `waivers.json` contains the side, subject and exact name in the
+report. A different default also uses the word `default` after the side.
+The value must explain a platform constraint. For example, a browser page
+cannot request system audio focus. Review the reason before accepting it.
+The gate checks wording and scope. It cannot verify the explanation.
+Waived rows remain in the counts. Advice marked for review still fails.
+
+## Baseline reports
+
 Grades the native player trio against the web trio, method by method and group
 by group, so "how far along is the port" is a number somebody can check rather
 than a feeling.

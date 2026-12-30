@@ -1,0 +1,177 @@
+import { globSync, readFileSync, statSync } from 'node:fs';
+import { basename, join } from 'node:path';
+
+import { RECOVERY_LIMITS, SEEK_STEP } from '@contract/settings';
+import { codeLiterals } from '@kit/extract-errors';
+import { extractEvents } from '@kit/extract-events';
+import { extractTypes } from '@kit/extract-types';
+import { PACKAGES } from '@kit/paths';
+import { Project } from 'ts-morph';
+
+import { clean, constants, nativeFields, webDefaults, webFields } from './fields';
+import { nativeMethods, webMethods, webPluginMethods } from './forms';
+import type { Entry } from './handshake';
+import { nativeNames, pluginIds, webNames } from './inventory';
+import { kotlinSourceFiles } from './native-strings';
+import { NATIVE } from './paths';
+
+export function required(folder: string) {
+	if (!statSync(folder, { throwIfNoEntry: false })?.isDirectory())
+		throw new Error('Missing source folder ' + folder);
+
+	return folder;
+}
+
+function source(path: string) {
+	return clean(readFileSync(path, 'utf8'));
+}
+
+export function playerCodes(root: string, extension: '.ts' | '.kt') {
+	const helpers = /(^|\/)(testing|templates|examples)\//;
+
+	return codeLiterals(root, extension, (path) =>
+		!helpers.test(path));
+}
+
+function errors(root: string, extension: '.ts' | '.kt'): Entry[] {
+	const codes = playerCodes(root, extension);
+
+	return Array.from(codes, (name) => ({ subject: 'errors', name }));
+}
+
+function webSources() {
+	const groups = new Map<string, string[]>();
+
+	for (const root of Object.values(PACKAGES)) {
+		const cwd = required(join(root, 'src'));
+
+		required(join(cwd, 'plugins'));
+
+		for (const file of globSync('**/*.ts', { cwd })) {
+			const path = file.replaceAll('\\', '/');
+
+			if (/(__tests__|\.test\.|^testing\/|^test-support\/)/.test(path)) continue;
+
+			const group = /^plugins\/([^/]+)/.exec(path)?.[1] ?? '';
+			const paths = groups.get(group) ?? [];
+
+			paths.push(join(cwd, file));
+			groups.set(group, paths);
+		}
+	}
+
+	return groups;
+}
+
+function webGroup(paths: string[], project: Project, plugin: boolean) {
+	const entries: Entry[] = [];
+	const files = paths.map((path) => ({ path, text: source(path) }));
+	const relevant = files.filter((file) => /\?\?|[Oo]pts|[Dd]efault|const /.test(file.text));
+	const all = relevant.map((file) => file.text).join('\n');
+	const defaults = webDefaults(all);
+
+	for (const { path, text } of files) {
+		const english = basename(path) === 'en.ts';
+
+		const declarations = plugin && /static |createButton\(/.test(text);
+
+		if (english || declarations) {
+			entries.push(...webNames(text, english));
+		}
+
+		if (!plugin && /\bexport class Plugin</.test(text)) {
+			const base = project.addSourceFileAtPath(path);
+
+			entries.push(...webPluginMethods(base));
+		}
+
+		if (!/interface \w+(?:Settings|Options|Config|Slots|Limits)\b/.test(text)) continue;
+
+		const file = project.addSourceFileAtPath(path);
+
+		entries.push(...webFields(file, defaults));
+	}
+
+	return entries.filter((entry) => plugin || entry.subject !== 'options');
+}
+
+function verifyWeb(entries: Entry[]) {
+	const names = new Set(entries.map((entry) => entry.name));
+	const types = extractTypes();
+
+	if (!types.some((type) => type.name === 'BasePlayerConfig'))
+		throw new Error('Missing BasePlayerConfig');
+
+	for (const setting of [SEEK_STEP, ...RECOVERY_LIMITS]) {
+		const name = setting === SEEK_STEP
+			? setting.name
+			: 'recoveryLimits.' + setting.name;
+
+		if (!names.has(name))
+			throw new Error('Missing contract setting ' + name);
+	}
+}
+
+export function readWeb() {
+	const project = new Project();
+	const entries: Entry[] = [];
+
+	for (const [name, paths] of webSources()) {
+		entries.push(...webGroup(paths, project, name !== ''));
+	}
+
+	verifyWeb(entries);
+
+	for (const root of Object.values(PACKAGES)) {
+		entries.push(...errors(root, '.ts'));
+	}
+
+	for (const event of extractEvents()) {
+		entries.push({ subject: 'events', name: event.name });
+	}
+
+	return entries.concat(webMethods());
+}
+
+function nativeSources() {
+	const files = new Map<string, string>();
+
+	for (const path of kotlinSourceFiles()) {
+		if (!path.includes('commonMain') || path.includes('templates')) continue;
+
+		files.set(path, source(path));
+	}
+
+	return files;
+}
+
+export function readNative() {
+	const entries: Entry[] = [];
+
+	for (const repo of Object.values(NATIVE)) {
+		required(join(repo.root, 'src', 'commonMain'));
+		entries.push(...errors(repo.root, '.kt'));
+	}
+
+	const files = nativeSources();
+	const all = [...files.values()].join('\n');
+	const values = constants(all);
+	const ids = pluginIds(files.values());
+	const classes = new Map<string, string>();
+	const declarations = all.matchAll(/override val options:\s*(\w+)(?:<[^>]+>)?/g);
+	const names = Array.from(declarations, (match) =>
+		match[1]);
+	const options = new Set(names);
+
+	for (const text of files.values()) {
+		const namespace = /^package ([\w.]+)/m.exec(text)?.[1]?.replaceAll('.', '/');
+
+		for (const match of text.matchAll(/\bclass (\w+)\b/g)) {
+			classes.set(namespace + '/' + match[1], text);
+		}
+
+		entries.push(...nativeFields(text, values, options), ...nativeNames(text, ids));
+	}
+
+	return entries.concat(nativeMethods(classes));
+}

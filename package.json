@@ -5,6 +5,7 @@
   "version": "2.0.0",
   "packageManager": "yarn@4.18.1",
   "scripts": {
+    "parity": "vitest run --root parity src/live.test.ts",
     "generate": "tsx src/generate.ts",
     "generate:code": "tsx src/generate-code.ts",
     "check:code": "tsx src/generate-code.ts --check",
