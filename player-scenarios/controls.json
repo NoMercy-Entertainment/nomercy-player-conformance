@@ -415,6 +415,7 @@
         { "call": "play" },
         { "engine": "time", "seconds": 40 },
         { "call": "rewind", "value": 10 },
+        { "engine": "time", "seconds": 30 },
         { "call": "forward", "value": 10 }
       ],
       "then": {
