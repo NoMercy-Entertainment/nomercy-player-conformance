@@ -10,6 +10,13 @@ export const PLAY_PATH_LIFECYCLE: readonly EventEntry[] = [
   },
   {
     map: 'base',
+    id: 'playPending',
+    meaning: 'While true the opening title will play, so the available action is pause.',
+    web: 'boolean',
+    native: { key: 'PlayPending', type: 'Boolean' },
+  },
+  {
+    map: 'base',
     id: 'firstFrame',
     meaning: 'The first picture or sound of the item is out.',
     web: 'void',
@@ -91,7 +98,7 @@ Carries no payload — the signal itself is the notification.`,
   {
     map: 'base',
     id: 'beforeSeek',
-    meaning: 'A seek is about to happen; a listener may change the time or prevent it.',
+    meaning: 'The clamped destination in seconds. A listener may change the time or prevent the seek.',
     web: 'BeforeEvent<{ time: number; source?: ActionSource }>',
     native: { key: 'BeforeSeek', type: 'BeforeEvent<SeekPosition>' },
   },
