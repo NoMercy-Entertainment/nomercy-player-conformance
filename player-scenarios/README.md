@@ -38,7 +38,7 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | Field | Meaning |
 |---|---|
 | `players` | `video`, `music` or both. |
-| `needs` | Abilities from the contract that a run must have. A runner without them skips the scenario. `real_screen`: only a real engine runs it. |
+| `needs` | Skip the scenario unless the runner has every listed ability. With `scripted_engine` the runner controls failures and time. With `real_engine` the engine controls requests and retries. `real_screen` requires a display that draws the picture. |
 | `queue` | Names from `items.json`. Add an item there when none fits. Addresses are made up. |
 | `history` | The names of the old bugs this guards. |
 | `served` on a subtitle in `items.json` | How the server answers that file: `missing`, `never`, `late` (after 5 seconds) or `broken` (not a subtitle file). Without it, the file comes. |
@@ -48,7 +48,8 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | `steps.call` | A method of the public API, with `value` or `items`. |
 | `steps.refuse` | A listener says no to this `before` event. |
 | `steps.engine` | A fact from the engine. `fails` takes `what` and, for a server answer, `status`. No `status` means no answer at all. |
-| `steps.wait_seconds` | Time passes. |
+| `engine: itemFailed` | Wait for the title to fail. Count a failure already heard during this load. Keep listening through the last step. |
+| `steps.wait_seconds` | Watch events and requests for this many seconds. After `itemFailed`, start at the event itself. |
 | `then.events` | These come in this order. Others may come between them. |
 | `then.never` | These never come. |
 | `then.state` | How the player stands at the end. |
@@ -63,6 +64,8 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 | `then.error` | `code`, `reason` and `part` of the failure. A failed item is told with `itemFailed`, a fatal one also with `error`. |
 | `then.warning` | The same, for a problem that playback survives. |
 | `then.opened` | The items the engine was asked to open, in order. |
+| `then.requests.playlistAtLeast` | Minimum playlist requests the server received for this run of the affected title, including the first attempt and internal retries. Count up to `itemFailed` or the end of a successful run. |
+| `then.requests.afterItemFailed` | A value of `0` requires no further requests for the title from `itemFailed` through the observation period. Missing request evidence cannot pass. |
 | `then.asked` | Every request the player sent to a server, in order: `address` without the sign-in, and `signedIn` when the sign-in went along. |
 
 `scenario.schema.json` is the full format. Only add to it.
@@ -72,6 +75,9 @@ A scenario is one promise to a viewer or app maker. Every player runs the same f
 - Events count from the first step. `itemFailed`, `error` and `warning` also count while the item opens.
 - The first item is loaded before the first step, unless a step says `engine: ready` or fails the playlist.
 - The player settles after each step.
+- When a scenario waits for `itemFailed` on a silent playlist, check the elapsed time from the start of the outage against the player's configured `noLineSeconds`. A runner timeout only bounds the wait. An early failure also fails the test.
+- For that step, require exactly one each of `backend:error`, `error` and `itemFailed`, in order, through the end of the run. Check the reported failure against `then.error`.
+- For a direct load, judge readiness, playback and elapsed media time on the loaded title. The initial queue item cannot satisfy those steps.
 - Use only event, method, code, reason and part names that the contract has.
 
 ## A player that does not keep the promise
