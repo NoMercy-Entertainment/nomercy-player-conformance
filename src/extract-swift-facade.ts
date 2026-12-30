@@ -82,8 +82,9 @@ export function readSwiftFacades(): { library: 'video' | 'music'; facade: SwiftF
 export const FACADE_RECONCILIATION: Record<string, string> = {
   // Shared by both facades.
   isPlaying: 'playState',
-  togglePlayPause: 'play / pause',
+  togglePlayPause: 'togglePlayback',
   seek: 'time',
+  seekStep: 'seekStep',
   volume: 'volume',
   isMuted: 'muted',
 

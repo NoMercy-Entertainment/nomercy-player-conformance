@@ -9,7 +9,7 @@ const CODE_SHAPE = /^[a-z0-9-]+:[a-z0-9-]+\/[a-z0-9-]+$/;
 
 const PART = String.raw`(?:[a-zA-Z0-9_-]|\$\{[^}]*\}|\$[A-Za-z_]+)+`;
 const LITERAL = new RegExp(String.raw`(['"\x60])([a-z][a-z0-9-]*(?::${PART})+/${PART})\1`, 'g');
-const SKIPPED: ReadonlySet<string> = new Set(['node_modules', 'dist', 'build', '__tests__']);
+const SKIPPED: ReadonlySet<string> = new Set(['node_modules', 'dist', 'build', '__tests__', 'test-support']);
 const TEST_PATH = /(?:^|\/)[A-Za-z]*Test\/|\.test\./;
 // The sentence tables of `errorText` name codes without writing them.
 const TABLE_PATH = /(?:^|\/)(?:errorKeys\.ts|GeneratedErrorKeys\.kt)$/;
